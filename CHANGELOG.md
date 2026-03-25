@@ -12,7 +12,7 @@
 
 - Started initial database schema
 
-## 2026-03-25 - 3 Hours
+## 2026-03-25 - 4 Hours
 
 - SQLAlchemy
   - Models created
@@ -21,4 +21,7 @@
 
 - Deciding between Django and Flask right now for web server
 
+- Requested an Ubuntu VM so I can start development testing
+
 - Tomorrow I will invest time in seeing how to make my raid signups more flexible
+
