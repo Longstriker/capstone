@@ -11,3 +11,14 @@
   - Django vs Flask vs C# MVC
 
 - Started initial database schema
+
+## 2026-03-25 - 3 Hours
+
+- SQLAlchemy
+  - Models created
+  - Database Connection
+  - Database schema implemented
+
+- Deciding between Django and Flask right now for web server
+
+- Tomorrow I will invest time in seeing how to make my raid signups more flexible

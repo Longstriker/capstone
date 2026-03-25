@@ -1,0 +1,74 @@
+from sqlalchemy import Column, String, Integer, DateTime, ForeignKey, BigInteger, Boolean
+from sqlalchemy.orm import declarative_base, relationship
+
+Base = declarative_base()
+
+class Raid(Base):
+    __tablename__ = "raids"
+
+    raid_id = Column(String, primary_key=True)
+
+    name = Column(String)
+    type = Column(String)
+    datetime = Column(DateTime)
+
+    leader_id = Column(BigInteger)
+
+    channel_id = Column(BigInteger)
+    message_id = Column(BigInteger)
+
+    template_id = Column(Integer, ForeignKey("raid_templates.id"), nullable=True)
+
+    roles = relationship("RaidRole", back_populates="raid", cascade="all, delete")
+    signups = relationship("RaidSignup", back_populates="raid", cascade="all, delete")
+
+class RaidRole(Base):
+    __tablename__ = "raid_roles"
+
+    id = Column(Integer, primary_key=True)
+    raid_id = Column(String, ForeignKey("raids.raid_id"))
+
+    role_name = Column(String)
+    max_count = Column(String)
+    emoji_id = Column(BigInteger, nullable=True)
+
+    raid = relationship("Raid", back_populates="roles")
+
+class RaidSignup(Base):
+    __tablename__ = "raid_signups"
+
+    raid_id = Column(String, ForeignKey("raids.raid_id"), primary_key=True)
+    user_id = Column(BigInteger, primary_key=True)
+
+    role_id = Column(Integer, ForeignKey("raid_roles.id"))
+
+    raid = relationship("Raid", back_populates="signups")
+    role = relationship("RaidRole")
+
+class RaidReserve(Base):
+    __tablename__ = "raid_reserves"
+
+    raid_id = Column(String, ForeignKey("raids.raid_id"), primary_key=True)
+    user_id = Column(BigInteger, primary_key=True)
+
+class RaidTemplate(Base):
+    __tablename__ = "raid_templates"
+
+    id = Column(Integer, primary_key=True)
+    name = Column(String)
+    creator_id = Column(BigInteger)
+    is_public = Column(Boolean, default=False)
+
+    roles = relationship("TemplateRole", back_populates="template", cascade="all, delete")
+
+class TemplateRole(Base):
+    __tablename__ = "template_roles"
+
+    id = Column(Integer, primary_key=True)
+    template_id = Column(Integer, ForeignKey("raid_templates.id"))
+
+    role_name = Column(String)
+    max_count = Column(Integer)
+    emoji_id = Column(BigInteger, nullable=True)
+
+    template = relationship("RaidTemplate", back_populates="roles")
