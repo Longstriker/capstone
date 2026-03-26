@@ -1,5 +1,5 @@
 #! /usr/bin/env bash
-DEPLOY_DIR=/opt/squidprouqo
+DEPLOY_DIR=/opt/squidproquo
 
 function install_prereqs {
     sudo apt install -y git python3-venv
@@ -12,9 +12,9 @@ function clone_repo {
 }
 
 function configure_system_service {
-    cat > /lib/systemd/system/strikerbot.service <<EOF
+    cat > /lib/systemd/system/squidproquo.service <<EOF
 [Unit]
-Description=strikerbot discord bot
+Description=squidproquo discord bot
 After=syslog.target
 After=network.target
 
@@ -29,9 +29,9 @@ RestartSec=20
 [Install]
 WantedBy=multi-user.target
 EOF
-    sudo ln -sf /lib/systemd/system/strikerbot /etc/systemd/system/strikerbot
+    sudo ln -sf /lib/systemd/system/squidproquo /etc/systemd/system/squidproquo
     sudo systemctl daemon-reload
-    sudo systemctl restart strikerbot
+    sudo systemctl restart squidproquo
 }
 
 install_prereqs
@@ -42,7 +42,7 @@ then
     cd $DEPLOY_DIR
 else 
     cd $DEPLOY_DIR
-    sudo rm -rf $DEPLOY_DIR/strikerbot/.env
+    sudo rm -rf $DEPLOY_DIR/squidproquo/.env
     git pull origin main
 fi
 
