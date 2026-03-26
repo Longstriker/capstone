@@ -25,3 +25,6 @@
 
 - Tomorrow I will invest time in seeing how to make my raid signups more flexible
 
+## 2026-03-26 - 1 Hour
+
+- Initial CI/CD implementation

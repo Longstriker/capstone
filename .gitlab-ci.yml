@@ -1,0 +1,13 @@
+image: kroniak/ssh-client:latest
+stages:
+  - deploy
+deploy:
+  stage: deploy
+  script:
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add - > /dev/null
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    - ssh-keyscan -H $DEPLOY_SERVER >> ~/.ssh/known_hosts
+    - scp $ENV $DEPLOY_USER@$DEPLOY_HOST:~/.env
+    - scp deploy.sh $DEPLOY_USER$DEPLOY_HOST:~/
+    - ssh $DEPLOY_USER@DEPLOY_HOST "sudo chmod 700 deploy.sh && sudo chmod 600 .env && sudo ./deploy.sh"
