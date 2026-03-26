@@ -2,7 +2,7 @@
 DEPLOY_DIR=/opt/squidprouqo
 
 function install_prereqs {
-    sudo apt install -y git python3.13-venv
+    sudo apt install -y git python3-venv
 }
 
 function clone_repo {
