@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.scripts]
-strikerbot = "squidproquo.start:bot_run"
+squid = "squidproquo.start:bot_run"
 
 [build-system]
 requires = ["hatchling"]

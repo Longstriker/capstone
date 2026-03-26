@@ -22,7 +22,7 @@ After=network.target
 Type=simple
 User=cicd
 Group=cicd
-ExecStart=/opt/strikerbot/venv/bin/strikerbot
+ExecStart=/opt/squidproquo/venv/bin/squid
 Restart=always
 RestartSec=20
 
@@ -35,7 +35,6 @@ EOF
 }
 
 install_prereqs
-configure_logs
 
 if [ ! -d $DEPLOY_DIR ]
 then

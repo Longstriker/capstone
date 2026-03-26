@@ -26,7 +26,7 @@ async def load_cogs():
         print(f'Warning: Cogs Directory not found at {cogs_path}')
         return
     
-    await load_cogs_from_directory(cogs_path, 'strikerbot.cogs')
+    await load_cogs_from_directory(cogs_path, 'squidproquo.cogs')
     
 
 async def load_cogs_from_directory(directory: Path, module_prefix: str):
