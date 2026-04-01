@@ -21,6 +21,7 @@ class Raid(Base):
 
     roles = relationship("RaidRole", back_populates="raid", cascade="all, delete")
     signups = relationship("RaidSignup", back_populates="raid", cascade="all, delete")
+    reserves = relationship("RaidReserve", back_populates="raid", cascade="all, delete")
 
 class RaidRole(Base):
     __tablename__ = "raid_roles"
@@ -29,7 +30,7 @@ class RaidRole(Base):
     raid_id = Column(String, ForeignKey("raids.raid_id"))
 
     role_name = Column(String)
-    max_count = Column(String)
+    max_count = Column(Integer)
     emoji_id = Column(BigInteger, nullable=True)
 
     raid = relationship("Raid", back_populates="roles")
@@ -50,6 +51,8 @@ class RaidReserve(Base):
 
     raid_id = Column(String, ForeignKey("raids.raid_id"), primary_key=True)
     user_id = Column(BigInteger, primary_key=True)
+
+    raid = relationship("Raid", back_populates="reserves")
 
 class RaidTemplate(Base):
     __tablename__ = "raid_templates"
