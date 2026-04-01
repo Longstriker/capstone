@@ -13,6 +13,7 @@ authors = [
 dependencies = [
   "discord.py",
   "python-dotenv",
+  "sqlalchemy",
 ]
 
 [project.scripts]
