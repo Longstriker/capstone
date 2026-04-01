@@ -28,3 +28,7 @@
 ## 2026-03-26 - 2 Hours
 
 - CI/CD implementation
+
+## 2026-04-01 - 5 Hours
+
+- Working on templates and sql alchemy implementation

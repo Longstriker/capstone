@@ -1,5 +1,7 @@
+import discord
 from discord.ext import commands
-
+from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 from squidproquo.database import SessionLocal
 from squidproquo.models import RaidTemplate, TemplateRole
 
@@ -9,7 +11,7 @@ class TemplateManager(commands.Cog):
         self.bot = bot
 
     @commands.command(name="createtemplate")
-    async def create_template(self, ctx, name:str):
+    async def create_template(self, ctx, name: str):
         async with SessionLocal() as session:
             template = RaidTemplate(
                 name=name,
@@ -17,20 +19,102 @@ class TemplateManager(commands.Cog):
             )
             session.add(template)
             await session.commit()
+            await session.refresh(template)
+            template_id = template.id
         
-        await ctx.send(f"Template `{name}` created!")
+        await ctx.send(f"Template `{name}` created with ID `{template_id}`!")
 
     @commands.command(name="addtemplaterole")
-    async def add_template_role(self, ctx, template_id: int, role_name: str, max_count: int):
+    async def add_template_role(self, ctx, template_id: int, role_name: str, max_count: int, emoji: str = None):
+        emoji_id = None
+
+        if emoji:
+            emoji = emoji.strip().lstrip("\\")
+            if emoji.startswith("<") and emoji.endswith(">"):
+                try: 
+                    emoji_id = int(emoji.split(":")[-1].rstrip(">"))
+                except ValueError:
+                    return await ctx.send("Could not parse custom emoji.")
+            
+            else:
+                emoji_id = None
+        
         async with SessionLocal() as session:
             session.add(TemplateRole(
                 template_id=template_id,
                 role_name=role_name,
-                max_count=max_count
+                max_count=max_count,
+                emoji_id=emoji_id
             ))
             await session.commit()
-        
-        await ctx.send("Role added to template!")
 
+        
+        emoji_str = f" with emoji {emoji}" if emoji else " (no emoji)"
+        await ctx.send(f"Role `{role_name}` (max: {max_count}){emoji_str} added to template `{template_id}`!")
+    
+    @commands.command(name="settemplateemoji")
+    async def set_template_emoji(self, ctx, template_id: int, role_name: str, emoji: str):
+        if emoji:
+            emoji = emoji.strip().lstrip("\\")
+            if emoji.startswith("<") and emoji.endswith(">"):
+                try:
+                    emoji_id = int(emoji.split(":")[-1].rstrip(">"))
+                except ValueError:
+                    return await ctx.send("Could not parse custom emoji")
+            else:
+                return await ctx.send("please use a custom server emoji.")
+        
+        async with SessionLocal() as session:
+            result = await session.execute(
+                select(TemplateRole).where(
+                    TemplateRole.template_id == template_id,
+                    TemplateRole.role_name == role_name
+                )
+            )
+            
+            role = result.scalar_one_or_none()
+
+            if not role:
+                return await ctx.send(f"No role `{role_name}` found in template `{template_id}`")
+            
+            role.emoji_id = emoji_id
+
+            await session.commit()
+        
+        await ctx.send(f"Emoji for `{role_name}`in template `{template_id}` updated to {emoji}!")
+    
+    @commands.command(name="listtemplate")
+    async def list_templates(self, ctx, template_id: int):
+        try:
+            async with SessionLocal() as session:
+                result = await session.execute(
+                    select(RaidTemplate)
+                    .where(RaidTemplate.id == template_id)
+                    .options(selectinload(RaidTemplate.roles))
+                )
+
+                template = result.scalar_one_or_none()
+
+                if not template:
+                    return await ctx.send("Template not found!")
+
+                embed = discord.Embed(title=f"Template: {template.name} *(ID: {template.id})*")
+
+                if not template.roles:
+                    embed.description = "No roles added yet."
+                else:
+                    for role in template.roles:
+                        emoji = self.bot.get_emoji(role.emoji_id) if role.emoji_id else "None"
+                        embed.add_field(
+                            name=role.role_name,
+                            value=f"Max: {role.max_count} | Emoji : {emoji}",
+                            inline=False
+                        )
+                
+                await ctx.send(embed=embed)
+        except Exception as e:
+            await ctx.send(f"[ERROR] {type(e).__name__}: {e}")
+
+        
 async def setup(bot):
     await bot.add_cog(TemplateManager(bot))

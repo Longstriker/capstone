@@ -110,7 +110,8 @@ class RaidManager(commands.Cog):
                 type="Custom",
                 datetime=dt,
                 leader_id=ctx.author.id,
-                channel_id=ctx.channel.id
+                channel_id=ctx.channel.id,
+                template_id=template_id,
             )
 
             session.add(raid)
@@ -220,7 +221,7 @@ class RaidManager(commands.Cog):
 
             count = sum( 1 for s in raid.signups if s.role_id == role.id)
 
-            if count >= role.max_count:
+            if count >= int(role.max_count):
                 session.add(RaidReserve(
                     raid_id=raid.raid_id,
                     user_id=user_id
