@@ -31,4 +31,24 @@
 
 ## 2026-04-01 - 5 Hours
 
-- Working on templates and sql alchemy implementation
+- Initial Templating Work
+    - Creating a Ttemplate
+    - Adding roles/emoji to template
+        - Adding emojis to existing roles
+    - List Roles/Emojis in existing templates
+
+    - To-Do Work for Templating
+        - List all templates
+        - Delete templates
+        - ?
+
+- Initial Work for Dynamic Raids
+    - Dynamic embed
+    - Ported 2 commands from static raid creator
+        - createraid
+        - listraids
+    
+    - To-Do Work for Dynamic raids
+        - Delete raids
+        - Fix emoji reactions
+        - Add default emojis incase a role is not affiliated with an emoji
