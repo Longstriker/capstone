@@ -2,7 +2,6 @@ import discord
 from discord.ext import commands
 from datetime import datetime
 import uuid
-
 from sqlalchemy import select, delete
 from sqlalchemy.orm import selectinload
 from squidproquo.database import SessionLocal
@@ -111,6 +110,7 @@ class RaidManager(commands.Cog):
                 datetime=dt,
                 leader_id=ctx.author.id,
                 channel_id=ctx.channel.id,
+                guild_id=ctx.guild.id,
                 template_id=template_id,
             )
 
@@ -240,7 +240,9 @@ class RaidManager(commands.Cog):
     @commands.command(name="listraids")
     async def list_raids(self, ctx):
         async with SessionLocal() as session:
-            result = await session.execute(select(Raid))
+            result = await session.execute(select(Raid).where(
+                Raid.guild_id == ctx.guild.id
+            ))
             raids = result.scalars().all()
         
         if not raids:
@@ -293,7 +295,7 @@ class RaidManager(commands.Cog):
                 await session.execute(
                     delete(Raid).where(
                         Raid.raid_id == raid_id,
-                        Raid.leader_id == ctx.message.author.id
+                        Raid.guild_id == ctx.guild.id
                     )
                 )
 
