@@ -56,13 +56,13 @@ class RaidTemplate(Base):
     creator_id = Column(BigInteger)
     is_public = Column(Boolean, default=False)
 
-    roles = relationship("TemplateRole", back_populates="template", cascade="all, delete")
+    roles = relationship("TemplateRole", back_populates="template", cascade="all, delete", passive_deletes=True)
 
 class TemplateRole(Base):
     __tablename__ = "template_roles"
 
     id = Column(Integer, primary_key=True)
-    template_id = Column(Integer, ForeignKey("raid_templates.id"))
+    template_id = Column(Integer, ForeignKey("raid_templates.id", ondelete="CASCADE"))
 
     role_name = Column(String)
     max_count = Column(Integer)
