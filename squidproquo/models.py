@@ -13,6 +13,7 @@ class Raid(Base):
     leader_id = Column(BigInteger)
     channel_id = Column(BigInteger)
     message_id = Column(BigInteger)
+    guild_id = Column(BigInteger)
     template_id = Column(Integer, ForeignKey("raid_templates.id"), nullable=True)
 
     roles = relationship("RaidRole", back_populates="raid", cascade="all, delete", passive_deletes=True)
@@ -53,6 +54,7 @@ class RaidTemplate(Base):
 
     id = Column(Integer, primary_key=True)
     name = Column(String)
+    guild_id = Column(BigInteger)
     creator_id = Column(BigInteger)
     is_public = Column(Boolean, default=False)
 
@@ -63,7 +65,6 @@ class TemplateRole(Base):
 
     id = Column(Integer, primary_key=True)
     template_id = Column(Integer, ForeignKey("raid_templates.id", ondelete="CASCADE"))
-
     role_name = Column(String)
     max_count = Column(Integer)
     emoji_id = Column(BigInteger, nullable=True)
