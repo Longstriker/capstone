@@ -52,15 +52,19 @@
     - Fix emoji reactions
     - Add default emojis incase a role is not affiliated with an emoji
 
-## 2026-04-02 - 2 Hours
+## 2026-04-02 - 4 Hours
 
 - Database Models
   - Fixed the Integrity issues
     - More cascading
+  - Added Guild ID for scalability in multiple servers
 
 - Templating
+  - Role name is now multi-wordable
   - Now you can list all templates
   - Delete Templates
+  - Create, List, and Delete will now only work with templates made in your discord server (technically called a guild)
 
 - Raids
   - Now you can delete raids
+  - Create, List, and Delete will now only work with raids made in your discord server instead of being able to see literally every raid in the database
