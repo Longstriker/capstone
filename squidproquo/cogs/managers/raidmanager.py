@@ -35,7 +35,7 @@ class RaidManager(commands.Cog):
         
     async def build_embed(self, raid):
         embed = discord.Embed(
-            title=f"{raid.type}: {raid.name}",
+            title=f"{raid.name}",
             timestamp=raid.datetime
         )
 
@@ -130,7 +130,7 @@ class RaidManager(commands.Cog):
         raid = await self.get_raid(raid_id)
         embed = await self.build_embed(raid)
 
-        msg = await ctx.send(embed=embed)
+        msg = await ctx.send('@everyone', embed=embed)
 
         async with SessionLocal() as session:
             db_raid = await session.get(Raid, raid_id)
@@ -243,12 +243,16 @@ class RaidManager(commands.Cog):
             result = await session.execute(select(Raid))
             raids = result.scalars().all()
         
+        if not raids:
+            await ctx.send("There are no upcoming raids")
+            return
+        
         embed = discord.Embed(title="Raids")
 
         for raid in raids:
             embed.add_field(
                 name=raid.name,
-                value=f"<t:{int(raid.datetime.timestamp())}:F>",
+                value=f"{raid.raid_id} | <t:{int(raid.datetime.timestamp())}:F>",
                 inline=False
             )
         
@@ -281,6 +285,23 @@ class RaidManager(commands.Cog):
 
             embed = await self.build_embed(raid)
             await msg.edit(embed=embed)
+        
+    @commands.command(name="delraid")
+    async def delete_raid(self, ctx, raid_id: str):
+        try:
+            async with SessionLocal() as session:
+                await session.execute(
+                    delete(Raid).where(
+                        Raid.raid_id == raid_id,
+                        Raid.leader_id == ctx.message.author.id
+                    )
+                )
+
+                await session.commit()
+
+                await ctx.send(f"Raid `{raid_id}` has been deleted!")
+        except Exception as e:
+            await ctx.send(f"[ERROR] {type(e).__name__}: {e}")
 
 
 async def setup(bot):
