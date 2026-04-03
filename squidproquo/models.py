@@ -27,7 +27,7 @@ class RaidRole(Base):
     raid_id = Column(String, ForeignKey("raids.raid_id", ondelete="CASCADE"))
     role_name = Column(String)
     max_count = Column(Integer)
-    emoji_id = Column(BigInteger, nullable=True)
+    emoji_id = Column(BigInteger)
 
     raid = relationship("Raid", back_populates="roles")
 
