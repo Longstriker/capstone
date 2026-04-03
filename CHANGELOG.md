@@ -68,3 +68,7 @@
 - Raids
   - Now you can delete raids
   - Create, List, and Delete will now only work with raids made in your discord server instead of being able to see literally every raid in the database
+
+- Versioning
+  - Version bump to 0.3.2 to keep in line with [Semantic Versioning](https://semver.org/)
+    - Templating is a minor feature
