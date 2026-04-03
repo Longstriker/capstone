@@ -32,23 +32,34 @@
 ## 2026-04-01 - 5 Hours
 
 - Initial Templating Work
-    - Creating a Ttemplate
-    - Adding roles/emoji to template
-        - Adding emojis to existing roles
-    - List Roles/Emojis in existing templates
+  - Creating a Ttemplate
+  - Adding roles/emoji to template
+    - Adding emojis to existing roles
+  - List Roles/Emojis in existing templates
 
-    - To-Do Work for Templating
-        - List all templates
-        - Delete templates
-        - ?
+  - To-Do Work for Templating
+    - List all templates
+    - Delete templates
+    - ?
 
 - Initial Work for Dynamic Raids
-    - Dynamic embed
-    - Ported 2 commands from static raid creator
-        - createraid
-        - listraids
-    
-    - To-Do Work for Dynamic raids
-        - Delete raids
-        - Fix emoji reactions
-        - Add default emojis incase a role is not affiliated with an emoji
+  - Dynamic embed
+  - Ported 2 commands from static raid creator
+    - createraid
+    - listraids
+  - To-Do Work for Dynamic raids
+    - Delete raids
+    - Fix emoji reactions
+    - Add default emojis incase a role is not affiliated with an emoji
+
+## 2026-04-02 - 2 Hours
+
+- Database Models
+  - Fixed the Integrity issues
+    - More cascading
+- Templating
+  - Now you can list all templates
+  - Delete Templates
+
+- Raids
+  - Now you can delete raids
