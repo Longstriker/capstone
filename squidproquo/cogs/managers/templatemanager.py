@@ -1,6 +1,6 @@
 import discord
 from discord.ext import commands
-from sqlalchemy import select
+from sqlalchemy import select, delete
 from sqlalchemy.orm import selectinload
 from squidproquo.database import SessionLocal
 from squidproquo.models import RaidTemplate, TemplateRole
@@ -24,8 +24,8 @@ class TemplateManager(commands.Cog):
         
         await ctx.send(f"Template `{name}` created with ID `{template_id}`!")
 
-    @commands.command(name="addtemplaterole")
-    async def add_template_role(self, ctx, template_id: int, role_name: str, max_count: int, emoji: str = None):
+    @commands.command(name="addrole")
+    async def add_role_by_template(self, ctx, template_id: int, role_name: str, max_count: int, emoji: str = None):
         emoji_id = None
 
         if emoji:
@@ -52,8 +52,8 @@ class TemplateManager(commands.Cog):
         emoji_str = f" with emoji {emoji}" if emoji else " (no emoji)"
         await ctx.send(f"Role `{role_name}` (max: {max_count}){emoji_str} added to template `{template_id}`!")
     
-    @commands.command(name="settemplateemoji")
-    async def set_template_emoji(self, ctx, template_id: int, role_name: str, emoji: str):
+    @commands.command(name="setemoji")
+    async def set_role_emoji_by_template(self, ctx, template_id: int, role_name: str, emoji: str):
         if emoji:
             emoji = emoji.strip().lstrip("\\")
             if emoji.startswith("<") and emoji.endswith(">"):
@@ -83,38 +83,70 @@ class TemplateManager(commands.Cog):
         
         await ctx.send(f"Emoji for `{role_name}`in template `{template_id}` updated to {emoji}!")
     
-    @commands.command(name="listtemplate")
-    async def list_templates(self, ctx, template_id: int):
-        try:
-            async with SessionLocal() as session:
-                result = await session.execute(
-                    select(RaidTemplate)
-                    .where(RaidTemplate.id == template_id)
-                    .options(selectinload(RaidTemplate.roles))
-                )
+    @commands.command(name="listroles")
+    async def list_roles_by_template(self, ctx, template_id: int):
+        async with SessionLocal() as session:
+            result = await session.execute(
+                select(RaidTemplate)
+                .where(RaidTemplate.id == template_id)
+                .options(selectinload(RaidTemplate.roles))
+            )
 
-                template = result.scalar_one_or_none()
+            template = result.scalar_one_or_none()
 
-                if not template:
-                    return await ctx.send("Template not found!")
+            if not template:
+                return await ctx.send("Template not found!")
 
-                embed = discord.Embed(title=f"Template: {template.name} *(ID: {template.id})*")
+            embed = discord.Embed(title=f"Template: {template.name} *(ID: {template.id})*")
 
-                if not template.roles:
-                    embed.description = "No roles added yet."
-                else:
-                    for role in template.roles:
-                        emoji = self.bot.get_emoji(role.emoji_id) if role.emoji_id else "None"
-                        embed.add_field(
-                            name=role.role_name,
-                            value=f"Max: {role.max_count} | Emoji : {emoji}",
-                            inline=False
-                        )
-                
-                await ctx.send(embed=embed)
-        except Exception as e:
-            await ctx.send(f"[ERROR] {type(e).__name__}: {e}")
-
+            if not template.roles:
+                embed.description = "No roles added yet."
+            else:
+                for role in template.roles:
+                    emoji = self.bot.get_emoji(role.emoji_id) if role.emoji_id else "None"
+                    embed.add_field(
+                        name=role.role_name,
+                        value=f"Max: {role.max_count} | Emoji : {emoji}",
+                        inline=False
+                    )
+            
+            await ctx.send(embed=embed)
+    
+    @commands.command(name="listtemplates")
+    async def list_templates(self, ctx):
+        async with SessionLocal() as session:
+            result = await session.execute(select(RaidTemplate))
+            templates = result.scalars().all()
         
+        if not templates:
+            await ctx.send(f"There are no templates created!")
+            return
+
+        embed = discord.Embed(title="Templates")
+
+        for template in templates:
+            embed.add_field(
+                name=template.name,
+                value=f"ID: {template.id}",
+                inline=False
+            )
+        
+        await ctx.send(embed=embed)
+    
+    @commands.command(name="deltemplate")
+    async def delete_template(self, ctx, template_id: int):
+        async with SessionLocal() as session:
+            await session.execute(
+                delete(RaidTemplate).where(
+                    RaidTemplate.id == template_id,
+                    RaidTemplate.creator_id == ctx.message.author.id
+                )
+            )
+
+            await session.commit()
+        
+            await ctx.send(f"Template `{template_id}` has been deleted!")
+
+       
 async def setup(bot):
     await bot.add_cog(TemplateManager(bot))
