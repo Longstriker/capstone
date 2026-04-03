@@ -7,28 +7,23 @@ class Raid(Base):
     __tablename__ = "raids"
 
     raid_id = Column(String, primary_key=True)
-
     name = Column(String)
     type = Column(String)
     datetime = Column(DateTime)
-
     leader_id = Column(BigInteger)
-
     channel_id = Column(BigInteger)
     message_id = Column(BigInteger)
-
     template_id = Column(Integer, ForeignKey("raid_templates.id"), nullable=True)
 
-    roles = relationship("RaidRole", back_populates="raid", cascade="all, delete")
-    signups = relationship("RaidSignup", back_populates="raid", cascade="all, delete")
-    reserves = relationship("RaidReserve", back_populates="raid", cascade="all, delete")
+    roles = relationship("RaidRole", back_populates="raid", cascade="all, delete", passive_deletes=True)
+    signups = relationship("RaidSignup", back_populates="raid", cascade="all, delete", passive_deletes=True)
+    reserves = relationship("RaidReserve", back_populates="raid", cascade="all, delete", passive_deletes=True)
 
 class RaidRole(Base):
     __tablename__ = "raid_roles"
 
     id = Column(Integer, primary_key=True)
-    raid_id = Column(String, ForeignKey("raids.raid_id"))
-
+    raid_id = Column(String, ForeignKey("raids.raid_id", ondelete="CASCADE"))
     role_name = Column(String)
     max_count = Column(Integer)
     emoji_id = Column(BigInteger, nullable=True)
@@ -38,9 +33,8 @@ class RaidRole(Base):
 class RaidSignup(Base):
     __tablename__ = "raid_signups"
 
-    raid_id = Column(String, ForeignKey("raids.raid_id"), primary_key=True)
+    raid_id = Column(String, ForeignKey("raids.raid_id", ondelete="CASCADE"), primary_key=True)
     user_id = Column(BigInteger, primary_key=True)
-
     role_id = Column(Integer, ForeignKey("raid_roles.id"))
 
     raid = relationship("Raid", back_populates="signups")
@@ -49,7 +43,7 @@ class RaidSignup(Base):
 class RaidReserve(Base):
     __tablename__ = "raid_reserves"
 
-    raid_id = Column(String, ForeignKey("raids.raid_id"), primary_key=True)
+    raid_id = Column(String, ForeignKey("raids.raid_id", ondelete="CASCADE"), primary_key=True)
     user_id = Column(BigInteger, primary_key=True)
 
     raid = relationship("Raid", back_populates="reserves")
