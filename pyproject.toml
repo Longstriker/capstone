@@ -1,6 +1,6 @@
 [project]
 name = "SquidProQuo"
-version = "0.2.0"
+version = "0.3.2"
 description = "SquidProQuo - Discord Event Planner and Moderator Bot"
 readme = "README.md"
 license = "MIT"
