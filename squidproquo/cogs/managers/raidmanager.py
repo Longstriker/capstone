@@ -8,11 +8,10 @@ from squidproquo.database import SessionLocal
 from squidproquo.models import Raid, RaidRole, RaidSignup, RaidReserve, RaidTemplate
 
 class RaidManager(commands.Cog):
-
-    CANCEL_EMOJI = "❌"
-
     def __init__(self, bot):
         self.bot = bot
+    
+    CANCEL_EMOJI = "❌"
     
     async def get_raid(self, raid_id):
         async with SessionLocal() as session:
@@ -53,8 +52,9 @@ class RaidManager(commands.Cog):
 
         for role in raid.roles:
             users = [s.user_id for s in raid.signups if s.role_id == role.id]
+            emoji = self.bot.get_emoji(role.emoji_id)
 
-            role_text += f"**{role.role_name}** ({len(users)}/{role.max_count})\n"
+            role_text += f"{emoji} **{role.role_name}** ({len(users)}/{role.max_count})\n"
             if users:
                 role_text += "\n".join(f"<@{u}>" for u in users) + "\n\n"
             
@@ -63,7 +63,7 @@ class RaidManager(commands.Cog):
 
         embed.add_field(
             name="Roster", 
-            value=role_text, 
+            value=role_text,
             inline=False
         )
 
@@ -183,6 +183,10 @@ class RaidManager(commands.Cog):
 
                 await session.commit()
                 await self.update_raid_message(raid.raid_id)
+                channel = self.bot.get_channel(payload.channel_id)
+                message = await channel.fetch_message(payload.message_id)
+                user = payload.member
+                await message.remove_reaction(payload.emoji, user)
                 return
 
             role = next(
@@ -236,6 +240,11 @@ class RaidManager(commands.Cog):
             await session.commit()
         
         await self.update_raid_message(raid.raid_id)
+
+        channel = self.bot.get_channel(payload.channel_id)
+        message = await channel.fetch_message(payload.message_id)
+        user = payload.member
+        await message.remove_reaction(payload.emoji, user)
     
     @commands.command(name="listraids")
     async def list_raids(self, ctx):
@@ -304,7 +313,6 @@ class RaidManager(commands.Cog):
                 await ctx.send(f"Raid `{raid_id}` has been deleted!")
         except Exception as e:
             await ctx.send(f"[ERROR] {type(e).__name__}: {e}")
-
 
 async def setup(bot):
     await bot.add_cog(RaidManager(bot))
