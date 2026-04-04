@@ -64,7 +64,7 @@
   - Version bump to 0.3.2 to keep in line with [Semantic Versioning](https://semver.org/)
     - Templating is a minor feature
 
-## 2026-04-03 - 4 Hours
+## 2026-04-03 - 5 Hours
 
 - Templating
   - Removed setemoji command and set_role_emoji_by_template function
@@ -90,7 +90,7 @@
   - Emojis cannot be nullable
 
 - To-Do List
-  - Actually added a to-do list
+  - Fleshed out a lot of my project into the list so we shall see
 
 - Versioning
   - Version bump to 0.3.3
