@@ -6,15 +6,14 @@ from squidproquo.database import SessionLocal
 from squidproquo.models import RaidTemplate, TemplateRole
 
 class TemplateManager(commands.Cog):
-
     def __init__(self, bot):
         self.bot = bot
 
     @commands.command(name="createtemplate")
-    async def create_template(self, ctx, name: str):
+    async def create_template(self, ctx, *, template_name):
         async with SessionLocal() as session:
             template = RaidTemplate(
-                name=name,
+                name=template_name,
                 guild_id=ctx.guild.id,
                 creator_id=ctx.author.id
             )
@@ -23,23 +22,80 @@ class TemplateManager(commands.Cog):
             await session.refresh(template)
             template_id = template.id
         
-        await ctx.send(f"Template `{name}` created with ID `{template_id}`!")
+        await ctx.send(f"Template `{template_name}` created with ID `{template_id}`!")
     
-    @commands.command(name="addrole")
-    async def add_role_by_template(self, ctx, template_id: int, max_count: int, emoji: str, *, role_name):
-        emoji_id = None
-
-        if emoji:
-            emoji = emoji.strip().lstrip("\\")
-            if emoji.startswith("<") and emoji.endswith(">"):
-                try: 
-                    emoji_id = int(emoji.split(":")[-1].rstrip(">"))
-                except ValueError:
-                    return await ctx.send("Could not parse custom emoji.")
-            
-            else:
-                emoji_id = None
+    @commands.command(name="listtemplates")
+    async def list_templates(self, ctx):
+        async with SessionLocal() as session:
+            result = await session.execute(select(RaidTemplate).where(
+                RaidTemplate.guild_id == ctx.guild.id
+            ))
+            templates = result.scalars().all()
         
+        if not templates:
+            return await ctx.send(f"There are no templates created!")
+            
+        embed = discord.Embed(title="Templates")
+
+        for template in templates:
+            embed.add_field(
+                name=template.name,
+                value=f"ID: {template.id}",
+                inline=False
+            )
+        
+        await ctx.send(embed=embed)
+    
+    @commands.command(name="deltemplate")
+    async def delete_template_by_id(self, ctx, template_id: int):
+        async with SessionLocal() as session:
+            await session.execute(
+                delete(RaidTemplate).where(
+                    RaidTemplate.id == template_id,
+                    RaidTemplate.creator_id == ctx.message.author.id
+                )
+            )
+            await session.commit()
+        
+        await ctx.send(f"Template `{template_id}` has been deleted!")
+
+    @commands.command(name="emojitest")
+    async def emoji_test(self, ctx, emoji:str):
+        try:
+            if "<" not in emoji or ">" not in emoji:
+                return await ctx.send("Emoji is required. Example:`\\:emoji_name:`")
+                
+            emoji_id = int(emoji.split(":")[-1].rstrip(">"))
+            emoji_name = str(emoji.split(":")[1].lstrip("<"))
+
+            emoji = self.bot.get_emoji(emoji_id)
+
+            await ctx.reply(emoji_id)
+            await ctx.reply(emoji_name)
+            await ctx.reply(emoji)
+
+            embed = discord.Embed(
+                title="Testing"
+            )
+
+            embed.add_field(
+                name="Help",
+                value=emoji
+
+            )
+
+            await ctx.send(embed=embed)
+        except Exception as e:
+            await ctx.send(f"[ERROR] {type(e).__name__}: {e}")
+
+
+    @commands.command(name="addrole")
+    async def add_role_by_template_id(self, ctx, template_id: int, max_count: int, emoji: str, *, role_name):
+        if "<" not in emoji or ">" not in emoji:
+            return await ctx.send("Emoji is required. Example:`\\:emoji_name:`")
+            
+        emoji_id = int(emoji.split(":")[-1].rstrip(">"))
+
         async with SessionLocal() as session:
             session.add(TemplateRole(
                 template_id=template_id,
@@ -52,40 +108,9 @@ class TemplateManager(commands.Cog):
         
         emoji_str = f" with emoji {emoji}" if emoji else " (no emoji)"
         await ctx.send(f"Role `{role_name}` (max: {max_count}){emoji_str} added to template `{template_id}`!")
-    
-    @commands.command(name="setemoji")
-    async def set_role_emoji_by_template(self, ctx, template_id: int, role_name: str, emoji: str):
-        if emoji:
-            emoji = emoji.strip().lstrip("\\")
-            if emoji.startswith("<") and emoji.endswith(">"):
-                try:
-                    emoji_id = int(emoji.split(":")[-1].rstrip(">"))
-                except ValueError:
-                    return await ctx.send("Could not parse custom emoji")
-            else:
-                return await ctx.send("please use a custom server emoji.")
         
-        async with SessionLocal() as session:
-            result = await session.execute(
-                select(TemplateRole).where(
-                    TemplateRole.template_id == template_id,
-                    TemplateRole.role_name == role_name
-                )
-            )
-            
-            role = result.scalar_one_or_none()
-
-            if not role:
-                return await ctx.send(f"No role `{role_name}` found in template `{template_id}`")
-            
-            role.emoji_id = emoji_id
-
-        await session.commit()
-        
-        await ctx.send(f"Emoji for `{role_name}`in template `{template_id}` updated to {emoji}!")
-    
     @commands.command(name="listroles")
-    async def list_roles_by_template(self, ctx, template_id: int):
+    async def list_roles_by_template_id(self, ctx, template_id: int):
         async with SessionLocal() as session:
             result = await session.execute(
                 select(RaidTemplate)
@@ -111,10 +136,10 @@ class TemplateManager(commands.Cog):
                         inline=False
                     )
             
-            await ctx.send(embed=embed)
+        await ctx.send(embed=embed)
     
     @commands.command(name="delrole")
-    async def delete_role_by_template(self, ctx, template_id: int, role_id: int):
+    async def delete_role_by_template_id(self, ctx, template_id: int, role_id: int):
         async with SessionLocal() as session:
             await session.execute(
                 delete(TemplateRole).where(
@@ -122,48 +147,9 @@ class TemplateManager(commands.Cog):
                     TemplateRole.template_id == template_id
                 )
             )
-        
-        await session.commit()
+            await session.commit()
 
         await ctx.send(f"`{role_id}` has been removed from template `{template_id}`")
-    
-    @commands.command(name="listtemplates")
-    async def list_templates(self, ctx):
-        async with SessionLocal() as session:
-            result = await session.execute(select(RaidTemplate).where(
-                RaidTemplate.guild_id == ctx.guild.id
-            ))
-            templates = result.scalars().all()
-        
-        if not templates:
-            await ctx.send(f"There are no templates created!")
-            return
 
-        embed = discord.Embed(title="Templates")
-
-        for template in templates:
-            embed.add_field(
-                name=template.name,
-                value=f"ID: {template.id}",
-                inline=False
-            )
-        
-        await ctx.send(embed=embed)
-    
-    @commands.command(name="deltemplate")
-    async def delete_template(self, ctx, template_id: int):
-        async with SessionLocal() as session:
-            await session.execute(
-                delete(RaidTemplate).where(
-                    RaidTemplate.id == template_id,
-                    RaidTemplate.creator_id == ctx.message.author.id
-                )
-            )
-
-        await session.commit()
-        
-        await ctx.send(f"Template `{template_id}` has been deleted!")
-
-       
 async def setup(bot):
     await bot.add_cog(TemplateManager(bot))
