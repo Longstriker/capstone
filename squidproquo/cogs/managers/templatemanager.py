@@ -8,6 +8,8 @@ from squidproquo.models import RaidTemplate, TemplateRole
 class TemplateManager(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
+        
+    PROTECTED_TEMPLATES = [1, 2, 3, 4, 5, 6]
 
     @commands.command(name="createtemplate")
     @commands.has_guild_permissions(manage_messages=True)
@@ -32,8 +34,8 @@ class TemplateManager(commands.Cog):
     async def list_templates(self, ctx):
         async with SessionLocal() as session:
             result = await session.execute(select(RaidTemplate).where(
-                RaidTemplate.guild_id == ctx.guild.id
-            ))
+                (RaidTemplate.guild_id == ctx.guild.id) | (RaidTemplate.is_public == True)
+            ).order_by(RaidTemplate.id))
             templates = result.scalars().all()
         
         if not templates:
@@ -54,21 +56,27 @@ class TemplateManager(commands.Cog):
     @commands.has_guild_permissions(manage_guild=True)
     @commands.bot_has_permissions(send_messages=True)
     async def delete_template_by_id(self, ctx, template_id: int):
+        if template_id in self.PROTECTED_TEMPLATES:
+            return await ctx.send("You cannot delete default templates!")
         async with SessionLocal() as session:
             await session.execute(
                 delete(RaidTemplate).where(
                     RaidTemplate.id == template_id,
-                    RaidTemplate.creator_id == ctx.message.author.id
+                    RaidTemplate.guild_id == ctx.guild.id
                 )
             )
             await session.commit()
         
         await ctx.send(f"Template `{template_id}` has been deleted!")
+    
+    PROTECTED_TEMPLATES
 
     @commands.command(name="addrole")
     @commands.has_guild_permissions(manage_channels=True)
     @commands.bot_has_permissions(send_messages=True)
     async def add_role_by_template_id(self, ctx, template_id: int, max_count: int, emoji: str, *, role_name):
+        if template_id in self.PROTECTED_TEMPLATES:
+            return await ctx.send("You cannot edit default templates!")
         if "<" not in emoji or ">" not in emoji:
             return await ctx.send("Emoji is required. Example:`\\:emoji_name:`")
             
@@ -122,6 +130,8 @@ class TemplateManager(commands.Cog):
     @commands.has_guild_permissions(manage_guild=True)
     @commands.bot_has_permissions(send_messages=True)
     async def delete_role_by_template_id(self, ctx, template_id: int, role_id: int):
+        if template_id in self.PROTECTED_TEMPLATES:
+            return await ctx.send("You cannot edit default templates!")
         async with SessionLocal() as session:
             await session.execute(
                 delete(TemplateRole).where(
