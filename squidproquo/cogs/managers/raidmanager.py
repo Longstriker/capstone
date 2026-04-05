@@ -111,7 +111,7 @@ class RaidManager(commands.Cog):
     @commands.command(name="createraid")
     @commands.has_guild_permissions(manage_channels=True)
     @commands.bot_has_permissions(send_messages=True)
-    async def create_raid(self, ctx, template_id: int, date: str, time: str):
+    async def create_raid(self, ctx, template_id: int, date: str, time: str, *, raid_name: str = None):
         await ctx.message.delete()
 
         try:
@@ -133,10 +133,13 @@ class RaidManager(commands.Cog):
             if not template:
                 return await ctx.send("Template not found")
             
+            if raid_name == None:
+                raid_name = template.name
+            
             raid = Raid(
                 raid_id=raid_id,
-                name=template.name,
-                type="Custom",
+                name=raid_name,
+                type=template.name,
                 datetime=dt,
                 leader_id=ctx.author.id,
                 channel_id=ctx.channel.id,
