@@ -10,6 +10,8 @@ class TemplateManager(commands.Cog):
         self.bot = bot
 
     @commands.command(name="createtemplate")
+    @commands.has_guild_permissions(manage_messages=True)
+    @commands.bot_has_permissions(send_messages=True) 
     async def create_template(self, ctx, *, template_name):
         async with SessionLocal() as session:
             template = RaidTemplate(
@@ -25,6 +27,8 @@ class TemplateManager(commands.Cog):
         await ctx.send(f"Template `{template_name}` created with ID `{template_id}`!")
     
     @commands.command(name="listtemplates")
+    @commands.has_guild_permissions(manage_channels=True)
+    @commands.bot_has_permissions(send_messages=True)
     async def list_templates(self, ctx):
         async with SessionLocal() as session:
             result = await session.execute(select(RaidTemplate).where(
@@ -45,8 +49,10 @@ class TemplateManager(commands.Cog):
             )
         
         await ctx.send(embed=embed)
-    
+
     @commands.command(name="deltemplate")
+    @commands.has_guild_permissions(manage_guild=True)
+    @commands.bot_has_permissions(send_messages=True)
     async def delete_template_by_id(self, ctx, template_id: int):
         async with SessionLocal() as session:
             await session.execute(
@@ -59,37 +65,9 @@ class TemplateManager(commands.Cog):
         
         await ctx.send(f"Template `{template_id}` has been deleted!")
 
-    @commands.command(name="emojitest")
-    async def emoji_test(self, ctx, emoji:str):
-        try:
-            if "<" not in emoji or ">" not in emoji:
-                return await ctx.send("Emoji is required. Example:`\\:emoji_name:`")
-                
-            emoji_id = int(emoji.split(":")[-1].rstrip(">"))
-            emoji_name = str(emoji.split(":")[1].lstrip("<"))
-
-            emoji = self.bot.get_emoji(emoji_id)
-
-            await ctx.reply(emoji_id)
-            await ctx.reply(emoji_name)
-            await ctx.reply(emoji)
-
-            embed = discord.Embed(
-                title="Testing"
-            )
-
-            embed.add_field(
-                name="Help",
-                value=emoji
-
-            )
-
-            await ctx.send(embed=embed)
-        except Exception as e:
-            await ctx.send(f"[ERROR] {type(e).__name__}: {e}")
-
-
     @commands.command(name="addrole")
+    @commands.has_guild_permissions(manage_channels=True)
+    @commands.bot_has_permissions(send_messages=True)
     async def add_role_by_template_id(self, ctx, template_id: int, max_count: int, emoji: str, *, role_name):
         if "<" not in emoji or ">" not in emoji:
             return await ctx.send("Emoji is required. Example:`\\:emoji_name:`")
@@ -110,6 +88,8 @@ class TemplateManager(commands.Cog):
         await ctx.send(f"Role `{role_name}` (max: {max_count}){emoji_str} added to template `{template_id}`!")
         
     @commands.command(name="listroles")
+    @commands.has_guild_permissions(manage_channels=True)
+    @commands.bot_has_permissions(send_messages=True)
     async def list_roles_by_template_id(self, ctx, template_id: int):
         async with SessionLocal() as session:
             result = await session.execute(
@@ -139,6 +119,8 @@ class TemplateManager(commands.Cog):
         await ctx.send(embed=embed)
     
     @commands.command(name="delrole")
+    @commands.has_guild_permissions(manage_guild=True)
+    @commands.bot_has_permissions(send_messages=True)
     async def delete_role_by_template_id(self, ctx, template_id: int, role_id: int):
         async with SessionLocal() as session:
             await session.execute(
