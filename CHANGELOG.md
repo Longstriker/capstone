@@ -94,3 +94,43 @@
 
 - Versioning
   - Version bump to 0.3.3
+
+## 2026-04-05 - 4 Hours
+
+- Templating
+  - Permissions Checking for user and bot
+  - Removed emoji testing command that I shouldn't have included
+  - `!deltemplate` command
+    - Made it so you can only delete templates made by your discord server
+      - before it was that only the creator of the template could delete it but what if the creator left the server? edge case fix :D
+  - `!listtemplates` command
+    - Sorted the result of my sql query by id to ensure that templates are printed in order
+  - `PROTECTED_TEMPLATES` CONSTANT
+    - Array to store the ID values of my default templates to protect them on template manipulation commands
+
+- Raid
+  - Permissions Checking for user and bot
+  - `build_embed` function
+    - will have a slot/capacity field for a quicker glance of if theres spots
+    - embed formatting change `Date & Time -> Leader & Slots -> Roster`
+    - will color itself based on how many people are signed up, at 0% capacity its red, 50%+ its gold, 100% its green meaning full
+    - removed debug `try/except`
+  - `delete_raid` function
+    - removed debug `try/except`
+  - `!listraids` command
+    - will now only list upcoming raids and not every raid ever
+    - will now also provide a link to the raid now for easier navigating back to the signups
+
+- To-Do List
+  - Removed Permissions checking
+
+- Default SQL DML (defaultdata.sql)
+  - Default Templates
+    - 12 Man Trials
+      - 2 Tank, 2 Healer, 8 DDs
+      - 1 Tank, 2 Healer, 9 DDs
+      - 3 Tank, 2 Healer, 7 DDs
+      - 1 Tank, 1 Healer, 10 DDs
+    - 4 Man Dungeons
+      - 1 Tank, 3 DDs
+      - 1 Tank, 1 Healer, 2 DDs
