@@ -1,8 +1,3 @@
-## Permissions Checking
-
-- Right now anyone can do any command
-  - Implement Permissions Checking
-
 ## Error Handling
 
 - Create a centralized error handler
@@ -27,6 +22,7 @@
   - Update the DB
   - Send the user and command sender a confirmation message
   - Handle any edge cases (like user not in guild or an invalid userid)
+- On `!delraid` remove the raid signup
 
 ## Website
 
