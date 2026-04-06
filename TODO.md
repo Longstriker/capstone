@@ -16,12 +16,6 @@
 
 ## Raids
 
-- Manually Add Users
-  - Command design (`!raidadduser`)
-  - Prevent command from duplicating a user
-  - Update the DB
-  - Send the user and command sender a confirmation message
-  - Handle any edge cases (like user not in guild or an invalid userid)
 - On `!delraid` remove the raid signup
 
 ## Website
