@@ -23,13 +23,16 @@ class Raid(Base):
 class RaidRole(Base):
     __tablename__ = "raid_roles"
 
-    id = Column(Integer, primary_key=True)
+    id = Column(Integer, primary_key=True, autoincrement=True)
     raid_id = Column(String, ForeignKey("raids.raid_id", ondelete="CASCADE"))
+    template_role_id = Column(Integer, ForeignKey("template_roles.id"))
+
     role_name = Column(String)
     max_count = Column(Integer)
     emoji_id = Column(BigInteger)
 
     raid = relationship("Raid", back_populates="roles")
+    template_role = relationship("TemplateRole", back_populates="raid_roles")
 
 class RaidSignup(Base):
     __tablename__ = "raid_signups"
@@ -70,3 +73,4 @@ class TemplateRole(Base):
     emoji_id = Column(BigInteger, nullable=True)
 
     template = relationship("RaidTemplate", back_populates="roles")
+    raid_roles = relationship("RaidRole", back_populates="template_role")
