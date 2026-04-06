@@ -134,3 +134,13 @@
     - 4 Man Dungeons
       - 1 Tank, 3 DDs
       - 1 Tank, 1 Healer, 2 DDs
+
+## 2026-04-06 - 3 Hours
+
+- Models
+  - Adjusted some relationships for better querying
+
+- `!adduser`
+  - can now manually add a user to a raid by using raid id, @'ing user and providing role name or emoji
+
+### Total Hours: 30.5
