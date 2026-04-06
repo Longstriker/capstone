@@ -152,6 +152,7 @@ class RaidManager(commands.Cog):
 
             for t_role in template.roles:
                 session.add(RaidRole(
+                    id=t_role.id,
                     raid_id=raid_id,
                     role_name=t_role.role_name,
                     max_count=t_role.max_count,
@@ -334,6 +335,102 @@ class RaidManager(commands.Cog):
 
             embed = await self.build_embed(raid)
             await msg.edit(embed=embed)
+    
+    @commands.command(name="adduser")
+    @commands.has_guild_permissions(manage_channels=True)
+    @commands.bot_has_permissions(send_messages=True)
+    async def add_user_to_raid_by_id(self, ctx, raid_id: str, user: discord.Member, *, role_input: str):
+        await ctx.message.delete(delay=1)
+        async with SessionLocal() as session:                
+            result = await session.execute(
+                select(Raid)
+                .where(Raid.raid_id == raid_id)
+                .options(selectinload(Raid.roles))
+
+            )
+
+            raid = result.scalar_one_or_none()
+
+            if not raid:
+                return await ctx.send("Raid not found")
+            
+            role = None
+            
+            role = next(
+                (r for r in raid.roles if r.role_name.lower() == role_input.lower()),
+                None
+            )
+
+            if not role:
+                for r in raid.roles:
+                    emoji = self.bot.get_emoji(r.emoji_id)
+                    if emoji and str(emoji) == role_input:
+                        role = r
+                        break
+            
+            if not role:
+                valid_roles = ", ".join(r.role_name for r in raid.roles)
+                return await ctx.reply(f"Invalid role. Valid roles: {valid_roles}", delete_after=5)
+            
+            await session.execute(
+                delete(RaidSignup).where(
+                    RaidSignup.raid_id == raid_id,
+                    RaidSignup.user_id == user.id
+                )
+            )
+
+            await session.execute(
+                delete(RaidReserve).where(
+                    RaidReserve.raid_id == raid_id,
+                    RaidReserve.user_id == user.id
+                )
+            )
+
+            result = await session.execute(
+                select(Raid).where(
+                    Raid.raid_id == raid_id,  
+                    Raid.guild_id == ctx.guild.id)
+                .options(
+                    selectinload(Raid.roles),
+                    selectinload(Raid.signups),
+                    selectinload(Raid.reserves)
+                )
+            )
+
+            raid = result.scalar_one_or_none()
+
+            count = sum(1 for s in raid.signups if s.role_id == role.id)
+
+            embed = discord.Embed(
+                title=raid.name,
+                color=discord.Color.purple()
+            )
+
+            if count >= int(role.max_count):
+                session.add(RaidReserve(
+                    raid_id=raid_id,
+                    user_id=user.id
+                ))
+                embed.add_field(
+                    name=f"You added to **reserves** (role full)",
+                    value=""
+                )
+            else:
+                session.add(RaidSignup(
+                    raid_id=raid_id,
+                    user_id=user.id,
+                    role_id=role.id
+                ))
+                emoji = self.bot.get_emoji(role.emoji_id)
+                embed.add_field(
+                    name="",
+                    value=f"You were signed up as {emoji} {role.role_name} by <@{ctx.author.id}>"
+                )
+            
+            await session.commit()
+            
+            await self.update_raid_message(raid_id)
+            await user.send(embed=embed)
         
     @commands.command(name="delraid")
     @commands.has_guild_permissions(manage_channels=True)
