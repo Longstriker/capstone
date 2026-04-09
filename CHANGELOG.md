@@ -147,7 +147,7 @@
 
 - Raids
   - Fix bug with `!createraid`
-    - I was passing in a unique role id for template roles, which meant that you could only create 1 of every template or it would error out
+    - It should be a raid.template_id = t_role.id not raid.id = t_role.id this was setting a raid.id into a unique reference lmao
   - Renamed `!adduser` to `!addsignup`
     - Updated its function name aswell to `add_signup_by_raid_id`
     - Simple Syntax `!addsignup {raid_id} {@USERNAME} {ROLE_NAME}`
