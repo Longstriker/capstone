@@ -153,6 +153,7 @@ class RaidManager(commands.Cog):
             for t_role in template.roles:
                 session.add(RaidRole(
                     raid_id=raid_id,
+                    template_role_id=t_role.id,
                     role_name=t_role.role_name,
                     max_count=t_role.max_count,
                     emoji_id=t_role.emoji_id
