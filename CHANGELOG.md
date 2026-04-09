@@ -143,4 +143,18 @@
 - `!adduser`
   - can now manually add a user to a raid by using raid id, @'ing user and providing role name or emoji
 
-### Total Hours: 30.5
+## 2026-04-08 - 2 Hours
+
+- Raids
+  - Fix bug with `!createraid`
+    - I was passing in a unique role id for template roles, which meant that you could only create 1 of every template or it would error out
+  - Renamed `!adduser` to `!addsignup`
+    - Updated its function name aswell to `add_signup_by_raid_id`
+    - Simple Syntax `!addsignup {raid_id} {@USERNAME} {ROLE_NAME}`
+  - Added `!delsignup` command to manually remove a member from signups
+    - Follows same logic that `!adduser` has
+      - Syntax `!delsignup {raid_id} {@USERNAME}`
+  - Adjusted `!delraid`
+    - Will now delete the raid signup message aswell
+
+### Total Hours: 32.5
