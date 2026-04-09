@@ -336,10 +336,10 @@ class RaidManager(commands.Cog):
             embed = await self.build_embed(raid)
             await msg.edit(embed=embed)
     
-    @commands.command(name="adduser")
+    @commands.command(name="addsignup")
     @commands.has_guild_permissions(manage_channels=True)
     @commands.bot_has_permissions(send_messages=True)
-    async def add_user_to_raid_by_id(self, ctx, raid_id: str, user: discord.Member, *, role_input: str):
+    async def add_signup_by_raid_id(self, ctx, raid_id: str, user: discord.Member, *, role_input: str):
         await ctx.message.delete(delay=1)
         async with SessionLocal() as session:                
             result = await session.execute(
@@ -431,6 +431,54 @@ class RaidManager(commands.Cog):
             
             await self.update_raid_message(raid_id)
             await user.send(embed=embed)
+    
+    @commands.command(name="delsignup")
+    @commands.has_guild_permissions(manage_channels=True)
+    @commands.bot_has_permissions(send_messages=True)
+    async def delete_signup_by_raid_id(self, ctx, raid_id: str, user: discord.Member):
+        await ctx.message.delete(delay=1)
+        async with SessionLocal() as session:
+            result = await session.execute(
+                select(Raid)
+                .where(Raid.raid_id == raid_id)
+                .options(selectinload(Raid.roles))
+
+            )
+
+            raid = result.scalar_one_or_none()
+
+            if not raid:
+                return await ctx.send("Raid not found")
+            
+            await session.execute(
+                delete(RaidSignup).where(
+                    RaidSignup.raid_id == raid_id,
+                    RaidSignup.user_id == user.id
+                )
+            )
+
+            await session.execute(
+                delete(RaidReserve).where(
+                    RaidReserve.raid_id == raid_id,
+                    RaidReserve.user_id == user.id
+                )
+            )
+
+            await session.commit()
+
+            embed = discord.Embed(
+                title=raid.name,
+                color=discord.Color.purple()
+            )
+
+            embed.add_field(
+                name="",
+                value=f"You were removed by {ctx.author.display_name}"
+            )
+
+            await self.update_raid_message(raid_id)
+            await user.send(embed=embed)
+
         
     @commands.command(name="delraid")
     @commands.has_guild_permissions(manage_channels=True)
