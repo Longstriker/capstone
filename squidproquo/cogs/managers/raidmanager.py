@@ -152,7 +152,6 @@ class RaidManager(commands.Cog):
 
             for t_role in template.roles:
                 session.add(RaidRole(
-                    id=t_role.id,
                     raid_id=raid_id,
                     role_name=t_role.role_name,
                     max_count=t_role.max_count,
@@ -177,7 +176,7 @@ class RaidManager(commands.Cog):
                 if emoji:
                     await msg.add_reaction(emoji)
         await msg.add_reaction(self.CANCEL_EMOJI)
-    
+
     @commands.Cog.listener()
     async def on_raw_reaction_add(self, payload):
         if payload.user_id == self.bot.user.id:
@@ -484,7 +483,28 @@ class RaidManager(commands.Cog):
     @commands.has_guild_permissions(manage_channels=True)
     @commands.bot_has_permissions(send_messages=True)
     async def delete_raid(self, ctx, raid_id: str):
+        await ctx.message.delete(delay=1)
         async with SessionLocal() as session:
+            result = await session.execute(
+                select(Raid).where(
+                    Raid.raid_id == raid_id,
+                    Raid.guild_id == ctx.guild.id
+                )
+            )
+
+            raid = result.scalar_one_or_none()
+
+            if not raid:
+                return await ctx.reply("Raid not found", delete_after=5)
+            
+            channel = ctx.guild.get_channel(raid.channel_id)
+
+            if channel is None:
+                channel = ctx.guild.fetch_channel(raid.channel_id)
+                
+            msg = await channel.fetch_message(raid.message_id)
+            await msg.delete()
+            
             await session.execute(
                 delete(Raid).where(
                     Raid.raid_id == raid_id,
@@ -494,7 +514,7 @@ class RaidManager(commands.Cog):
 
             await session.commit()
 
-            await ctx.send(f"Raid `{raid_id}` has been deleted!")
+            await ctx.send(f"Raid `{raid_id}` has been deleted!", delete_after=10) 
 
 async def setup(bot):
     await bot.add_cog(RaidManager(bot))
