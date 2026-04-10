@@ -487,35 +487,55 @@ class RaidManager(commands.Cog):
         await ctx.message.delete(delay=1)
         async with SessionLocal() as session:
             result = await session.execute(
-                select(Raid).where(
+                select(Raid)
+                .where(
                     Raid.raid_id == raid_id,
                     Raid.guild_id == ctx.guild.id
                 )
+                .options(
+                    selectinload(Raid.signups),
+                    selectinload(Raid.reserves)
+                )
             )
-
-            raid = result.scalar_one_or_none()
+            
+            raid = result.scalars().first()
 
             if not raid:
                 return await ctx.reply("Raid not found", delete_after=5)
             
+            users = [s.user_id for s in raid.signups] + [r.user_id for r in raid.reserves]
+
             channel = ctx.guild.get_channel(raid.channel_id)
 
             if channel is None:
                 channel = ctx.guild.fetch_channel(raid.channel_id)
-                
+
             msg = await channel.fetch_message(raid.message_id)
-            await msg.delete()
-            
+
             await session.execute(
-                delete(Raid).where(
+                delete(Raid)
+                .where(
                     Raid.raid_id == raid_id,
                     Raid.guild_id == ctx.guild.id
                 )
             )
 
             await session.commit()
-
+            await msg.delete()
             await ctx.send(f"Raid `{raid_id}` has been deleted!", delete_after=10) 
+                      
+            embed = discord.Embed(
+                title=raid.name,
+                color=discord.Color.dark_red()
+            )
+            embed.add_field(
+                name="",
+                value=f"Unfortunately, {raid.name} on <t:{int(raid.datetime.timestamp())}:F> has been canceled!"
+            )
+            
+            for user_id in users:
+                user = await self.bot.fetch_user(user_id)
+                await user.send(embed=embed)
 
 async def setup(bot):
     await bot.add_cog(RaidManager(bot))
