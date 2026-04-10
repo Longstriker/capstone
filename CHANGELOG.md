@@ -176,6 +176,7 @@
     - Implemented being able to slot yourself on the bench
 
 - Honeypot
+  - Stemed from [this reddit post](https://www.reddit.com/r/discordapp/comments/1sgynz7/how_to_autoban_people/)
   - Added `!createhoneypot`
     - Makes a honey pot channel
   - Added `on_message` listener

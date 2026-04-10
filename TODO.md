@@ -14,7 +14,6 @@
 - Focus on the default discord.py dynamic help system that already exists
   - Can use that to facilitate grouping my commands by "modules"
 
-
 ## Website
 
 - Backend (Flask)
