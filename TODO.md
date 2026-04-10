@@ -14,6 +14,10 @@
 - Focus on the default discord.py dynamic help system that already exists
   - Can use that to facilitate grouping my commands by "modules"
 
+## Raids
+
+- Add option to just bench yourself right from the start (allowing for a known backup)
+
 ## Website
 
 - Backend (Flask)
