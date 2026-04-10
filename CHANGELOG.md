@@ -166,4 +166,14 @@
 - To-Do List
   - Added me a todo list to allow people to signup for a bench/reserve list at the start of signups and now just when a roll fills up
 
-### Total Hours: 34.5
+## 2026-04-10 - 2 Hours
+
+- Raids
+  - Added `remove_reactions` functions
+    - I was duplicating a lot of code for removing a reactions from a message so I made a seperate function
+  - Added `BENCH_EMOJI` constant
+  - Adjusted `on_raw_reaction_add`
+    - Implemented being able to slot yourself on the bench
+
+
+### Total Hours: 36.5
