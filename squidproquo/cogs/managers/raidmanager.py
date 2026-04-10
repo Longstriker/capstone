@@ -12,6 +12,7 @@ class RaidManager(commands.Cog):
         self.bot = bot
     
     CANCEL_EMOJI = "❌"
+    BENCH_EMOJI = "🪑"
     
     async def get_raid(self, raid_id):
         async with SessionLocal() as session:
@@ -88,7 +89,7 @@ class RaidManager(commands.Cog):
 
         if reserves:
             embed.add_field(
-                name="Reserves",
+                name="Bench",
                 value="\n".join(f"<@{u}>" for u in reserves),
                 inline=False
             )
@@ -112,7 +113,7 @@ class RaidManager(commands.Cog):
     @commands.has_guild_permissions(manage_channels=True)
     @commands.bot_has_permissions(send_messages=True)
     async def create_raid(self, ctx, template_id: int, date: str, time: str, *, raid_name: str = None):
-        await ctx.message.delete()
+        await ctx.message.delete(delay=1)
 
         try:
             dt = datetime.strptime(f"{date} {time}", "%m/%d/%Y %H:%M")
@@ -176,7 +177,14 @@ class RaidManager(commands.Cog):
                 emoji = self.bot.get_emoji(role.emoji_id)
                 if emoji:
                     await msg.add_reaction(emoji)
+        await msg.add_reaction(self.BENCH_EMOJI)
         await msg.add_reaction(self.CANCEL_EMOJI)
+    
+    async def remove_reactions(self, payload):
+        channel = self.bot.get_channel(payload.channel_id)
+        message = await channel.fetch_message(payload.message_id)
+        user = payload.member
+        await message.remove_reaction(payload.emoji, user)
 
     @commands.Cog.listener()
     async def on_raw_reaction_add(self, payload):
@@ -217,12 +225,34 @@ class RaidManager(commands.Cog):
 
                 await session.commit()
                 await self.update_raid_message(raid.raid_id)
-                channel = self.bot.get_channel(payload.channel_id)
-                message = await channel.fetch_message(payload.message_id)
-                user = payload.member
-                await message.remove_reaction(payload.emoji, user)
+                await self.remove_reactions(payload)
                 return
+            
+            if str(payload.emoji) == self.BENCH_EMOJI:
+                signed_up = any(s.user_id == user_id for s in raid.signups)
+                if signed_up:
+                    await session.execute(
+                        delete(RaidSignup).where(
+                            RaidSignup.raid_id == raid.raid_id,
+                            RaidSignup.user_id == user_id
+                        )
+                    )
+                    await session.commit()
 
+                bench_warmer = any(r.user_id == user_id for r in raid.reserves)
+                if bench_warmer:
+                    return await self.remove_reactions(payload)
+                
+                session.add(RaidReserve(
+                    raid_id=raid.raid_id,
+                    user_id=user_id
+                ))
+
+                await session.commit()
+                await self.update_raid_message(raid.raid_id)
+                await self.remove_reactions(payload)
+                return
+            
             role = next(
                 (r for r in raid.roles if r.emoji_id == payload.emoji.id),
                 None
@@ -274,11 +304,7 @@ class RaidManager(commands.Cog):
             await session.commit()
         
         await self.update_raid_message(raid.raid_id)
-
-        channel = self.bot.get_channel(payload.channel_id)
-        message = await channel.fetch_message(payload.message_id)
-        user = payload.member
-        await message.remove_reaction(payload.emoji, user)
+        await self.remove_reactions(payload)
     
     @commands.command(name="listraids")
     @commands.has_guild_permissions(manage_channels=True)
