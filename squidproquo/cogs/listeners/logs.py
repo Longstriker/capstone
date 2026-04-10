@@ -3,7 +3,7 @@ import discord
 from discord.ext import commands
 from datetime import datetime, timezone
 
-LOG_CHANNEL_ID = 1478503884455542985
+LOG_CHANNEL_ID = 1491629771392679956
 
 class Logging(commands.Cog):
     def __init__(self, bot):
@@ -137,7 +137,7 @@ class Logging(commands.Cog):
         await self._send_log(embed)
 
     @commands.Cog.listener()
-    async def on_mod_ban( self, guild: discord.Guild, user: discord.Member, moderator: discord.Member, reason: str):
+    async def on_mod_ban(self, guild: discord.Guild, user: discord.Member, moderator: discord.Member, reason: str):
         self._pending_mod.add(user.id)
         embed = self._embed("Member Banned", discord.Color.dark_red())
         embed.set_thumbnail(url=user.display_avatar.url)
