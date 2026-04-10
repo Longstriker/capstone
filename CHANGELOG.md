@@ -166,7 +166,7 @@
 - To-Do List
   - Added me a todo list to allow people to signup for a bench/reserve list at the start of signups and now just when a roll fills up
 
-## 2026-04-10 - 2 Hours
+## 2026-04-10 - 4 Hours
 
 - Raids
   - Added `remove_reactions` functions
@@ -175,5 +175,31 @@
   - Adjusted `on_raw_reaction_add`
     - Implemented being able to slot yourself on the bench
 
+- Honeypot
+  - Added `!createhoneypot`
+    - Makes a honey pot channel
+  - Added `on_message` listener
+    - Checks if a message has been sent in a honey pot channel
+    - If a message has been sent that user gets banned :)
+  - Added !delhoneypot`
+    - Removes honey pot channel and embed
 
-### Total Hours: 36.5
+- Logs
+  - Adjusted `LOG_CHANNEL_ID` constant
+    - Different discord server im testing in than 266
+      - This will eventually be changed to a dynamic thing that supports multiple server
+  - Fixed `on_mod_ban` function
+    - fixed erroneous indentation
+ 
+- Models
+  - Added `HoneyPot` class
+    - Allows storage of message_id, channel_id, and guild_id of honeypot
+
+- To-Do List
+  - Removed bench from raid since I finished that this morning
+
+
+  
+
+
+### Total Hours: 38.5
