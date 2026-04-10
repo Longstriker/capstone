@@ -157,4 +157,13 @@
   - Adjusted `!delraid`
     - Will now delete the raid signup message aswell
 
-### Total Hours: 32.5
+## 2026-04-09 - 2 Hours
+
+- Raids
+  - Adjusted `!delraid`
+    - Will now notify all people signed up or on reserved list if the raid was deleted
+
+- To-Do List
+  - Added me a todo list to allow people to signup for a bench/reserve list at the start of signups and now just when a roll fills up
+
+### Total Hours: 34.5
