@@ -74,3 +74,11 @@ class TemplateRole(Base):
 
     template = relationship("RaidTemplate", back_populates="roles")
     raid_roles = relationship("RaidRole", back_populates="template_role")
+
+class HoneyPot(Base):
+    __tablename__ = "honeypot"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    message_id = Column(BigInteger)
+    channel_id = Column(BigInteger)
+    guild_id = Column(BigInteger)
