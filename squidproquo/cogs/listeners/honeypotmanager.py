@@ -9,7 +9,7 @@ class HoneypotManager(commands.Cog):
         self.bot = bot
     
     @commands.command(name="createhoneypot")
-    @commands.has_guild_permissions(manage_channels=True, ban_members=True)
+    @commands.has_guild_permissions(manage_channels=True, ban_members=True, manage_guild=True)
     @commands.bot_has_guild_permissions(ban_members=True, send_messages=True, manage_channels=True)
     async def create_honeypot(self, ctx):
         await ctx.message.delete(delay=1)
@@ -60,6 +60,8 @@ class HoneypotManager(commands.Cog):
                     print(e)
 
     @commands.command(name="delhoneypot")
+    @commands.has_guild_permissions(manage_channels=True, ban_members=True, manage_guild=True)
+    @commands.bot_has_guild_permissions(manage_messages=True)
     async def delete_honeypot(self, ctx):
         await ctx.message.delete(delay=1)
         async with SessionLocal() as session:
