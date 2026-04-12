@@ -237,5 +237,7 @@
       - its now dynamic and set by the guild owner
     - Removed database schema update
       - Added Model classs
+    - Added a delete command to implement
+    - Fix the log channel bug lmao
 
 ### Total Hours: 43
