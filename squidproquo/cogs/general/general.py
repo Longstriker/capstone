@@ -26,6 +26,6 @@ class General(commands.Cog):
         embed.add_field(name="Account Created", value=member.created_at.strftime("%Y-%m-%d"), inline=True)
 
         await ctx.send(embed=embed)
-
+        
 async def setup(bot):
     await bot.add_cog(General(bot))
