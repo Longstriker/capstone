@@ -1,3 +1,7 @@
+## Refactoring
+
+Start breaking code out into multiple files I don't like managing 250+ line files
+
 ## Error Handling
 
 - Create a centralized error handler
@@ -33,8 +37,6 @@
 
 ## Logging
 
-- No more hardcoded log channel (allowing for this bot to be in more than one server)
-  - This is prob gonna require an updated database schema so i can store a log channel id + guild id to reference for logging
 - Finish logging
   - Current Logs:
     - member joining server
