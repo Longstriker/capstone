@@ -46,8 +46,6 @@ Start breaking code out into multiple files I don't like managing 250+ line file
   - member joining voice channel
   - member leaving voice channel
   - channel permissions update
-  - avatar changes
-  - name changes
   - member timeout
   - member remove timeout
   - channel creation
