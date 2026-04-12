@@ -1,5 +1,7 @@
 from datetime import datetime, timezone
 import discord
+from discord import PermissionOverwrite
+from discord.utils import maybe_coroutine
 from discord.ext import commands
 from squidproquo.database import SessionLocal
 from squidproquo.models import Logger
@@ -56,6 +58,38 @@ class LogFunctions(commands.Cog):
             color=color,
             timestamp=datetime.now(timezone.utc),
         )
+
+    def diff_overwrites(before_map, after_map):
+        PERM_ATTRS = [
+        "add_reactions", "administrator", "attach_files", "ban_members", "change_nickname",
+        "connect", "create_instant_invite", "deafen_members", "embed_links", "external_emojis",
+        "manage_channels", "manage_emojis", "manage_guild", "manage_messages", "manage_nicknames",
+        "manage_permissions", "manage_roles", "manage_webhooks", "mention_everyone", "move_members",
+        "mute_members", "priority_speaker", "read_messages", "read_message_history", "read_messages",
+        "send_messages", "send_tts_messages", "speak", "stream", "use_application_commands",
+        "use_external_emojis", "use_external_stickers", "use_slash_commands", "view_channel",
+        "view_guild_insights", "view_audit_log", "view_guild"
+        ]
+        diffs = []
+        keys = set(before_map.keys()) | set(after_map.keys())
+        for target in keys:
+            bo = before_map.get(target)
+            ao = after_map.get(target)
+            if bo is None and ao is not None:
+                diffs.append((target, "added", ao))
+                continue
+            if bo is not None and ao is None:
+                diffs.append((target, "removed", bo))
+                continue
+            perm_changes = {}
+            for perm in PERM_ATTRS:
+                bval = getattr(bo, perm, None)
+                aval = getattr(ao, perm, None)
+                if bval != aval:
+                    perm_changes[perm] = (bval, aval)
+            if perm_changes:
+                diffs.append((target, "changed", perm_changes))
+        return diffs
 
 async def setup(bot):
     await bot.add_cog(LogFunctions(bot))
