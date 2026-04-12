@@ -5,7 +5,6 @@ from squidproquo.cogs.logs.logfunctions import LogFunctions
 class LogMembers(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        self._pending_mod: set[int] = set()
 
     @commands.Cog.listener()
     async def on_member_join(self, member: discord.Member):
