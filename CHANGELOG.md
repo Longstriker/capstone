@@ -164,7 +164,7 @@
     - Will now notify all people signed up or on reserved list if the raid was deleted
 
 - To-Do List
-  - Added me a todo list to allow people to signup for a bench/reserve list at the start of signups and now just when a roll fills up
+  - Added me a todo list to allow people to signup for a bench/reserve list at the start of signups and now just when a role fills up
 
 ## 2026-04-10 - 4 Hours
 
@@ -176,7 +176,7 @@
     - Implemented being able to slot yourself on the bench
 
 - Honeypot
-  - Stemed from [this reddit post](https://www.reddit.com/r/discordapp/comments/1sgynz7/how_to_autoban_people/)
+  - Stemmed from [this reddit post](https://www.reddit.com/r/discordapp/comments/1sgynz7/how_to_autoban_people/)
   - Added `!createhoneypot`
     - Makes a honey pot channel
   - Added `on_message` listener
@@ -191,7 +191,7 @@
       - This will eventually be changed to a dynamic thing that supports multiple server
   - Fixed `on_mod_ban` function
     - fixed erroneous indentation
- 
+
 - Models
   - Added `HoneyPot` class
     - Allows storage of message_id, channel_id, and guild_id of honeypot
@@ -199,8 +199,32 @@
 - To-Do List
   - Removed bench from raid since I finished that this morning
 
+## 2026-04-11 - 3 Hours
 
-  
+- Honeypot
+  - Adjusted `!createhoneypot`
+    - Fixed needed permissions to invoke the command
+  - Adjusted `!delhoneypot`
+    - Added needed permissions to invoke the command
 
+- Logs
+  - Removed `LOG_CHANNEL_ID` constant
+    - Unneeded now
+  - Added `!setlogchannel`
+    - Add channel id and guild id from where the command was executed to support the bot in multiple servers
+  - Adjusted all `_send_log` calls to include the guild_id that the log will be sent in
 
-### Total Hours: 38.5
+- Models
+  - Added `logger` class
+    - Allows storage of channel_id and guild_id that i can retrieve for log feature
+
+- To-Do List
+  - Added a `Refactoring` to-do category
+    - some of these changes have ended with a lot of files being 300+ lines of code, especially with the logging to do list that will make the logging file alone like 1000+ loc with everything I want to log I want to split raid into called functions vs commands, for templates I want just move all role commands to a seperate file even though they affect templates?, and for logging ill split it into like moderation, message, voice, etc to make it easier to find different functions
+  - Logging
+    - Removed hardcoded log channel
+      - its now dynamic and set by the guild owner
+    - Removed database schema update
+      - Added Model classs
+
+### Total Hours: 41.5
