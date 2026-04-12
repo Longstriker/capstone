@@ -1,7 +1,7 @@
 import asyncio
+from datetime import datetime, timezone
 import discord
 from discord.ext import commands
-from datetime import datetime, timezone
 from squidproquo.database import SessionLocal
 from squidproquo.models import Logger
 from sqlalchemy import select
@@ -10,21 +10,6 @@ class Logging(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
         self._pending_mod: set[int] = set()
-
-    @commands.command(name="setlogchannel")
-    @commands.has_guild_permissions(manage_channels=True)
-    @commands.bot_has_guild_permissions(manage_channels=True)
-    async def set_log_channel(self, ctx):
-        await ctx.message.delete(delay=1)
-        await ctx.send(f"**{ctx.channel.mention}** has been made the log channel for **{ctx.guild.name}**!")
-
-        async with SessionLocal() as session:
-            session.add(Logger(
-                channel_id=ctx.channel.id,
-                guild_id=ctx.guild.id
-            ))
-
-            await session.commit()       
 
     async def _send_log(self, embed: discord.Embed, guild_id: int):
         async with SessionLocal() as session:
@@ -38,7 +23,7 @@ class Logging(commands.Cog):
             logger = result.scalars().first()
 
             if not logger:
-                return print(f"Log Failure {guild_id}")
+                return print(f"[{datetime.now()}] - {guild_id} doesn't have a log channel set!")
             
             channel = self.bot.get_channel(logger.channel_id)
             if channel is None:
@@ -46,7 +31,7 @@ class Logging(commands.Cog):
             try:
                 await channel.send(embed=embed)
             except Exception as e:
-                print(e)
+                print(f"[{datetime.now()}] - {e}")
         
     @staticmethod
     def _embed(title: str, color: discord.Color) -> discord.Embed:
@@ -121,19 +106,19 @@ class Logging(commands.Cog):
 
     @commands.Cog.listener()
     async def on_message_edit(self, before: discord.Message, after: discord.Message):
-        if before.author.bot or not before.guild:
-            return
-        if before.content == after.content:
-            return
-        
-        embed = self._embed("Message Edited", discord.Color.blue())
-        embed.add_field(name="Author", value=f"{before.author.mention} (`{before.author}`)", inline=True)
-        embed.add_field(name="Channel", value=before.channel.mention, inline=True)
-        embed.add_field(name="Before", value=before.content[:1024] or "*empty*", inline=False)
-        embed.add_field(name="After", value=after.content[:1024] or "*empty*", inline=False)
-        embed.add_field(name="Jump", value=f"[Go to message]({after.jump_url})", inline=False)
-        embed.set_footer(text=f"Message ID: {before.id}")
-        await self._send_log(embed, after.guild.id)
+            if before.author.bot or not before.guild:
+                return
+            if before.content == after.content:
+                return
+            
+            embed = self._embed("Message Edited", discord.Color.blue())
+            embed.add_field(name="Author", value=f"{before.author.mention} (`{before.author}`)", inline=True)
+            embed.add_field(name="Channel", value=before.channel.mention, inline=True)
+            embed.add_field(name="Before", value=before.content[:1024] or "*empty*", inline=False)
+            embed.add_field(name="After", value=after.content[:1024] or "*empty*", inline=False)
+            embed.add_field(name="Jump", value=f"[Go to message]({after.jump_url})", inline=False)
+            embed.set_footer(text=f"Message ID: {before.id}")
+            await self._send_log(embed, after.guild.id)
 
     @commands.Cog.listener()
     async def on_member_update(self, before: discord.Member, after: discord.Member):

@@ -4,7 +4,7 @@ from squidproquo.database import SessionLocal
 from squidproquo.models import HoneyPot
 from sqlalchemy import select, delete
 
-class HoneypotManager(commands.Cog):
+class HoneyPotCmdsListener(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
     
@@ -98,4 +98,4 @@ class HoneypotManager(commands.Cog):
             await ctx.send(f"Honeypot has been delete!", delete_after=5)
 
 async def setup(bot):
-    await bot.add_cog(HoneypotManager(bot))
+    await bot.add_cog(HoneyPotCmdsListener(bot))
