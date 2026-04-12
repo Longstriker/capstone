@@ -199,7 +199,7 @@
 - To-Do List
   - Removed bench from raid since I finished that this morning
 
-## 2026-04-11 - 3 Hours
+## 2026-04-11 - 4.5 Hours
 
 - Honeypot
   - Adjusted `!createhoneypot`
@@ -214,6 +214,17 @@
     - Add channel id and guild id from where the command was executed to support the bot in multiple servers
   - Adjusted all `_send_log` calls to include the guild_id that the log will be sent in
 
+- [Webserver](https://squidproquo.cnsalab.net/)
+  - Added CNSACA Root Certificate
+  - Setup nginx
+    - Added sites-available file to handle requests
+      - Forces users to https
+      - Currently points to static site at /var/www/squidproquo.cnsalab.net
+        - This will be changed to proxy to flask port 5000 when I get around to webserver stuffs
+      - Added proxy for flask webserver (commented out for now)
+  - Add bash script (/opt/certs/renew.sh) to get new certificates and restart nginx
+  - Setup cronjob to run the bash script every day at midnight since certs only last 24 hours
+
 - Models
   - Added `logger` class
     - Allows storage of channel_id and guild_id that i can retrieve for log feature
@@ -227,4 +238,4 @@
     - Removed database schema update
       - Added Model classs
 
-### Total Hours: 41.5
+### Total Hours: 43
