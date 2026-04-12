@@ -6,7 +6,7 @@ class Timeout(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
     
-    @commands.command(name="timeout", help='Mutes the specified user from chatting and joining channels')
+    @commands.command(name="mute", help='Mutes the specified user from chatting and joining channels')
     @commands.has_permissions(moderate_members=True)
     @commands.bot_has_permissions(moderate_members=True)
     async def timeout(self, ctx: commands.Context, member: discord.Member, seconds: int = 300, *, reason: str = "No reason provided"): 
@@ -25,9 +25,10 @@ class Timeout(commands.Cog):
             return
 
         await member.timeout(datetime.timedelta(seconds=seconds), reason=reason)
+        self.bot.dispatch("mod_timeout", ctx.guild, member, ctx.author, reason)
         await ctx.reply(f"{member} has been timed out for {seconds} seconds!", delete_after=5)
 
-    @commands.command(name="untimeout", help='Removes the timeout from the specified user')
+    @commands.command(name="unmute", help='Removes the timeout from the specified user')
     @commands.has_permissions(moderate_members=True)
     @commands.bot_has_permissions(moderate_members=True)
     async def untimeout(self, ctx: commands.Context, member: discord.Member, *, reason: str = "User has been untimed out"):
@@ -38,6 +39,7 @@ class Timeout(commands.Cog):
             return
         
         await member.timeout(None, reason=reason)
+        self.bot.dispatch("mod_untimeout", ctx.guild, member, ctx.author, reason)
         await ctx.reply(f"{member} has been untimed out!", delete_after=5)
 
     @timeout.error
@@ -48,7 +50,7 @@ class Timeout(commands.Cog):
             await ctx.reply("You don't have permissions to use this command.", delete_after=5)
         elif isinstance(error, commands.BadArgument) or isinstance(error, commands.MissingRequiredArgument):
             await ctx.message.delete(delay=1)
-            await ctx.reply("Please provide valid arguments. Usage `!timeout [@USER] [TIME IN SECONDS (DEFAULT: 300)] [REASON (DEFAULT: No Reason Provided)]", delete_after=5)
+            await ctx.reply("Please provide valid arguments. Usage `!mute/unmute [@USER] [TIME IN SECONDS (DEFAULT: 300)] [REASON (DEFAULT: No Reason Provided)]", delete_after=5)
         else:
             raise error
 
