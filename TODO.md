@@ -9,7 +9,7 @@ Start breaking code out into multiple files I don't like managing 250+ line file
   - missing arg
   - invalid arg
   - permissions issue
-- maybe log errors to database for storage?
+- maybe log errors to error.log file?
 - Keep these error messages user friendly
 
 ## Help Command Overhaul
@@ -37,36 +37,27 @@ Start breaking code out into multiple files I don't like managing 250+ line file
 
 ## Logging
 
-- On log channel creation make sure that a log channel doesn't already exist (if 2 log channels set right now it will just pick one randomly to send a message lmao)
-- Delete log channels
-
-- Finish logging
-  - Current Logs:
-    - member joining server
-    - member leaving server
-    - messaging deletion
-    - message edit
-    - member role update
-    - mod kick
-    - mod ban
-    - bon unban
-
-  - Future Logs:
-    - member joining voice channel
-    - member leaving voice channel
-    - channel permissions update
-    - avatar changes
-    - name changes
-    - member timeout
-    - member remove timeout
-    - channel creation
-    - channel update
-    - channel deletion
-    - role creation
-    - role update
-    - role deletion
-    - server updates
-    - emoji changes
+- Ability to turn on and off log modules independently
+  - only want to log channel events?
+  - dont want to log channel events?
+  - only want name changes?
+  - you get the idea by now
+- Log Expansion:
+  - member joining voice channel
+  - member leaving voice channel
+  - channel permissions update
+  - avatar changes
+  - name changes
+  - member timeout
+  - member remove timeout
+  - channel creation
+  - channel update
+  - channel deletion
+  - role creation
+  - role update
+  - role deletion
+  - server updates
+  - emoji changes
 
 ## Youtube / Twitch / Game
 
