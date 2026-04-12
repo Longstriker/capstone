@@ -37,6 +37,9 @@ Start breaking code out into multiple files I don't like managing 250+ line file
 
 ## Logging
 
+- On log channel creation make sure that a log channel doesn't already exist (if 2 log channels set right now it will just pick one randomly to send a message lmao)
+- Delete log channels
+
 - Finish logging
   - Current Logs:
     - member joining server
