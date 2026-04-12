@@ -82,3 +82,10 @@ class HoneyPot(Base):
     message_id = Column(BigInteger)
     channel_id = Column(BigInteger)
     guild_id = Column(BigInteger)
+
+class Logger(Base):
+    __tablename__ = "logger"
+
+    id = Column (Integer, primary_key=True, autoincrement=True)
+    channel_id = Column(BigInteger)
+    guild_id = Column(BigInteger)
