@@ -240,4 +240,97 @@
     - Added a delete command to implement
     - Fix the log channel bug lmao
 
+## 2026-04-12 - x hours (3 so far)
+
+- Refactoring
+  - Cogs
+    - Listeners
+      - Removed folder
+    - HoneyPot
+      - Moved into general sinces its just a fun feature I added based off a reddit post and comments
+    - Managers
+      - Split into Seperate subdirectorys
+        - Raids
+          - raidfunctions
+            - `build_embed`
+            - `get_raid`
+            - `remove_reactions`
+            - `update_raid_message`
+          - raidcommands
+            - `!createraid`
+            - `!listraids`
+            - '!delsignup
+            - `addsignup`
+            - `delsignup`
+          - raidlisteners
+            - `on_raw_reaction_add`
+        - Templates
+          - templatecommands
+            - `!createtemplate`
+            - `!listtemplates`
+            - `!deltemplate`
+        - Roles
+          - rolecommands
+            - `!addrole`
+            - `!listroles`
+            - `!delrole`
+    - Logs
+      - Now has its own folder
+      - Split Logs Into Seperate Files
+        - logcommands
+          - `!setlogchannel` - DONE
+          - `!dellogchannel` - DONE
+        - logfunctions
+          - `_send_log` - WIP
+          - `_embed` - WIP
+        - moderationlisteners
+          - `mod kick` - DONE
+          - `mod ban` - DONE
+          - `mod unban` - DONE
+          - `mod timeout` - WIP
+          - `mod remove timeout` - WIP
+        - messagelisteners
+          - `message deletion` - DONE
+          - `message edit` - DONE
+        - memberlisteners
+          - `member join server` - DONE
+          - `member leave server` - DONE
+          - `member role update` - DONE
+          - `avatar changes` - WIP
+          - `name changes` - WIP
+        - channelisteners
+          - `join voice channel` - WIP
+          - `leave voice channel` - WIP
+          - `channel permissions update` - WIP
+          - `channel creation` - WIP
+          - `channel update` - WIP
+          - `channel deletion` - WIP
+        - serverlisteners
+          - `role creation` - WIP
+          - `role update` - WIP
+          - `role deletion` - WIP
+          - `server updates` - WIP
+          - `emoji changes` - WIP
+
+- Logs
+  - Adjusted `!setlogchannel`
+    - Now checks to see if the guild already has a log channel
+      - If does it prevents a new only from being created and prints an error that points the user to the current log channel
+  - Added `!dellogchannel`
+    - Checks to see if a log channel exists
+      - If doesn't exist it returns an error
+      - If does exist it will delete it from the database
+
+- README.md
+  - Finally put some text into it
+  - Install and Run Instructions
+
+- Versioning
+  - Bumped Versioning sinces its an arbitrary number anyway lmao
+
+- To-Do List
+  - Logging
+    - Added Module based logging goal
+    - Just make future logging todos
+
 ### Total Hours: 43
