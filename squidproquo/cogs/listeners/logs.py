@@ -2,26 +2,52 @@ import asyncio
 import discord
 from discord.ext import commands
 from datetime import datetime, timezone
-
-LOG_CHANNEL_ID = 1491629771392679956
+from squidproquo.database import SessionLocal
+from squidproquo.models import Logger
+from sqlalchemy import select
 
 class Logging(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
         self._pending_mod: set[int] = set()
 
-    async def _send_log(self, embed: discord.Embed):
-        channel = self.bot.get_channel(LOG_CHANNEL_ID)
-        if channel is None:
+    @commands.command(name="setlogchannel")
+    @commands.has_guild_permissions(manage_channels=True)
+    @commands.bot_has_guild_permissions(manage_channels=True)
+    async def set_log_channel(self, ctx):
+        await ctx.message.delete(delay=1)
+        await ctx.send(f"**{ctx.channel.mention}** has been made the log channel for **{ctx.guild.name}**!")
+
+        async with SessionLocal() as session:
+            session.add(Logger(
+                channel_id=ctx.channel.id,
+                guild_id=ctx.guild.id
+            ))
+
+            await session.commit()       
+
+    async def _send_log(self, embed: discord.Embed, guild_id: int):
+        async with SessionLocal() as session:
+            result = await session.execute(
+                select(Logger)
+                .where(
+                    Logger.guild_id == guild_id
+                )
+            )
+
+            logger = result.scalars().first()
+
+            if not logger:
+                return print(f"Log Failure {guild_id}")
+            
+            channel = self.bot.get_channel(logger.channel_id)
+            if channel is None:
+                channel = await self.bot.fetch_channel(logger.channel_id)
             try:
-                channel = await self.bot.fetch_channel(LOG_CHANNEL_ID)
-            except discord.NotFound:
-                return
-        try:
-            await channel.send(embed=embed)
-        except discord.Forbidden:
-            pass
-    
+                await channel.send(embed=embed)
+            except Exception as e:
+                print(e)
+        
     @staticmethod
     def _embed(title: str, color: discord.Color) -> discord.Embed:
         return discord.Embed(
@@ -46,7 +72,7 @@ class Logging(commands.Cog):
         )
         embed.add_field(name="Member Count", value=str(member.guild.member_count), inline=True)
         embed.set_footer(text=f"ID: {member.id}")
-        await self._send_log(embed)
+        await self._send_log(embed, member.guild.id)
     
     @commands.Cog.listener()
     async def on_member_remove(self, member: discord.Member):
@@ -71,7 +97,7 @@ class Logging(commands.Cog):
         roles = [r.mention for r in member.roles if r.name != "@everyone"]
         if roles:
             embed.add_field(name="Roles", value=" ".join(roles), inline=False)
-        await self._send_log(embed)
+        await self._send_log(embed, member.guild.id)
 
     @commands.Cog.listener()
     async def on_message_delete(self, message: discord.Message):
@@ -91,7 +117,7 @@ class Logging(commands.Cog):
                 inline=False,
             )
         embed.set_footer(text=f"Message ID: {message.id}")
-        await self._send_log(embed)
+        await self._send_log(embed, message.guild.id)
 
     @commands.Cog.listener()
     async def on_message_edit(self, before: discord.Message, after: discord.Message):
@@ -107,7 +133,7 @@ class Logging(commands.Cog):
         embed.add_field(name="After", value=after.content[:1024] or "*empty*", inline=False)
         embed.add_field(name="Jump", value=f"[Go to message]({after.jump_url})", inline=False)
         embed.set_footer(text=f"Message ID: {before.id}")
-        await self._send_log(embed)
+        await self._send_log(embed, after.guild.id)
 
     @commands.Cog.listener()
     async def on_member_update(self, before: discord.Member, after: discord.Member):
@@ -123,7 +149,7 @@ class Logging(commands.Cog):
         if removed:
             embed.add_field(name="Removed", value=" ".join(r.mention for r in removed), inline=True)
         embed.set_footer(text=f"User ID: {after.id}")
-        await self._send_log(embed)
+        await self._send_log(embed, after.guild.id)
     
     @commands.Cog.listener()
     async def on_mod_kick(self, guild: discord.Guild, user: discord.Member, moderator: discord.Member, reason: str):
@@ -134,7 +160,7 @@ class Logging(commands.Cog):
         embed.add_field(name="Moderator", value=f"{moderator.mention} (`{moderator}`)", inline=True)
         embed.add_field(name="Reason", value=reason or "No reason provided", inline=True)
         embed.set_footer(text=f"User ID: {user.id}")
-        await self._send_log(embed)
+        await self._send_log(embed, guild.id)
 
     @commands.Cog.listener()
     async def on_mod_ban(self, guild: discord.Guild, user: discord.Member, moderator: discord.Member, reason: str):
@@ -145,7 +171,7 @@ class Logging(commands.Cog):
         embed.add_field(name="Moderator", value=f"{moderator.mention} (`{moderator}`)", inline=True)
         embed.add_field(name="Reason", value=reason or "No reason provided", inline=True)
         embed.set_footer(text=f"User ID: {user.id}")
-        await self._send_log(embed)
+        await self._send_log(embed, guild.id)
 
     @commands.Cog.listener()
     async def on_mod_unban(self, guild: discord.Guild, user: discord.User, moderator: discord.Member):
@@ -154,7 +180,7 @@ class Logging(commands.Cog):
         embed.add_field(name="User", value=f"{user} (`{user.id}`)", inline=False)
         embed.add_field(name="Moderator", value=f"{moderator.mention} (`{moderator}`)", inline=True)
         embed.set_footer(text=f"User ID: {user.id}")
-        await self._send_log(embed)
+        await self._send_log(embed, guild.id)
 
 async def setup(bot):
     await bot.add_cog(Logging(bot))
