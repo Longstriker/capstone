@@ -82,7 +82,7 @@ class LogChannels(commands.Cog):
                 elif kind == "removed":
                     embed.add_field(name=f"Override removed", value=f"{target.mention} has been removed from {before.mention}", inline=False)
                 else:
-                    lines = [f"{perm}: {b} -> {a}" for perm, (b, a) in data.items()]
+                    lines = [f"{perm}: {b} → {a}" for perm, (b, a) in data.items()]
                     if isinstance(target, discord.Member):
                         embed.add_field(name="User", value=f"{target.mention}", inline=True)
                     else:
