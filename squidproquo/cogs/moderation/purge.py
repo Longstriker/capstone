@@ -20,6 +20,7 @@ class Purge(commands.Cog):
         
 
         deleted = await ctx.channel.purge(limit=amount + 1)
+        self.bot.dispatch("purge", ctx.channel, ctx.author, amount)
         await ctx.send(f'Successfully deleted {len(deleted) - 1} messages.', delete_after=5)
     
     @purge.error
