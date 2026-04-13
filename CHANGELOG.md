@@ -199,7 +199,7 @@
 - To-Do List
   - Removed bench from raid since I finished that this morning
 
-## 2026-04-11 - 4.5 Hours
+## 2026-04-11 - 4.5 Hours (7:30 PM - 12 AM)
 
 - Honeypot
   - Adjusted `!createhoneypot`
@@ -240,7 +240,7 @@
     - Added a delete command to implement
     - Fix the log channel bug lmao
 
-## 2026-04-12 - x hours (3 so far)
+## 2026-04-12 - 11.5 hours (12 - 3 AM) (12 - 6:30 PM) (7:30 - 9:30 PM)
 
 - Refactoring
   - Cogs
@@ -252,28 +252,28 @@
       - Split into Seperate subdirectorys
         - Raids
           - raidfunctions
-            - `build_embed`
-            - `get_raid`
-            - `remove_reactions`
-            - `update_raid_message`
+            - `build_embed` - WIP
+            - `get_raid` - WIP
+            - `remove_reactions` - WIP
+            - `update_raid_message` - WIP
           - raidcommands
-            - `!createraid`
-            - `!listraids`
-            - '!delsignup
-            - `addsignup`
-            - `delsignup`
+            - `!createraid` - WIP
+            - `!listraids` - WIP
+            - `'!delsignup`
+            - `addsignup` - WIP
+            - `delsignup` - WIP
           - raidlisteners
-            - `on_raw_reaction_add`
+            - `on_raw_reaction_add` - WIP
         - Templates
           - templatecommands
-            - `!createtemplate`
-            - `!listtemplates`
-            - `!deltemplate`
+            - `!createtemplate` - WIP
+            - `!listtemplates` - WIP
+            - `!deltemplate` - WIP
         - Roles
           - rolecommands
-            - `!addrole`
-            - `!listroles`
-            - `!delrole`
+            - `!addrole` - WIP
+            - `!listroles` - WIP
+            - `!delrole` - WIP
     - Logs
       - Now has its own folder
       - Split Logs Into Seperate Files
@@ -281,36 +281,59 @@
           - `!setlogchannel` - DONE
           - `!dellogchannel` - DONE
         - logfunctions
-          - `_send_log` - WIP
-          - `_embed` - WIP
-        - moderationlisteners
+          - `send_log` - DONE
+          - `create_embed` - DONE
+          - Added `shared_guild_ids` function
+            - returns a set of guild ids
+          - Added `send_log_to_all_guilds` function
+            - listeners on users dont have a guild attached so I have to call `shared_guild_ids` to get all the guild ids a specific user is in then I can log to those guilds when they change their avatar, username, or global nickname
+          - Added `diff_overwrites` functions
+            - Compares two dictionary of permissions to see what changed this actually took me like 2 hours :(
+        - logmoderation
+          - `member leave server` - DONE
           - `mod kick` - DONE
           - `mod ban` - DONE
           - `mod unban` - DONE
-          - `mod timeout` - WIP
-          - `mod remove timeout` - WIP
-        - messagelisteners
+          - `mod timeout` - DONE
+          - `mod remove timeout` - DONE
+        - logmessages
           - `message deletion` - DONE
           - `message edit` - DONE
-        - memberlisteners
+          - `message purge` - DONE
+        - logmembers
           - `member join server` - DONE
-          - `member leave server` - DONE
           - `member role update` - DONE
-          - `avatar changes` - WIP
-          - `name changes` - WIP
-        - channelisteners
-          - `join voice channel` - WIP
-          - `leave voice channel` - WIP
-          - `channel permissions update` - WIP
-          - `channel creation` - WIP
-          - `channel update` - WIP
-          - `channel deletion` - WIP
-        - serverlisteners
-          - `role creation` - WIP
-          - `role update` - WIP
-          - `role deletion` - WIP
-          - `server updates` - WIP
-          - `emoji changes` - WIP
+          - `avatar changes` - DONE
+          - `name changes` - DONE
+            - server-based nickname changes
+            - global-based nickname changes
+            - actual username changes
+        - logchannels
+          - `join voice channel` - DONE
+          - `leave voice channel` - DONE
+          - `channel permissions update` - DONE
+          - `channel creation` - DONE
+          - `channel deletion` - DONE
+        - logservers
+          - `role creation` - DONE
+          - `role update` - DONE
+          - `role deletion` - DONE
+          - `server updates` - DONE
+            - server name changes
+            - server description changes
+            - server verification changes
+            - server icon changes
+            - server banner changes
+            - afk channel changes
+            - afk timeout changes
+            - system channge changes
+            - server explicit content filter changes
+            - server default notification changes (from only @mention to everyone)
+            - server owner changes
+          - logemojis
+            - `emoji creation` - DONE
+            - `emoji updates` - DONE
+            - `emoji deletion` - DONE
 
 - Logs
   - Adjusted `!setlogchannel`
@@ -321,16 +344,27 @@
       - If doesn't exist it returns an error
       - If does exist it will delete it from the database
 
+- Timeout
+  - Adjusted `!timeout`
+    - Now `!mute`
+  - Adjusted `!untimeout`
+    - Now `!unmute`
+  - Added dispatch for logging
+
 - README.md
   - Finally put some text into it
   - Install and Run Instructions
 
-- Versioning
-  - Bumped Versioning sinces its an arbitrary number anyway lmao
-
 - To-Do List
   - Logging
     - Added Module based logging goal
-    - Just make future logging todos
+    - Finally finished all logging features in this 11.5 hour day
 
-### Total Hours: 43
+- CHANGELOG.md
+  - Times
+    - started time tracking and not just hour tracking
+
+- Versioning
+  - Bumped Versioning sinces its an arbitrary number anyway lmao
+
+### Total Hours: 43 (Doesn't include 2026-04-12 yets)
