@@ -248,32 +248,6 @@
       - Removed folder
     - HoneyPot
       - Moved into general sinces its just a fun feature I added based off a reddit post and comments
-    - Managers
-      - Split into Seperate subdirectorys
-        - Raids
-          - raidfunctions
-            - `build_embed` - WIP
-            - `get_raid` - WIP
-            - `remove_reactions` - WIP
-            - `update_raid_message` - WIP
-          - raidcommands
-            - `!createraid` - WIP
-            - `!listraids` - WIP
-            - `'!delsignup`
-            - `addsignup` - WIP
-            - `delsignup` - WIP
-          - raidlisteners
-            - `on_raw_reaction_add` - WIP
-        - Templates
-          - templatecommands
-            - `!createtemplate` - WIP
-            - `!listtemplates` - WIP
-            - `!deltemplate` - WIP
-        - Roles
-          - rolecommands
-            - `!addrole` - WIP
-            - `!listroles` - WIP
-            - `!delrole` - WIP
     - Logs
       - Now has its own folder
       - Split Logs Into Seperate Files
@@ -367,4 +341,4 @@
 - Versioning
   - Bumped Versioning sinces its an arbitrary number anyway lmao
 
-### Total Hours: 43 (Doesn't include 2026-04-12 yets)
+### Total Hours: 54.5

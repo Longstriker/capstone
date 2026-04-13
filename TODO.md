@@ -1,6 +1,31 @@
 ## Refactoring
 
-Start breaking code out into multiple files I don't like managing 250+ line files
+- Managers
+  - Split into Seperate subdirectorys
+    - Raids
+      - raidfunctions
+        - `build_embed` - WIP
+        - `get_raid` - WIP
+        - `remove_reactions` - WIP
+        - `update_raid_message` - WIP
+      - raidcommands
+        - `!createraid` - WIP
+        - `!listraids` - WIP
+        - `'!delsignup`
+        - `addsignup` - WIP
+        - `delsignup` - WIP
+      - raidlisteners
+        - `on_raw_reaction_add` - WIP
+    - Templates
+      - templatecommands
+        - `!createtemplate` - WIP
+        - `!listtemplates` - WIP
+        - `!deltemplate` - WIP
+    - Roles
+      - rolecommands
+        - `!addrole` - WIP
+        - `!listroles` - WIP
+        - `!delrole` - WIP
 
 ## Error Handling
 
