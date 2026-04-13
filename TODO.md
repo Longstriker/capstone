@@ -42,20 +42,6 @@ Start breaking code out into multiple files I don't like managing 250+ line file
   - dont want to log channel events?
   - only want name changes?
   - you get the idea by now
-- Log Expansion:
-  - member joining voice channel
-  - member leaving voice channel
-  - channel permissions update
-  - member timeout
-  - member remove timeout
-  - channel creation
-  - channel update
-  - channel deletion
-  - role creation
-  - role update
-  - role deletion
-  - server updates
-  - emoji changes
 
 ## Youtube / Twitch / Game
 
