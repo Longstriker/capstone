@@ -1,7 +1,5 @@
 from datetime import datetime, timezone
 import discord
-from discord import PermissionOverwrite
-from discord.utils import maybe_coroutine
 from discord.ext import commands
 from squidproquo.database import SessionLocal
 from squidproquo.models import Logger
