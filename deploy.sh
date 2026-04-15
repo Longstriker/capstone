@@ -11,7 +11,7 @@ function clone_repo {
     sudo chown -R cicd:users $DEPLOY_DIR
 }
 
-function configure_system_service {
+function configure_system_service_discord_bot {
     cat > /lib/systemd/system/squidproquo.service <<EOF
 [Unit]
 Description=squidproquo discord bot
@@ -34,6 +34,30 @@ EOF
     sudo systemctl restart squidproquo
 }
 
+function configure_system_service_flask_webserver {
+    cat > /lib/systemd/system/squidproquo-webserver.service <<EOF
+[Unit]
+Description=squidproquo webserver
+After=syslog.target
+After=network.target
+
+[Service]
+Type=simple
+User=cicd
+Group=cicd
+ExeStart=/opt/squidproquo/venv/bin/flask
+Restart=always
+RestartSec=20
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    sudo ln -sf /lib/systemd/system/squidproquo-webserver /etc/systemd/system/squidproquo-webserver
+    sudo systemctl daemon-reload
+    sudo systemctl restart squidproquo-webserver
+
+}
+
 install_prereqs
 
 if [ ! -d $DEPLOY_DIR ]
@@ -51,4 +75,5 @@ pip install -e .
 
 sudo mv /home/cicd/.env $DEPLOY_DIR/squidproquo
 
-configure_system_service
+configure_system_service_discord_bot
+configure_system_service_flask_webserver

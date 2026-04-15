@@ -15,10 +15,12 @@ dependencies = [
   "python-dotenv",
   "sqlalchemy",
   "asyncpg",
+  "flask",
 ]
 
 [project.scripts]
 squid = "squidproquo.start:bot_run"
+flask = "squidproquo.flask:main"
 
 [build-system]
 requires = ["hatchling"]

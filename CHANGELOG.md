@@ -341,25 +341,36 @@
 - Versioning
   - Bumped Versioning sinces its an arbitrary number anyway lmao
 
-## 2026-04-15 - 0.5 Hours
+## 2026-04-15 - 1.5 Hours
 
 - Raids
-  - Adjusted `!delraid` 
+  - Adjusted `!delraid`
     - Embed that sends to users is now properly titled.
-  
+
+- Logs
+  - Fixed `on_purge`
+    - Lists how many were deleted and not how many the user wants to delete
+      - Fixes a case where there is less messages in a channel than how many the admin wants to delete
 - Database
   - Moved `DATABASE_ACCESS_URL` from being hardcoded to being an environmental variable
 
 - README.md
   - Update Changelog
-    - Link now works everytime changelog changes 
-  - Updated Prerequisites 
+    - Link now works everytime changelog changes
+  - Updated Prerequisites
     - Now includes needing a postgres database with username and password
   - Updated Instructions
-    - Now includes database environment variable 
+    - Now includes database environment variable
 
 - CI/CD
   - Updated ENV variable
     - Now includes database url
+  - Adjusted `deploy.sh`
+    - Now makes system servicce for flask webserver
 
-### Total Hours: 55
+- PyProject.toml
+  - Added flask
+    - Dependency
+    - Script
+
+### Total Hours: 56
