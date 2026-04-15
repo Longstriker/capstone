@@ -23,7 +23,7 @@
 
 - Put discord token and database access token in /squidproquo/.env
   - DISCORD_BOT_TOKEN format: `DISCORD_BOT_TOKEN={TOKEN}`
-  - DATABASE_ACCESS_URL format: `DATABASE_ACCESS_URL=postgresql+asyncpg://{USERNAME}:{PASSWORD}@{HOSTNAME/IP}/{DATABASE}
+  - DATABASE_ACCESS_URL format: `DATABASE_ACCESS_URL=postgresql+asyncpg://{USERNAME}:{PASSWORD}@{HOSTNAME/IP}/{DATABASE}`
 
 - Create Python Virtual Environment
   - `python{3} -m venv venv`
