@@ -341,4 +341,13 @@
 - Versioning
   - Bumped Versioning sinces its an arbitrary number anyway lmao
 
-### Total Hours: 54.5
+## 2026-04-15 - x Hours (0.5 Hours so far)
+
+- Database
+  - Moved `DATABASE_ACCESS_URL` from being hardcoded to being an environmental variable
+
+- README.md
+  - Updated Prerequisites to include needing a postgres database with username and password
+  - Updated Instructions to include database environment variable 
+
+### Total Hours: 54.5 (doesn't include 04-15 yet)

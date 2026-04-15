@@ -7,6 +7,9 @@
 **Prerequisites:**
 
 - Python>=3.12
+- PostgreSQL Server
+  - With database and superuser
+  - Note down database name, username, user password, and database hostname
 - Discord Bot Token
   - [Guide to make a Bot Account](https://discordpy.readthedocs.io/en/stable/discord.html)
 
@@ -18,8 +21,9 @@
 - Navigate into repo
   - `cd capstone`
 
-- Put discord token in /squidproquo/.env
-  - In this format: `DISCORD_BOT_TOKEN={TOKEN}`
+- Put discord token and database access token in /squidproquo/.env
+  - DISCORD_BOT_TOKEN format: `DISCORD_BOT_TOKEN={TOKEN}`
+  - DATABASE_ACCESS_URL format: `DATABASE_ACCESS_URL=postgresql+asyncpg://{USERNAME}:{PASSWORD}@{HOSTNAME/IP}/{DATABASE}
 
 - Create Python Virtual Environment
   - `python{3} -m venv venv`
