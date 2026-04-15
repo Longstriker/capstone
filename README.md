@@ -2,7 +2,7 @@
 
 ## Run Your Own
 
-[**Changelog**](https://gitlab.cnsalab.net/nhines/capstone/-/blob/712486e67ada1f4e166322f2ae04b04e4ad67f58/CHANGELOG.md)
+[**Changelog**](https://gitlab.cnsalab.net/nhines/capstone/-/blob/main/CHANGELOG.md)
 
 **Prerequisites:**
 

@@ -341,16 +341,25 @@
 - Versioning
   - Bumped Versioning sinces its an arbitrary number anyway lmao
 
-## 2026-04-15 - x Hours (0.5 Hours so far)
+## 2026-04-15 - 0.5 Hours
 
+- Raids
+  - Adjusted `!delraid` 
+    - Embed that sends to users is now properly titled.
+  
 - Database
   - Moved `DATABASE_ACCESS_URL` from being hardcoded to being an environmental variable
 
 - README.md
-  - Updated Prerequisites to include needing a postgres database with username and password
-  - Updated Instructions to include database environment variable 
+  - Update Changelog
+    - Link now works everytime changelog changes 
+  - Updated Prerequisites 
+    - Now includes needing a postgres database with username and password
+  - Updated Instructions
+    - Now includes database environment variable 
 
 - CI/CD
-  - Updated ENV variable to include database url
+  - Updated ENV variable
+    - Now includes database url
 
-### Total Hours: 54.5 (doesn't include 04-15 yet)
+### Total Hours: 55

@@ -551,7 +551,7 @@ class RaidManager(commands.Cog):
             await ctx.send(f"Raid `{raid_id}` has been deleted!", delete_after=10) 
                       
             embed = discord.Embed(
-                title=raid.name,
+                title=f"{raid.name} Has Been Cancelled!",
                 color=discord.Color.dark_red()
             )
             embed.add_field(
