@@ -350,4 +350,7 @@
   - Updated Prerequisites to include needing a postgres database with username and password
   - Updated Instructions to include database environment variable 
 
+- CI/CD
+  - Updated ENV variable to include database url
+
 ### Total Hours: 54.5 (doesn't include 04-15 yet)
