@@ -45,7 +45,7 @@ After=network.target
 Type=simple
 User=cicd
 Group=cicd
-ExeStart=/opt/squidproquo/venv/bin/flask
+ExecStart=/opt/squidproquo/venv/bin/flask
 Restart=always
 RestartSec=20
 
