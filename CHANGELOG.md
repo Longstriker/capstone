@@ -341,7 +341,25 @@
 - Versioning
   - Bumped Versioning sinces its an arbitrary number anyway lmao
 
-## 2026-04-15 - 1.5 Hours (12:15 - 12:45 PM) (2:00 - 3:30 PM) (10:50 - 11:30 PM)
+## 2026-04-15 - 2.5 Hours (12:15 - 12:45 PM) (2:00 - 3:30 PM) (10:50 - 12:30 PM)
+
+- Refactoring
+  - Cogs
+    - Raids
+      - Split into Seperate subdirectorys
+        - raidfunctions
+          - `build_embed` - DONE
+          - `get_raid` - DONE
+          - `remove_reactions` - DONE
+          - `update_raid_message` - DONE
+        - raidcommands
+          - `!createraid` - WIP
+          - `!listraids` - WIP
+          - `!delsignup` - WIP
+          - `!addsignup` - WIP
+          - `!delsignup` - WIP
+        - raidlisteners
+          - `on_raw_reaction_add` - DONE
 
 - Raids
   - Adjusted `!delraid`
@@ -377,4 +395,8 @@
     - Dependency
     - Script
 
-### Total Hours: 56
+- To-Do List
+  - Refactoring
+    - Remove Raids Section
+
+### Total Hours: 57
