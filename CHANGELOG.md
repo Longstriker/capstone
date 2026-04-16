@@ -369,8 +369,13 @@
   - Fixed `on_purge`
     - Lists how many were deleted and not how many the user wants to delete
       - Fixes a case where there is less messages in a channel than how many the admin wants to delete
+
 - Database
   - Moved `DATABASE_ACCESS_URL` from being hardcoded to being an environmental variable
+
+- Moderation
+  - Adjusted All Error Messages
+  - Fixed purge dispatch
 
 - README.md
   - Update Changelog
