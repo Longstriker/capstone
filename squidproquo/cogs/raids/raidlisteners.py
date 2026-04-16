@@ -1,4 +1,3 @@
-import discord
 from discord.ext import commands
 from sqlalchemy import select, delete
 from sqlalchemy.orm import selectinload
