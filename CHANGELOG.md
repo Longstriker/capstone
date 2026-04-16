@@ -341,7 +341,7 @@
 - Versioning
   - Bumped Versioning sinces its an arbitrary number anyway lmao
 
-## 2026-04-15 - 1.5 Hours
+## 2026-04-15 - 1.5 Hours (12:15 - 12:45 PM) (2:00 - 3:30 PM) (10:50 - 11:30 PM)
 
 - Raids
   - Adjusted `!delraid`
@@ -361,6 +361,10 @@
     - Now includes needing a postgres database with username and password
   - Updated Instructions
     - Now includes database environment variable
+
+- Flask
+  - Initial hello world
+  - Reverse Proxy
 
 - CI/CD
   - Updated ENV variable
