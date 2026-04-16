@@ -404,4 +404,19 @@
   - Refactoring
     - Remove Raids Section
 
+## 2026-04-16 - x Hours (2:30 - 4:50 PM)
+
+- Flask Webserver
+  - Discord OAuth
+  - Initial Folder Structure
+    - templates
+      - index.html
+        - Landing page now describes bot features and such
+      - dashboard.html
+        - discord server dashboard that shows what mutual servers you and the bot share right now
+    - static
+      - script
+      - style
+      - favicon
+
 ### Total Hours: 57
