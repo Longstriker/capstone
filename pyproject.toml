@@ -16,6 +16,7 @@ dependencies = [
   "sqlalchemy",
   "asyncpg",
   "flask",
+  "flask-discord",
 ]
 
 [project.scripts]
