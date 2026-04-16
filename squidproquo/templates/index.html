@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <link rel="icon" type="image/png" href="static/favicon.png">
+        <title>Squid Pro Quo - Discord Bot</title>
+    </head>
+    <body class="bg-gray-900 text-gray-100">
+        <!-- Navigation -->
+        <nav class="sticky top-0 z-50 bg-gray-800 border-b border-gray-700">
+            <div class="max-w-7xl mx-auto px-4 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-2">
+                        <img src="static/fish.png" alt="Squid Pro Quo" class="h-8 w-auto" />
+                        <span class="text-lg font-bold text-white">Squid Pro Quo</span>
+                    </div>
+
+                    <!-- Desktop Menu -->
+                    <div class="flex items-center gap-8">
+                        <a href="#raids" class="text-gray-300 hover:text-white transition">Raid Planning</a>
+                        <a href="#moderation" class="text-gray-300 hover:text-white transition">Moderation</a>
+                        <a href="#logging" class="text-gray-300 hover:text-white transition">Logging</a>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div>
+                        <a href="https://discord.com/oauth2/authorize" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded font-medium transition">
+                            Add to Server
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-b from-gray-800 to-gray-900 py-20 px-4 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-5xl font-bold text-white mb-6">
+                    Organize Your Gaming Raids
+                </h1>
+                <p class="text-xl text-gray-300 mb-8">
+                    Plan raids, manage signups, and organize your guild with custom raid templates for WoW, ESO, and more. Plus comprehensive server moderation and logging tools.
+                </p>
+                <div class="flex gap-4 justify-center">
+                    <a href="https://discord.com/oauth2/authorize" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded font-semibold transition">
+                        Add Bot to Server
+                    </a>
+                    <a href="#raids" class="border-2 border-blue-600 text-blue-400 hover:bg-blue-600/10 px-8 py-3 rounded font-semibold transition">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Raid Planning Section -->
+        <section id="raids" class="py-20 px-4 lg:px-8 bg-gray-800">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-4xl font-bold text-white mb-12">Raid Planning & Management</h2>
+                
+                <div class="grid grid-cols-2 gap-12 mb-12">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-white mb-4">Custom Raid Templates</h3>
+                        <p class="text-gray-300 mb-6">
+                            Create and manage raid templates for different game types and difficulty levels. Define roles, requirements, and composition for your raids.
+                        </p>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-400 mt-1">•</span>
+                                <span>Create templates for WoW raids, ESO trials, and other games</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-400 mt-1">•</span>
+                                <span>Define role slots and requirements</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-400 mt-1">•</span>
+                                <span>Reuse templates across raids</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-400 mt-1">•</span>
+                                <span>Public or private templates</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-6">
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-blue-400 pl-4">
+                                <p class="font-semibold text-white">WoW Mythic Raid</p>
+                                <p class="text-sm text-gray-400">2 Tanks • 3 Healers • 5 DPS</p>
+                            </div>
+                            <div class="border-l-4 border-purple-400 pl-4">
+                                <p class="font-semibold text-white">ESO Trial</p>
+                                <p class="text-sm text-gray-400">2 Tanks • 3 Healers • 7 DPS</p>
+                            </div>
+                            <div class="border-l-4 border-green-400 pl-4">
+                                <p class="font-semibold text-white">Dungeon Group</p>
+                                <p class="text-sm text-gray-400">1 Tank • 1 Healer • 2 DPS</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-12">
+                    <div class="bg-gray-700 rounded-lg p-6">
+                        <div class="space-y-3">
+                            <p class="font-semibold text-white mb-4">Raid Signup Example:</p>
+                            <div class="bg-gray-600 rounded p-3 text-sm border-l-4 border-green-500">
+                                <p class="text-gray-100"><span class="font-medium">✓ Signed Up:</span> Tank Role</p>
+                            </div>
+                            <div class="bg-gray-600 rounded p-3 text-sm border-l-4 border-yellow-500">
+                                <p class="text-gray-100"><span class="font-medium">⚠ Bench:</span> Healer Role</p>
+                            </div>
+                            <div class="bg-gray-600 rounded p-3 text-sm border-l-4 border-red-500">
+                                <p class="text-gray-100"><span class="font-medium">✗ Cancelled:</span> DPS Role</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold text-white mb-4">Easy Raid Scheduling</h3>
+                        <p class="text-gray-300 mb-6">
+                            Schedule raids with date and time, manage signups by role, and easily view your raid composition.
+                        </p>
+                        <ul class="space-y-3 text-gray-300">
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-400 mt-1">•</span>
+                                <span>Set raid date and time</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-400 mt-1">•</span>
+                                <span>Members sign up for specific roles</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-400 mt-1">•</span>
+                                <span>Bench system for reserves</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-blue-400 mt-1">•</span>
+                                <span>Cancel signups or entire raids</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Moderation Section -->
+        <section id="moderation" class="py-20 px-4 lg:px-8 bg-gray-900">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-4xl font-bold text-white mb-12">Server Moderation</h2>
+                
+                <div class="grid grid-cols-3 gap-8">
+                    <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                        <div class="w-12 h-12 bg-blue-900 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Quick Actions</h3>
+                        <p class="text-gray-400 text-sm">Ban, kick, timeout, and purge commands for fast moderation with logged reasons</p>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                        <div class="w-12 h-12 bg-purple-900 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Audit Trail</h3>
+                        <p class="text-gray-400 text-sm">Every action is logged with reasons and timestamps for accountability</p>
+                    </div>
+
+                    <div class="bg-gray-800 rounded-lg p-6 border border-gray-700">
+                        <div class="w-12 h-12 bg-red-900 rounded-lg flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4v2m0 4v2m0-14a2 2 0 100-4 2 2 0 000 4z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Raid Detection</h3>
+                        <p class="text-gray-400 text-sm">Detect and prevent server raids with automated response</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logging Section -->
+        <section id="logging" class="py-20 px-4 lg:px-8 bg-gray-800">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-4xl font-bold text-white mb-12">Event Logging</h2>
+                
+                <div class="grid grid-cols-2 gap-12">
+                    <div class="space-y-4">
+                        <p class="text-gray-300 mb-6">All server events are logged to a single channel:</p>
+                        <div class="space-y-3">
+                            <div class="flex items-start gap-3">
+                                <span class="text-blue-400 font-bold">📝</span>
+                                <div>
+                                    <p class="font-semibold text-white">Messages</p>
+                                    <p class="text-gray-400 text-sm">Deleted and edited messages</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-blue-400 font-bold">👤</span>
+                                <div>
+                                    <p class="font-semibold text-white">Members</p>
+                                    <p class="text-gray-400 text-sm">Joins, leaves, and role changes</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-blue-400 font-bold">🔧</span>
+                                <div>
+                                    <p class="font-semibold text-white">Server</p>
+                                    <p class="text-gray-400 text-sm">Channel creation, role updates, settings</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-blue-400 font-bold">⚖️</span>
+                                <div>
+                                    <p class="font-semibold text-white">Moderation</p>
+                                    <p class="text-gray-400 text-sm">All bans, kicks, timeouts, and warnings</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-blue-400 font-bold">😊</span>
+                                <div>
+                                    <p class="font-semibold text-white">Emojis</p>
+                                    <p class="text-gray-400 text-sm">New emojis, deletions, and updates</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-700 rounded-lg p-6">
+                        <p class="font-semibold text-white mb-4">Setup</p>
+                        <div class="bg-gray-600 rounded p-4 border-l-4 border-blue-400">
+                            <p class="text-sm text-gray-200">Designate a logging channel when you set up the bot. All events will be logged there with timestamps and details.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Footer -->
+        <section class="py-20 px-4 lg:px-8 bg-gradient-to-r from-blue-600 to-blue-700">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold text-white mb-6">Ready to Get Started?</h2>
+                <p class="text-lg text-blue-200 mb-8">Add Squid Pro Quo to your Discord server now.</p>
+                <a href="https://discord.com/oauth2/authorize" class="inline-block bg-white text-blue-600 px-8 py-3 rounded font-semibold hover:bg-gray-100 transition">
+                    Add Bot to Server
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-gray-950 text-white py-12 px-4 lg:px-8">
+            <div class="max-w-6xl mx-auto text-center text-gray-500">
+                <p>&copy; 2026 Squid Pro Quo. All rights reserved.</p>
+            </div>
+        </footer>
+    </body>
+</html>
