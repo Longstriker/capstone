@@ -46,10 +46,8 @@ class Timeout(commands.Cog):
     @untimeout.error
     async def timeout_error(self, ctx, error):
         if isinstance(error, commands.MissingPermissions):
-            await ctx.message.delete(delay=1)
             await ctx.reply("You don't have permissions to use this command.", delete_after=5)
         elif isinstance(error, commands.BadArgument) or isinstance(error, commands.MissingRequiredArgument):
-            await ctx.message.delete(delay=1)
             await ctx.reply("Please provide valid arguments. Usage `!mute/unmute [@USER] [TIME IN SECONDS (DEFAULT: 300)] [REASON (DEFAULT: No Reason Provided)]", delete_after=5)
         else:
             raise error

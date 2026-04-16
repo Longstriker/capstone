@@ -26,10 +26,8 @@ class Kick(commands.Cog):
     @kick.error
     async def kick_error(self, ctx, error):
         if isinstance(error, commands.MissingPermissions):
-            await ctx.message.delete(delay=1)
             await ctx.reply("You don't have permissions to use this command.", delete_after=5)
         elif isinstance(error, commands.BadArgument) or isinstance(error, commands.MissingRequiredArgument):
-            await ctx.message.delete(delay=1)
             await ctx.reply("Please enter a valid member.", delete_after=5)
         else:
             raise error

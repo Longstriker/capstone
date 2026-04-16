@@ -42,10 +42,8 @@ class Ban(commands.Cog):
     @unban.error
     async def ban_error(self, ctx, error):
         if isinstance(error, commands.MissingPermissions):
-            await ctx.message.delete(delay=1)
             await ctx.reply("You don't have permissions to use this command.", delete_after=5)
         elif isinstance(error, commands.BadArgument) or isinstance(error, commands.MissingRequiredArgument):
-            await ctx.message.delete(delay=1)
             await ctx.reply('Please enter a valid user.', delete_after=5)
         else:
             raise error
