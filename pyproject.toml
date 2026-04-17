@@ -22,6 +22,7 @@ dependencies = [
 [project.scripts]
 squid = "squidproquo.start:bot_run"
 flask = "squidproquo.flask:main"
+init = "squidproquo.initdb:main"
 
 [build-system]
 requires = ["hatchling"]
