@@ -31,18 +31,10 @@
 
 ## Website
 
-- Backend (Flask)
-  - reuse already made DB models
-- Discord OAuth
-  - oauth flow
-  - token handling
-  - session management
-  - guild fetching
 - Frontend
-  - very basic ui
-  - dashboard page
   - raid viewer
   - raid creation
+  - documentation
 - Bot integration
   - sync web actions to the discord bot
 
