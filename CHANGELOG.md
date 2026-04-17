@@ -353,11 +353,11 @@
           - `remove_reactions` - DONE
           - `update_raid_message` - DONE
         - raidcommands
-          - `!createraid` - WIP
-          - `!listraids` - WIP
-          - `!delsignup` - WIP
-          - `!addsignup` - WIP
-          - `!delsignup` - WIP
+          - `!createraid` - DONE
+          - `!listraids` - DONE
+          - `!delsignup` - DONE
+          - `!addsignup` - DONE
+          - `!delsignup` - DONE
         - raidlisteners
           - `on_raw_reaction_add` - DONE
 
@@ -404,19 +404,53 @@
   - Refactoring
     - Remove Raids Section
 
-## 2026-04-16 - x Hours (2:30 - 4:50 PM)
+## 2026-04-16 - 6 Hours (2:40 - 4:50 PM) (6:30 - 10:20 PM)
+
+- Refactoring
+  - Managers
+    - Split into Seperate subdirectorys
+      - Templates
+        - templatecommands
+          - `!createtemplate` - DONE
+          - `!listtemplates` - DONE
+          - `!deltemplate` - DONE
+      - Roles
+        - rolecommands
+          - `!addrole` - DONE
+          - `!listroles` - DONE
+          - `!delrole` - DONE
 
 - Flask Webserver
-  - Discord OAuth
+  - Discord OAuth (Login and Logout)
   - Initial Folder Structure
-    - templates
-      - index.html
-        - Landing page now describes bot features and such
-      - dashboard.html
-        - discord server dashboard that shows what mutual servers you and the bot share right now
-    - static
-      - script
-      - style
-      - favicon
+  - Templates
+    - dashboard.html
+      - Mutual servers between you and the bot so we can do viewing and creating events
+    - index.html
+      - Basic information about the bot
+    - documentation.html
+      - All commands and features that my bot supports
 
-### Total Hours: 57
+- Templates
+  - Fixed "!listtemplates"
+    - When having more than 25 ish templates it would just error out
+      - Now uses pages
+
+- To-Do List
+  - Finished Some Website components
+    - Discord OAuth
+    - Frontend
+      - Basic frontpage
+      - dashboard page
+  - Added documentation page
+  - Removed Refactoring Since I Finished
+
+- Documentation
+  - Started writing documentation for documentation.html
+    - `docs.md`
+
+- Models
+  - Fixed an autoincrement bug
+    - Now it will autoincrement better?
+
+### Total Hours: 63
