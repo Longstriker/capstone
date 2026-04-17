@@ -2,19 +2,20 @@ import discord
 from flask import Flask, redirect, url_for, render_template
 from flask_discord import DiscordOAuth2Session, requires_authorization, Unauthorized
 from dotenv import load_dotenv
+from werkzeug.middleware.proxy_fix import ProxyFix
 import requests
 import os
 
 app = Flask(__name__)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 
 load_dotenv()
 
 app.secret_key = os.getenv("SECRET_KEY")
-os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "true"
-
 app.config["DISCORD_CLIENT_ID"] = os.getenv("DISCORD_CLIENT_ID")
 app.config["DISCORD_CLIENT_SECRET"] = os.getenv("DISCORD_CLIENT_SECRET")
 app.config["DISCORD_REDIRECT_URI"] = os.getenv("DISCORD_REDIRECT_URI")
+app.config.update(SESSION_COOKIE_TRUE=True, SESSION_COOKIE_SAMESITE="Lax")
 
 discord = DiscordOAuth2Session(app)
 BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN")
@@ -60,4 +61,4 @@ def index():
     return render_template("index.html")
 
 def main():
-    app.run(host="0.0.0.0", debug=True)
+    app.run(host="127.0.0.1", debug=True)
