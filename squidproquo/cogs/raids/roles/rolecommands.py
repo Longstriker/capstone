@@ -5,80 +5,20 @@ from sqlalchemy.orm import selectinload
 from squidproquo.database import SessionLocal
 from squidproquo.models import RaidTemplate, TemplateRole
 
-class TemplateManager(commands.Cog):
+class RoleCommands(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        
-    PROTECTED_TEMPLATES = [1, 2, 3, 4, 5, 6]
-
-    @commands.command(name="createtemplate")
-    @commands.has_guild_permissions(manage_messages=True)
-    @commands.bot_has_permissions(send_messages=True) 
-    async def create_template(self, ctx, *, template_name):
-        async with SessionLocal() as session:
-            template = RaidTemplate(
-                name=template_name,
-                guild_id=ctx.guild.id,
-                creator_id=ctx.author.id
-            )
-            session.add(template)
-            await session.commit()
-            await session.refresh(template)
-            template_id = template.id
-        
-        await ctx.send(f"Template `{template_name}` created with ID `{template_id}`!")
     
-    @commands.command(name="listtemplates")
-    @commands.has_guild_permissions(manage_channels=True)
-    @commands.bot_has_permissions(send_messages=True)
-    async def list_templates(self, ctx):
-        async with SessionLocal() as session:
-            result = await session.execute(select(RaidTemplate).where(
-                (RaidTemplate.guild_id == ctx.guild.id) | (RaidTemplate.is_public == True)
-            ).order_by(RaidTemplate.id))
-            templates = result.scalars().all()
-        
-        if not templates:
-            return await ctx.send(f"There are no templates created!")
-            
-        embed = discord.Embed(title="Templates")
-
-        for template in templates:
-            embed.add_field(
-                name=template.name,
-                value=f"ID: {template.id}",
-                inline=False
-            )
-        
-        await ctx.send(embed=embed)
-
-    @commands.command(name="deltemplate")
-    @commands.has_guild_permissions(manage_guild=True)
-    @commands.bot_has_permissions(send_messages=True)
-    async def delete_template_by_id(self, ctx, template_id: int):
-        if template_id in self.PROTECTED_TEMPLATES:
-            return await ctx.send("You cannot delete default templates!")
-        async with SessionLocal() as session:
-            await session.execute(
-                delete(RaidTemplate).where(
-                    RaidTemplate.id == template_id,
-                    RaidTemplate.guild_id == ctx.guild.id
-                )
-            )
-            await session.commit()
-        
-        await ctx.send(f"Template `{template_id}` has been deleted!")
-    
-    PROTECTED_TEMPLATES
+    PROTECTED_TEMPALTES = [1, 2, 3, 4, 5, 6]
 
     @commands.command(name="addrole")
     @commands.has_guild_permissions(manage_channels=True)
     @commands.bot_has_permissions(send_messages=True)
     async def add_role_by_template_id(self, ctx, template_id: int, max_count: int, emoji: str, *, role_name):
-        if template_id in self.PROTECTED_TEMPLATES:
+        if template_id in self.PROTECTED_TEMPALTES:
             return await ctx.send("You cannot edit default templates!")
         if "<" not in emoji or ">" not in emoji:
-            return await ctx.send("Emoji is required. Example:`\\:emoji_name:`")
+            return await ctx.send("Emoji is required. Example:`:emoji_name:`")
             
         emoji_id = int(emoji.split(":")[-1].rstrip(">"))
 
@@ -130,7 +70,7 @@ class TemplateManager(commands.Cog):
     @commands.has_guild_permissions(manage_guild=True)
     @commands.bot_has_permissions(send_messages=True)
     async def delete_role_by_template_id(self, ctx, template_id: int, role_id: int):
-        if template_id in self.PROTECTED_TEMPLATES:
+        if template_id in self.PROTECTED_TEMPALTES:
             return await ctx.send("You cannot edit default templates!")
         async with SessionLocal() as session:
             await session.execute(
@@ -143,5 +83,6 @@ class TemplateManager(commands.Cog):
 
         await ctx.send(f"`{role_id}` has been removed from template `{template_id}`")
 
+
 async def setup(bot):
-    await bot.add_cog(TemplateManager(bot))
+    await bot.add_cog(RoleCommands(bot))
