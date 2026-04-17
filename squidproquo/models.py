@@ -55,7 +55,7 @@ class RaidReserve(Base):
 class RaidTemplate(Base):
     __tablename__ = "raid_templates"
 
-    id = Column(Integer, primary_key=True)
+    id = Column(Integer, primary_key=True, autoincrement=True)
     name = Column(String)
     guild_id = Column(BigInteger)
     creator_id = Column(BigInteger)
@@ -66,7 +66,7 @@ class RaidTemplate(Base):
 class TemplateRole(Base):
     __tablename__ = "template_roles"
 
-    id = Column(Integer, primary_key=True)
+    id = Column(Integer, primary_key=True, autoincrement=True)
     template_id = Column(Integer, ForeignKey("raid_templates.id", ondelete="CASCADE"))
     role_name = Column(String)
     max_count = Column(Integer)
