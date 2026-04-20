@@ -17,10 +17,8 @@
 ## Website
 
 - Frontend
-  - raid viewer
-  - raid creation
-- Bot integration
-  - sync web actions to the discord bot
+  - permissions checking
+  - raid deletion
 
 ## Logging (MAYBE)
 
