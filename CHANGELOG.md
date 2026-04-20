@@ -455,6 +455,11 @@
 
 ### 2026-04-19 - 2.5 Hours (7:30 - 10:00 PM)
 
+- General Commmands
+  - Added `!roll`
+    - Example Usage: `!roll 25 2`
+      - This will roll two 25 sided dice
+
 - Flask Webserver
   - documentation.html Finished (For now till I add more features)
 
