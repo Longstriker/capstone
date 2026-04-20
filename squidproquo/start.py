@@ -46,7 +46,7 @@ async def load_cogs_from_directory(directory: Path, module_prefix: str):
 @bot.event
 async def on_ready():
     print(f'{bot.user} has connected!')
-    await bot.change_presence(activity=discord.Game(name="v0.4.3 now with multi-server logging!"), status="dnd")
+    await bot.change_presence(activity=discord.Game(name="v0.5.0 now with Web Dashboard!"), status="dnd")
 
 
 async def main():
