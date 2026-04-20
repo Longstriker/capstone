@@ -453,7 +453,7 @@
   - Fixed an autoincrement bug
     - Now it will autoincrement better?
 
-### 2026-04-19 - 2.5 Hours (7:30 - 10:00 PM)
+## 2026-04-19 - 2.5 Hours (7:30 - 10:00 PM)
 
 - General Commmands
   - Added `!roll`
@@ -466,7 +466,7 @@
 - Documentation
   - Finished `docs.md`
 
-### 2026-04-20 - 2.5 Hours (1:30 - 4:00 PM)
+## 2026-04-20 - 2.5 Hours (1:30 - 4:00 PM)
 
 - General
   - Adjust `!roll`
