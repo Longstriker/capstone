@@ -30,16 +30,17 @@ class General(commands.Cog):
     
     @commands.command(name="roll", help="Roles x Amount of Dice x Times")
     async def roll(self, ctx: commands.Context, limit: int = 100, amount: int = 1):
-        try:
-            reply = []
-            for n in range(amount):
-                random = randint(0, limit)
-                reply.append(str(f"Dice {n + 1} is: {random}"))
+        if amount == 0:
+            return await ctx.reply("Amount must be higher than 0!")
+        reply = []
+        for n in range(amount):
+            random = randint(0, limit)
+            if amount == 1:
+                reply.append(f"{ctx.author.display_name} rolls **{random}** out of **0 - {limit}**")
+            else:
+                reply.append(f"{ctx.author.display_name} rolls **{random}** out of **0 - {limit}** (*Dice {n + 1}*)")
 
-            await ctx.send("\n".join(reply))       
-
-        except Exception as e:
-            print(e)
+        await ctx.send("\n".join(reply))       
         
         
 async def setup(bot):

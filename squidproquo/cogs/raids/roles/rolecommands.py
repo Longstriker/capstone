@@ -33,7 +33,7 @@ class RoleCommands(commands.Cog):
 
         
         emoji_str = f" with emoji {emoji}" if emoji else " (no emoji)"
-        await ctx.send(f"Role `{role_name}` (max: {max_count}){emoji_str} added to template `{template_id}`!")
+        await ctx.send(f"Role `{role_name}` (max: {max_count}) {emoji_str} added to template `{template_id}`!")
         
     @commands.command(name="listroles")
     @commands.has_guild_permissions(manage_channels=True)
