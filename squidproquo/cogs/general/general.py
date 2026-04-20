@@ -1,4 +1,5 @@
 import discord
+from random import randint
 from discord.ext import commands
 
 class General(commands.Cog):
@@ -6,12 +7,12 @@ class General(commands.Cog):
         self.bot = bot
     
     @commands.command(name='ping', help='Check bot latency')
-    async def ping(self, ctx):
+    async def ping(self, ctx: commands.Context):
         latency = round(self.bot.latency * 1000)
         await ctx.send(f'Latency {latency}ms')
     
     @commands.command(name='userinfo', help='Get information about a user')
-    async def userinfo(self, ctx, member: discord.Member = None):
+    async def userinfo(self, ctx: commands.Context, member: discord.Member = None):
         member = member or ctx.author
 
         embed = discord.Embed(
@@ -26,6 +27,20 @@ class General(commands.Cog):
         embed.add_field(name="Account Created", value=member.created_at.strftime("%Y-%m-%d"), inline=True)
 
         await ctx.send(embed=embed)
+    
+    @commands.command(name="roll", help="Roles x Amount of Dice x Times")
+    async def roll(self, ctx: commands.Context, limit: int = 100, amount: int = 1):
+        try:
+            reply = []
+            for n in range(amount):
+                random = randint(0, limit)
+                reply.append(str(f"Dice {n + 1} is: {random}"))
+
+            await ctx.send("\n".join(reply))       
+
+        except Exception as e:
+            print(e)
+        
         
 async def setup(bot):
     await bot.add_cog(General(bot))

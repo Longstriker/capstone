@@ -3,6 +3,11 @@
 - `!ping`:
   - Prints the bots latency
 
+- `!roll`:
+  - rolls a x sides dice x times
+  - Example Usage:
+    - `!roll {# of SIDES} {# of TIMES}`
+
 - `!userinfo`:
   - This gets information about the user
   - Example usage:
@@ -51,19 +56,67 @@
 - `!unban`:
   - Unbans the specified user id
   - Example Usage:
-    - !unban 144979654283886592`
-      > NOTE: This needs to the be user id since the bot cannot grab the discord member object from a user not in the same server :(
+    - !unban {USER ID}`
+      > NOTE: This needs to the be user id (144979654283886592) since the bot cannot grab the discord member object from a user not in the same server :(
 
-### Raids / Templates / Roles / Signups
+### Raids / Signups
 
 - `!createraid`
+  - Create a raid with specified template, date, time, and raid name
+  - Example Usage:
+    - `!createraid {TEMPLATE ID} {DATE} {TIME} {RAID NAME}`
+      > NOTE: Date needs to be DD/MM/YYYY format. Time needs to be in 24-hour format. Raid Name is optional and will default to template name
+
 - `!listraids`
+  - This lists all upcoming raids for your server
+
 - `!delraid`
+  - Deletes a raid and signup embed based on specified ID
+  - Example Usage:
+    - `!delraid {RAID ID}`
+      > NOTE: You can find the Raid ID at the bottom of the raid signup embed
+
 - `!addsignup`
+  - Adds a specified user to existing raid
+  - Example Usage:
+    - Format: `!addsignup {RAID ID} {USER} {ROLE}`
+      > NOTE: You can find the Raid ID at the bottom of the raid signup embed
+
 - `!delsignup`
-- `!addrole`
-- `!listroles`
-- `!delrole`
+  - Removes a specified user from an existing raid
+  - Example Usage:
+    - `!delsignup {RAID ID} {USER}`
+
+### Templates / Roles
+
 - `!createtemplate`
-- `!deltemplate`
+  - Creates a template to use in raid creation with a specified name
+  - Example Usage:
+    - `!createtemplate {TEMPLATE NAME}`
+
 - `!listtemplates`
+  - Lists all available templates you can use to make raids from
+    > NOTE: There are 6 default raid templates for Elder Scrolls Online
+
+- `!deltemplate`
+  - Deletes an existing template you created by specified template ID
+  - Example Usage:
+    - `!deltemplate {TEMPLATE ID}
+      > NOTE: You can find template IDs with !listtemplates
+
+- `!addrole`
+  - Adds a role to a template using specified template id, max count (how many of that role should be in the raid), emoji, and role name
+  - Example Usage:
+    - `!addrole {TEMPLATE ID} {MAX COUNT} {EMOJI} {ROLE NAME}`
+      > NOTE: You can find template IDs with !listtemplates
+
+- `!listroles`
+  - Lists all roles for an existing template
+  - Example Usage:
+    - `!listroles {TEMPLATE ID}`
+
+- `!delrole`
+  - Deletes a specified role from an existing template
+  - Example Usage:
+    - `!delrole {TEMPLATE ID} {ROLE ID}`
+      > NOTE: You can find role ids with !listroles {TEMPLATE ID}

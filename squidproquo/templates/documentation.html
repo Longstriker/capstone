@@ -39,11 +39,181 @@
 
         <!-- Documentation Content -->
         <div class="max-w-4xl mx-auto px-4 py-8">
-            <h1 class="text-3xl font-bold text-white mb-8">Documentation</h1>
+            <h1 class="text-3xl font-bold text-white mb-8 text-center">Command Documentation</h1>
             
             <div class="space-y-8">
                 <section class="bg-gray-800 rounded-lg p-6">
-                    <h2 class="text-xl font-semibold text-white mb-4">To Do</h2>
+                    <h2 class="text-xl font-semibold text-white mb-4">General</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!ping</code></h3>
+                            <p class="text-gray-300">Prints the bot's latency.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!roll</code></h3>
+                            <p class="text-gray-300">Rolls an X sided dice X times</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!roll {X Dice} {X Times}</code></p>
+                            <p class="text-gray-300 text-sm">Note: This will default to a single 100-sided die.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!userinfo</code></h3>
+                            <p class="text-gray-300">Gets information about the user.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example usage:</p>
+                            <ul class="list-disc list-inside text-gray-300 text-sm ml-4">
+                                <li><code>!userinfo</code> - Prints information about yourself</li>
+                                <li><code>!userinfo @Longstriker</code> - Prints information about @Longstriker</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bg-gray-800 rounded-lg p-6">
+                    <h2 class="text-xl font-semibold text-white mb-4">Honeypot Commands</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!createhoneypot</code></h3>
+                            <p class="text-gray-300">Creates a honeypot in the channel this command is executed in. Any further message sent in this channel will cause that user to be banned.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delhoneypot</code></h3>
+                            <p class="text-gray-300">Deletes a honeypot channel. Execute this command in an actual honeypot channel.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bg-gray-800 rounded-lg p-6">
+                    <h2 class="text-xl font-semibold text-white mb-4">Logs</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!setlogchannel</code></h3>
+                            <p class="text-gray-300">Sets the log channel in the channel this command is executed in. All logged events will be sent to this channel.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!dellogchannel</code></h3>
+                            <p class="text-gray-300">Removes your server's log channel.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bg-gray-800 rounded-lg p-6">
+                    <h2 class="text-xl font-semibold text-white mb-4">Moderation</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!mute</code></h3>
+                            <p class="text-gray-300">Mutes the specified user for x seconds.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!mute @Longstriker {time} {reason}</code></p>
+                            <p class="text-gray-400 text-sm">Note: The default time is 300 seconds. If time is left blank, you won't be able to set a reason!</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!unmute</code></h3>
+                            <p class="text-gray-300">Removes an existing mute from the specified user.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!unmute @Longstriker {reason}</code></p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!kick</code></h3>
+                            <p class="text-gray-300">Kicks the specified user from the server.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!kick @Longstriker {reason}</code></p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!ban</code></h3>
+                            <p class="text-gray-300">Bans the specified user.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!ban @Longstriker {reason}</code></p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!unban</code></h3>
+                            <p class="text-gray-300">Unbans the specified user ID.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!unban {USER ID}</code></p>
+                            <p class="text-gray-400 text-sm">Note: This needs to be the user ID (e.g., 144979654283886592) since the bot cannot grab the Discord member object from a user not in the same server.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bg-gray-800 rounded-lg p-6">
+                    <h2 class="text-xl font-semibold text-white mb-4">Raids / Signups</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!createraid</code></h3>
+                            <p class="text-gray-300">Creates a raid with specified template, date, time, and raid name.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!createraid {TEMPLATE ID} {DATE} {TIME} {RAID NAME}</code></p>
+                            <p class="text-gray-400 text-sm">Note: Date needs to be in DD/MM/YYYY format. Time needs to be in 24-hour format. Raid Name is optional and will default to template name.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!listraids</code></h3>
+                            <p class="text-gray-300">Lists all upcoming raids for your server.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delraid</code></h3>
+                            <p class="text-gray-300">Deletes a raid and signup embed based on specified ID.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!delraid {RAID ID}</code></p>
+                            <p class="text-gray-400 text-sm">Note: You can find the Raid ID at the bottom of the raid signup embed.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!addsignup</code></h3>
+                            <p class="text-gray-300">Adds a specified user to an existing raid.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!addsignup {RAID ID} {USER} {ROLE}</code></p>
+                            <p class="text-gray-400 text-sm">Note: You can find the Raid ID at the bottom of the raid signup embed.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delsignup</code></h3>
+                            <p class="text-gray-300">Removes a specified user from an existing raid.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!delsignup {RAID ID} {USER}</code></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bg-gray-800 rounded-lg p-6">
+                    <h2 class="text-xl font-semibold text-white mb-4">Templates / Roles</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!createtemplate</code></h3>
+                            <p class="text-gray-300">Creates a template to use in raid creation with a specified name.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!createtemplate {TEMPLATE NAME}</code></p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!listtemplates</code></h3>
+                            <p class="text-gray-300">Lists all available templates you can use to make raids from.</p>
+                            <p class="text-gray-400 text-sm">Note: There are 6 default raid templates for Elder Scrolls Online.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!deltemplate</code></h3>
+                            <p class="text-gray-300">Deletes an existing template you created by specified template ID.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!deltemplate {TEMPLATE ID}</code></p>
+                            <p class="text-gray-400 text-sm">Note: You can find template IDs with <code>!listtemplates</code>.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!addrole</code></h3>
+                            <p class="text-gray-300">Adds a role to a template using specified template ID, max count (how many of that role should be in the raid), emoji, and role name.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!addrole {TEMPLATE ID} {MAX COUNT} {EMOJI} {ROLE NAME}</code></p>
+                            <p class="text-gray-400 text-sm">Note: You can find template IDs with <code>!listtemplates</code>.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!listroles</code></h3>
+                            <p class="text-gray-300">Lists all roles for an existing template.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!listroles {TEMPLATE ID}</code></p>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delrole</code></h3>
+                            <p class="text-gray-300">Deletes a specified role from an existing template.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!delrole {TEMPLATE ID} {ROLE ID}</code></p>
+                            <p class="text-gray-400 text-sm">Note: You can find role IDs with <code>!listroles {TEMPLATE ID}</code>.</p>
+                        </div>
+                    </div>
+                </section>
             </div>
         </div>
     </body>

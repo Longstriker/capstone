@@ -1,18 +1,3 @@
-## Refactoring
-
-- Managers
-  - Split into Seperate subdirectorys
-    - Templates
-      - templatecommands
-        - `!createtemplate` - WIP
-        - `!listtemplates` - WIP
-        - `!deltemplate` - WIP
-    - Roles
-      - rolecommands
-        - `!addrole` - WIP
-        - `!listroles` - WIP
-        - `!delrole` - WIP
-
 ## Error Handling
 
 - Create a centralized error handler
@@ -34,11 +19,10 @@
 - Frontend
   - raid viewer
   - raid creation
-  - documentation
 - Bot integration
   - sync web actions to the discord bot
 
-## Logging
+## Logging (MAYBE)
 
 - Ability to turn on and off log modules independently
   - only want to log channel events?
@@ -46,7 +30,7 @@
   - only want name changes?
   - you get the idea by now
 
-## Youtube / Twitch / Game
+## Youtube / Twitch / Game (MAYBE)
 
 - Maybe allow you to get notifications when a youtuber uploads a video, twitch streamer goes live, or a game gets an update
   - will have to investigate APIs for this
