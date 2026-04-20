@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
         <link rel="icon" type="image/png" href="/static/favicon.png">
+        <script src="/static/script.js"></script>
         <title>{{ user.username }} - Dashboard</title>
     </head>
     <body class="bg-gray-900 text-gray-100">
@@ -33,24 +34,101 @@
         </nav>
 
         <div class="max-w-4xl mx-auto px-4 py-8">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="bg-green-600 text-white px-4 py-2 rounded mb-4">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
             <img src="{{ user.avatar_url }}" alt="avatar" class="h-16 w-16 rounded-full mx-auto mb-4" />
             <h1 class="text-2xl font-bold text-white text-center mb-8">{{ user.username }}</h1>
 
             <h2 class="text-xl font-semibold text-white mb-4">Servers with bot</h2>
             <ul class="space-y-3">
                 {% for g in guilds %}
-                <li class="bg-gray-800 rounded p-4 flex items-center gap-4">
-                    {% if g.icon_url %}
-                    <img src="{{ g.icon_url }}" alt="{{ g.name }} icon" class="h-12 w-12 rounded-lg flex-shrink-0" />
+                <li class="bg-gray-800 rounded p-4">
+                    <div class="flex items-center gap-4 mb-4">
+                        {% if g.icon_url %}
+                        <img src="{{ g.icon_url }}" alt="{{ g.name }} icon" class="h-12 w-12 rounded-lg flex-shrink-0" />
+                        {% else %}
+                        <div class="h-12 w-12 rounded-lg bg-gray-600 flex items-center justify-center flex-shrink-0">
+                            <span class="text-gray-400 text-lg font-bold">{{ g.name[0] }}</span>
+                        </div>
+                        {% endif %}
+                        <div class="flex-1">
+                            <p class="text-white font-medium">{{ g.name }}</p>
+                            <p class="text-gray-400 text-sm">ID: {{ g.id }}</p>
+                        </div>
+                    </div>
+                    {% if g.raids %}
+                    <div class="space-y-2">
+                        <h3 class="text-gray-300 font-medium">Upcoming Raids:</h3>
+                        <ul class="space-y-1">
+                            {% for raid in g.raids %}
+                            <li class="bg-gray-700 rounded p-2 text-sm">
+                                <p class="text-white">{{ raid.name }} ({{ raid.type }})</p>
+                                <p class="text-gray-400">{{ raid.datetime }}</p>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
                     {% else %}
-                    <div class="h-12 w-12 rounded-lg bg-gray-600 flex items-center justify-center flex-shrink-0">
-                        <span class="text-gray-400 text-lg font-bold">{{ g.name[0] }}</span>
+                    <p class="text-gray-400 text-sm">No upcoming raids.</p>
+                    {% endif %}
+                    
+                    {% if g.templates %}
+                    <div class="mt-4">
+                        <button type="button" onclick="toggleCreateRaid('{{ g.id }}')" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm font-medium transition">
+                            Create Raid
+                        </button>
+                        <div id="create-raid-{{ g.id }}" class="hidden mt-4 p-4 bg-gray-700 rounded">
+                            <h3 class="text-gray-300 font-medium mb-3">Create New Raid</h3>
+                            <form action="/create_raid" method="post" class="space-y-3">
+                                <input type="hidden" name="guild_id" value="{{ g.id }}">
+                                <div>
+                                    <label class="block text-gray-300 text-sm mb-1">Template:</label>
+                                    <select name="template_id" required class="w-full bg-gray-600 border border-gray-500 rounded px-3 py-2 text-white">
+                                        {% for template in g.templates %}
+                                        <option value="{{ template.id }}">{{ template.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-300 text-sm mb-1">Channel:</label>
+                                    <select name="channel_id" required class="w-full bg-gray-600 border border-gray-500 rounded px-3 py-2 text-white">
+                                        {% for channel in g.channels %}
+                                        <option value="{{ channel.id }}">#{{ channel.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-300 text-sm mb-1">Raid Name:</label>
+                                    <input type="text" name="raid_name" class="w-full bg-gray-600 border border-gray-500 rounded px-3 py-2 text-white">
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-gray-300 text-sm mb-1">Date:</label>
+                                        <input type="date" name="date" required class="w-full bg-gray-600 border border-gray-500 rounded px-3 py-2 text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-gray-300 text-sm mb-1">Time:</label>
+                                        <input type="time" name="time" required class="w-full bg-gray-600 border border-gray-500 rounded px-3 py-2 text-white">
+                                    </div>
+                                </div>
+                                <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-medium transition">
+                                    Create Raid
+                                </button>
+                                <button type="button" onclick="toggleCreateRaid('{{ g.id }}')" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded font font-medium transition">
+                                    Cancel
+                                </button>
+                            </form>
+                        </div>
                     </div>
                     {% endif %}
-                    <div class="flex-1">
-                        <p class="text-white font-medium">{{ g.name }}</p>
-                        <p class="text-gray-400 text-sm">ID: {{ g.id }}</p>
-                    </div>
                 </li>
                 {% else %}
                 <li class="bg-gray-800 rounded p-4 text-gray-300">No mutual servers found.</li>
