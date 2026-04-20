@@ -466,4 +466,34 @@
 - Documentation
   - Finished `docs.md`
 
-### Total Hours: 65.5
+### 2026-04-20 - 2.5 Hours (1:30 - 4:00 PM)
+
+- General
+  - Adjust `!roll`
+    - Better message formatting
+    - Added a null check for amount of dice since you have to atleast have one (bug fixer)
+
+- Flask Webserver
+  - Dashboard
+    - Discord Syncing
+      - Lists upcoming raids
+      - Create and post a raid to a discord server
+  - Documentation
+    - Adjusted '!addrole'
+      - Make sure to note that the emoji you add to a template has to be in the server
+        - Will add this to my !help refactor
+
+- ToDo
+  - Adjusted Website Sections
+    - Finished
+      - Viewing Raids
+      - Raid Creation
+    - Added
+      - Make sure only permitted people can post raids
+      - Add raid deletion
+
+- pyproject
+  - added psycopg2 dependancy
+  - Version Bump to 0.5.0 For website being almost finished and in beta basically
+
+### Total Hours: 68
