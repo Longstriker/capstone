@@ -1,18 +1,12 @@
 ## Error Handling
 
-- Create a centralized error handler
-- Custom error messages
+- command based error messaging for exact issue with exact solution
+- error messages
   - missing arg
   - invalid arg
   - permissions issue
 - maybe log errors to error.log file?
 - Keep these error messages user friendly
-
-## Help Command Overhaul
-
-- Add descriptions to all commands
-- Focus on the default discord.py dynamic help system that already exists
-  - Can use that to facilitate grouping my commands by "modules"
 
 ## Website
 
