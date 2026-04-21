@@ -496,4 +496,29 @@
   - added psycopg2 dependancy
   - Version Bump to 0.5.0 For website being almost finished and in beta basically
 
-### Total Hours: 68
+## 2026-04-22 - 2.75 Hours (5:00 - 7:45 PM)
+
+- Help Command Overhaul
+  - Removed default dynamic `!help`
+    - Removed help options on decorators since I am doing it manually
+  - Added custom `!help`
+    - Completely custom responses
+    - Will list the categories and you can do !help (category) to get the individual commands
+      - Complete Command Syntax and Example Usage
+
+- Flask Webserver
+  - Documentation
+    - Added `!purge`
+
+- Documentation
+  - Added `!purge`
+    - Completely skipped it the first time around lol
+
+- ToDo
+  - Removed `Help Command Overhaul` Section
+    - Implemented 04-21-2026
+  - Adjusted `Error Handling`
+    - I will be doing command based error message to report command based issues better
+    - Global Error handing sounded great until I looked into it
+
+### Total Hours: 70.75
