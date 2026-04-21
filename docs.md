@@ -59,6 +59,11 @@
     - !unban {USER ID}`
       > NOTE: This needs to the be user id (144979654283886592) since the bot cannot grab the discord member object from a user not in the same server :(
 
+- `!purge`:
+  - Removes X amount of messages in the current channel
+  - Example Usage:
+    - !purge {X MESSAGES}
+
 ### Raids / Signups
 
 - `!createraid`
