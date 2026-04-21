@@ -4,7 +4,7 @@ class Purge(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
     
-    @commands.command(name='purge', help='Deletes varying number of messages')
+    @commands.command(name='purge')
     @commands.has_permissions(manage_messages=True)
     async def purge(self, ctx, amount: int = 5):
         await ctx.message.delete(delay=1)

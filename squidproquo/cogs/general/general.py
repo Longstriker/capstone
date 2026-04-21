@@ -6,12 +6,12 @@ class General(commands.Cog):
     def __init__ (self, bot):
         self.bot = bot
     
-    @commands.command(name='ping', help='Check bot latency')
+    @commands.command(name='ping')
     async def ping(self, ctx: commands.Context):
         latency = round(self.bot.latency * 1000)
         await ctx.send(f'Latency {latency}ms')
     
-    @commands.command(name='userinfo', help='Get information about a user')
+    @commands.command(name='userinfo')
     async def userinfo(self, ctx: commands.Context, member: discord.Member = None):
         member = member or ctx.author
 
@@ -28,7 +28,7 @@ class General(commands.Cog):
 
         await ctx.send(embed=embed)
     
-    @commands.command(name="roll", help="Roles x Amount of Dice x Times")
+    @commands.command(name="roll")
     async def roll(self, ctx: commands.Context, limit: int = 100, amount: int = 1):
         if amount == 0:
             return await ctx.reply("Amount must be higher than 0!")

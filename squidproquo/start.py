@@ -15,7 +15,8 @@ bot = commands.Bot(
     partials=[
         discord.PartialMessage,
         discord.PartialEmoji
-    ]
+    ],
+    help_command=None
 )
 
 async def load_cogs():

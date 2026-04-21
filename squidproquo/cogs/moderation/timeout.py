@@ -6,7 +6,7 @@ class Timeout(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
     
-    @commands.command(name="mute", help='Mutes the specified user from chatting and joining channels')
+    @commands.command(name="mute")
     @commands.has_permissions(moderate_members=True)
     @commands.bot_has_permissions(moderate_members=True)
     async def timeout(self, ctx: commands.Context, member: discord.Member, seconds: int = 300, *, reason: str = "No reason provided"): 
@@ -28,7 +28,7 @@ class Timeout(commands.Cog):
         self.bot.dispatch("mod_timeout", ctx.guild, member, ctx.author, reason)
         await ctx.reply(f"{member} has been timed out for {seconds} seconds!", delete_after=5)
 
-    @commands.command(name="unmute", help='Removes the timeout from the specified user')
+    @commands.command(name="unmute")
     @commands.has_permissions(moderate_members=True)
     @commands.bot_has_permissions(moderate_members=True)
     async def untimeout(self, ctx: commands.Context, member: discord.Member, *, reason: str = "User has been untimed out"):

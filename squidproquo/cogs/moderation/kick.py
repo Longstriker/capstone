@@ -5,7 +5,7 @@ class Kick(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
     
-    @commands.command(name="kick", help='Kicks a user from the discord')
+    @commands.command(name="kick")
     @commands.has_permissions(kick_members=True)
     @commands.bot_has_permissions(kick_members=True)
     async def kick(self, ctx: commands.Context, member: discord.Member, *, reason: str = "No reason provided"): 

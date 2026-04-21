@@ -5,7 +5,7 @@ class Ban(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
     
-    @commands.command(name='ban', help='Bans a user from the discord')
+    @commands.command(name='ban')
     @commands.has_permissions(ban_members=True)
     @commands.bot_has_permissions(ban_members=True)
     async def ban(self, ctx: commands.Context, member: discord.Member, *, reason: str = "No reason provided"):
@@ -23,7 +23,7 @@ class Ban(commands.Cog):
         self.bot.dispatch("mod_ban", ctx.guild, member, ctx.author, reason)
         await ctx.reply(f"{member} has been banned!", delete_after=5)
 
-    @commands.command(name='unban', help='Unban a user')
+    @commands.command(name='unban')
     @commands.has_permissions(ban_members=True)
     async def unban(self, ctx, *, member_id: int):
         user = await self.bot.fetch_user(member_id)
