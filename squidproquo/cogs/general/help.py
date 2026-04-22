@@ -83,8 +83,7 @@ class HelpCommand(commands.Cog):
                         value="Rolls an X sided dice X times." \
                         "\n-# Example Usage:" \
                         "\n```!roll 100 25" \
-                        "\n- This will roll 25 100-sided dice" \
-                        "\n- NOTE: IT WILL ROLL X+1 since it includes 0```",
+                        "\n- This will roll 25 100-sided dice",
                         inline=False
                     )
                     embed.add_field(

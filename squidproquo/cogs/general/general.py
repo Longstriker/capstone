@@ -34,11 +34,11 @@ class General(commands.Cog):
             return await ctx.reply("Amount must be higher than 0!")
         reply = []
         for n in range(amount):
-            random = randint(0, limit)
+            random = randint(1, limit)
             if amount == 1:
-                reply.append(f"{ctx.author.display_name} rolls **{random}** out of **0 - {limit}**")
+                reply.append(f"{ctx.author.display_name} rolls **{random}** out of **1 - {limit}**")
             else:
-                reply.append(f"{ctx.author.display_name} rolls **{random}** out of **0 - {limit}** (*Dice {n + 1}*)")
+                reply.append(f"{ctx.author.display_name} rolls **{random}** out of **1 - {limit}** (*Dice {n + 1}*)")
 
         await ctx.send("\n".join(reply))       
         
