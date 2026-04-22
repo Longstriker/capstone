@@ -98,20 +98,15 @@ class HoneyPotCmdsListener(commands.Cog):
                 await ctx.send(f"### [INFO] Honeypot has been deleted!", delete_after=15)
     
     @create_honeypot.error
-    async def create_honeypot_error(self, ctx: commands.Context, error: discord.DiscordException):
+    @delete_honeypot.error
+    async def honeypot_errors(self, ctx: commands.Context, error: discord.DiscordException):
         async with ctx.channel.typing():
             if isinstance(error, commands.MissingPermissions):
                 await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Access Denied.\n-# You don't have permission to create a Honeypot.", delete_after=15)
+                await ctx.reply("### [ERROR] Access Denied.\n-# You don't have permission to modify a Honeypot.", delete_after=15)
             else:
                 raise error
-    
-    @delete_honeypot.error
-    async def delete_honeypot_error(self, ctx: commands.Context, error: discord.DiscordException):
-        async with ctx.channel.typing():
-            if isinstance(error, commands.MissingPermissions):
-                await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Access Denied.\n-# You don't have permission to delete a Honeypot.", delete_after=15)
+
 
 async def setup(bot: commands.Bot):
     await bot.add_cog(HoneyPotCmdsListener(bot))

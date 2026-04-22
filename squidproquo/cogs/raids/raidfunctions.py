@@ -6,7 +6,7 @@ from squidproquo.models import Raid
 from squidproquo.database import SessionLocal
 
 class RaidFunctions(commands.Cog):
-    def __init__(self, bot):
+    def __init__(self, bot: commands.Bot):
         self.bot = bot
     
     @staticmethod
@@ -136,7 +136,7 @@ class RaidFunctions(commands.Cog):
             embed = await RaidFunctions.build_embed(self, raid)
             await msg.edit(embed=embed)
     
-    async def remove_reactions(self, payload):
+    async def remove_reactions(self, payload: discord.RawReactionActionEvent):
         channel = self.bot.get_channel(payload.channel_id)
         if channel is None:
             channel = await self.bot.fetch_channel(payload.channel_id)

@@ -13,10 +13,10 @@ class Purge(commands.Cog):
             await ctx.message.delete(delay=5)
             
             if amount <= 0:
-                return await ctx.reply("### [ERROR] Purge Error.\n-# Please specify a number above 0!", delete_after=15)
+                return await ctx.reply("### [ERROR] !purge Error.\n-# Please specify a number above 0!", delete_after=15)
                 
             if amount > 100:
-                return await ctx.reply("### [ERROR] Purge Error.\n-# You can only delete up to 100 messages at once!", delete_after=15)
+                return await ctx.reply("### [ERROR] !purge Error.\n-# You can only delete up to 100 messages at once!", delete_after=15)
                 
             deleted = await ctx.channel.purge(limit=amount + 1)
             self.bot.dispatch("purge", ctx.channel, ctx.author, (len(deleted) - 1))
@@ -32,5 +32,5 @@ class Purge(commands.Cog):
                 await ctx.message.delete(delay=5)
                 await ctx.reply("### [ERROR] Incorrect Syntax.\n-# Use `!help moderation` for command syntax", delete_after=15)
 
-async def setup(bot):
+async def setup(bot: commands.Bot):
     await bot.add_cog(Purge(bot))

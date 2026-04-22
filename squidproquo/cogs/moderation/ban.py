@@ -13,10 +13,10 @@ class Ban(commands.Cog):
             await ctx.message.delete(delay=5)
             
             if member == ctx.author:
-                return await ctx.reply("### [ERROR] Ban Error.\n-# You can't ban yourself.", delete_after=15)
+                return await ctx.reply("### [ERROR] !ban Error.\n-# You can't ban yourself.", delete_after=15)
             
             if member.top_role >= ctx.author.top_role and ctx.author.id != ctx.guild.owner_id:
-                return await ctx.reply("### [ERROR] Ban Error.\n-# You cannot ban someone with a higher or equal rank!", delete_after=15)
+                return await ctx.reply("### [ERROR] !ban Error.\n-# You cannot ban someone with a higher or equal rank!", delete_after=15)
             
             await member.ban(reason=reason)
             self.bot.dispatch("mod_ban", ctx.guild, member, ctx.author, reason)
@@ -30,7 +30,7 @@ class Ban(commands.Cog):
             await ctx.message.delete(delay=5)
             length = len(str(member_id))
             if length < 17 or length > 20:
-                return await ctx.reply(f"### [ERROR] Unban Error.\n{member_id} is not a valid User ID.", delete_after=15)
+                return await ctx.reply(f"### [ERROR] !unban Error.\n{member_id} is not a valid User ID.", delete_after=15)
                     
             user = await self.bot.fetch_user(member_id)
             if user is None:
@@ -38,7 +38,7 @@ class Ban(commands.Cog):
             try:
                 await ctx.guild.fetch_ban(user)
             except discord.NotFound:
-                return await ctx.reply(f"### [ERROR] Unban Error.\n-# {user} is not banned.", delete_after=15)
+                return await ctx.reply(f"### [ERROR] !unban Error.\n-# {user} is not banned.", delete_after=15)
                 
     
             await ctx.guild.unban(user)
@@ -46,23 +46,12 @@ class Ban(commands.Cog):
             await ctx.reply(f"{user} has been unbanned.", delete_after=15)
     
     @ban.error
+    @unban.error
     async def ban_error(self, ctx: commands.Context, error: discord.DiscordException):
         async with ctx.channel.typing():
             if isinstance(error, commands.MissingPermissions):
                 await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Access Denied.\n-# You don't have permission to Ban Users.", delete_after=15)
-            elif isinstance(error, commands.BadArgument) or isinstance(error, commands.MissingRequiredArgument):
-                await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Incorrect Syntax.\n-# Use `!help moderation` for command syntax!", delete_after=15)
-            else:
-                raise error
-
-    @unban.error
-    async def unban_error(self, ctx: commands.Context, error: discord.DiscordException):
-        async with ctx.channel.typing():
-            if isinstance(error, commands.MissingPermissions):
-                await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Access Denied.\n-# You don't have permission to Unban Users.", delete_after=15)
+                await ctx.reply("### [ERROR] Access Denied.\n-# You don't have permission to modify Bans.", delete_after=15)
             elif isinstance(error, commands.BadArgument) or isinstance(error, commands.MissingRequiredArgument):
                 await ctx.message.delete(delay=5)
                 await ctx.reply("### [ERROR] Incorrect Syntax.\n-# Use `!help moderation` for command syntax!", delete_after=15)
@@ -70,5 +59,5 @@ class Ban(commands.Cog):
                 raise error
 
 
-async def setup(bot):
+async def setup(bot: commands.Bot):
     await bot.add_cog(Ban(bot))

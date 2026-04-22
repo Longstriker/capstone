@@ -1,3 +1,4 @@
+import discord
 from discord.ext import commands
 from sqlalchemy import select, delete
 from sqlalchemy.orm import selectinload
@@ -6,14 +7,14 @@ from squidproquo.models import Raid, RaidReserve, RaidSignup
 from squidproquo.cogs.raids.raidfunctions import RaidFunctions
 
 class RaidListeners(commands.Cog):
-    def __init__(self, bot):
+    def __init__(self, bot: commands.Bot):
         self.bot = bot
 
     CANCEL_EMOJI = "❌"
     BENCH_EMOJI = "🪑"
 
     @commands.Cog.listener()
-    async def on_raw_reaction_add(self, payload):
+    async def on_raw_reaction_add(self, payload: discord.RawReactionActionEvent):
         if payload.user_id == self.bot.user.id:
             return
         
@@ -132,5 +133,5 @@ class RaidListeners(commands.Cog):
         await RaidFunctions.update_raid_message(self, raid.raid_id)
         await RaidFunctions.remove_reactions(self, payload)
 
-async def setup(bot):
+async def setup(bot: commands.Bot):
     await bot.add_cog(RaidListeners(bot))

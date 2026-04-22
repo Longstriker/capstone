@@ -70,21 +70,14 @@ class LogCommands(commands.Cog):
                 await ctx.send(f"https://discord.com/channels/{logger.guild_id}/{logger.channel_id} is no longer the log channel. \nPlease use **`!setlogchannel`** to set a new one!")
 
     @set_log_channel.error
+    @delete_log_channel.error
     async def create_honeypot_error(self, ctx: commands.Context, error: discord.DiscordException):
         async with ctx.channel.typing():
             if isinstance(error, commands.MissingPermissions):
                 await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Access Denied.\n-# You don't have permission to set a Log Channel.", delete_after=15)
+                await ctx.reply("### [ERROR] Access Denied.\n-# You don't have permission to modify a Log Channel.", delete_after=15)
             else:
                 raise error
-    
-    @delete_log_channel.error
-    async def delete_honeypot_error(self, ctx: commands.Context, error: discord.DiscordException):
-        async with ctx.channel.typing():
-            if isinstance(error, commands.MissingPermissions):
-                await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Access Denied.\n-# You don't have permission to delete a Log Channel.", delete_after=15)
-
 
 
 async def setup(bot: commands.Bot):
