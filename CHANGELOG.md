@@ -632,4 +632,4 @@
   - Added Data Harvesting Section
     - Might be a troll might not :)
 
-### Total Hours: 80 (Doesn't Include 04/22 yet)
+### Total Hours: 80
