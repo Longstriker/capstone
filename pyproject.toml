@@ -17,7 +17,7 @@ dependencies = [
   "asyncpg",
   "flask",
   "flask-discord",
-  "psycopg2",
+  "psycopg2-binary",
 ]
 
 [project.scripts]
