@@ -496,7 +496,11 @@
   - added psycopg2 dependancy
   - Version Bump to 0.5.0 For website being almost finished and in beta basically
 
-## 2026-04-22 - 2.75 Hours (5:00 - 7:45 PM)
+## 2026-04-22 - 2.75 Hours (5:00 - 8:00 PM)
+
+- !roll
+  - Adjusted the min roll
+    - I forgot how dice work :)
 
 - Help Command Overhaul
   - Removed default dynamic `!help`
@@ -521,4 +525,4 @@
     - I will be doing command based error message to report command based issues better
     - Global Error handing sounded great until I looked into it
 
-### Total Hours: 70.75
+### Total Hours: 71
