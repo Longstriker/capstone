@@ -496,7 +496,7 @@
   - added psycopg2 dependancy
   - Version Bump to 0.5.0 For website being almost finished and in beta basically
 
-## 2026-04-22 - 2.75 Hours (5:00 - 8:00 PM)
+## 2026-04-22 - 5 Hours (5:00 - 8:00 PM) (11:00 PM - 1:00 AM)
 
 - !roll
   - Adjusted the min roll
@@ -513,6 +513,7 @@
 - Flask Webserver
   - Documentation
     - Added `!purge`
+  - Added permissions check to create raid
 
 - Documentation
   - Added `!purge`
@@ -525,4 +526,4 @@
     - I will be doing command based error message to report command based issues better
     - Global Error handing sounded great until I looked into it
 
-### Total Hours: 71
+### Total Hours: 73
