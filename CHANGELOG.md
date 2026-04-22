@@ -496,7 +496,7 @@
   - added psycopg2 dependancy
   - Version Bump to 0.5.0 For website being almost finished and in beta basically
 
-## 2026-04-22 - 5 Hours (5:00 - 8:00 PM) (11:00 PM - 1:00 AM)
+## 2026-04-21 - 5 Hours (5:00 - 8:00 PM) (11:00 PM - 1:00 AM)
 
 - !roll
   - Adjusted the min roll
@@ -526,4 +526,82 @@
     - I will be doing command based error message to report command based issues better
     - Global Error handing sounded great until I looked into it
 
-### Total Hours: 73
+## 2026-04-22 - x Hours (12:00 - 4:30 PM)
+
+- Global
+  - For all functions added `commands.Context` data type to `ctx`
+    - This allows for better auto complete
+  - For all Functions functions added `commands.Bot` date type to `bot`
+  - For all Commands added `async with ctx.channel.typing()`
+    - This allows some visual indicator that the bot is actually doing something
+  - For all Error added `discord.DiscordException` data type to `error`
+  - Updated Message Deletion
+    - This is intended to give more user feedback and clean up channels
+    - User Messages will be deleted after 5 seconds now (up from 1)
+    - All Reponses (Errors and General Bot Reponse) from the bot will be deleted after 15 seconds (up from 5)
+      - Exemptions:
+        - `!ping`
+        - `!userinfo`
+        - `!roll`
+        - `!listraids`
+        - `!listroles`
+        - `!listttemplates`
+        - Any `!help`
+
+- Raid Commands
+  - Re-Ordered Code
+    - Moved delete raid function about the signup commands
+  - Updated all Null/None check Error Messages
+  - Added Error Messages For:
+    - Missing Permissions
+    - Missing Arguments
+    - Bad Arguments
+
+- Moderation Commands
+  - Adjusted `!ban`
+    - Server Owner can now ban no matter what role they are
+  - Adjusted `!unban`
+    - Verifies if the member_id given is a possible snowflake ID
+      - Discord IDs has to be between 17-20 numbers long
+  - Adjusted `!kick`
+    - Server Owner can now kick no matter what role they are
+  - Adjusted `!mute`
+    - Server Owner can now mute no matter what role they are
+  - Adjusted Error Messages For:
+    - `!purge`
+    - `!mute`
+    - `!unmute`
+    - `!kick`
+    - `!ban`
+    - `!unban`
+
+- General Commands
+  - Added Error Messages For:
+    - `!userinfo`
+      - Bad Argument
+    - `!roll`
+      - Bad Arguments
+
+- Help Command
+  - Adjusted Error Message
+    - No longer an embed following the rest of the error messages
+
+- Honeypot Commands
+  - Adjusted Honeypot logic
+    - Won't ban anyone with a higher top role then themselves
+      - Fixes bug where it would try to ban literally everyone
+    - It will mention the person who fell for the honeypot correctly
+  - Added Error Messages For:
+    - `!createhoneypot`
+      - Missing Permissions
+    - `!delhoneypot`
+      - Missing Permissions
+
+- Log Commands
+  - Added Error Messages For:
+    - `!setlogchannel`
+      - Missing Permissions
+    - `!dellogchannel`
+      - Missing Permissions
+
+### Total Hours: 73 (Doesn't Include 04/22 yet)
