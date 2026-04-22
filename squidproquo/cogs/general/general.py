@@ -34,7 +34,7 @@ class General(commands.Cog):
     async def roll(self, ctx: commands.Context, limit: int = 100, amount: int = 1):
         async with ctx.channel.typing():
             if amount == 0:
-                return await ctx.reply("Amount must be higher than 0!")
+                return await ctx.reply("### [ERROR] Amount must be higher than 0!", delete_after=15)
             reply = []
             for n in range(amount):
                 random = randint(1, limit)
@@ -46,20 +46,12 @@ class General(commands.Cog):
             await ctx.send("\n".join(reply))    
 
     @userinfo.error
+    @roll.error
     async def userinfo_error(self, ctx: commands.Context, error: discord.DiscordException):
         async with ctx.channel.typing():
             if isinstance(error, commands.BadArgument):
                 await ctx.message.delete(delay=5)
                 await ctx.reply("### [ERROR] Incorrect Syntax.\n-# Use `!help general` for command syntax!", delete_after=15)
-            else:
-                raise error
-    
-    @roll.error
-    async def roll_error(self, ctx: commands.Context, error: discord.DiscordException):
-        async with ctx.channel.typing():  
-            if isinstance(error, commands.BadArgument):
-                await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Incorrect Syntax.\n-# Use `!help general` for command syntax!", delete_after=15) 
             else:
                 raise error
         

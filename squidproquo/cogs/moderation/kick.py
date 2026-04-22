@@ -13,10 +13,10 @@ class Kick(commands.Cog):
             await ctx.message.delete(delay=5)
             
             if member == ctx.author:
-                return await ctx.reply("### [ERROR] Kick Error.\n-# You can't kick yourself.", delete_after=15)
+                return await ctx.reply("### [ERROR] !kick Error.\n-# You can't kick yourself.", delete_after=15)
                 
             if member.top_role >= ctx.author.top_role and ctx.author.id != ctx.guild.owner_id:
-                return await ctx.reply("### [ERROR] Kick Error.\n-# You cannot kick someone with a higher or equal rank!", delete_after=15)
+                return await ctx.reply("### [ERROR] !kick Error.\n-# You cannot kick someone with a higher or equal rank!", delete_after=15)
                 
             await member.kick(reason=reason)
             self.bot.dispatch("mod_kick", ctx.guild, member, ctx.author, reason)
@@ -34,5 +34,5 @@ class Kick(commands.Cog):
             else:
                 raise error
 
-async def setup(bot):
+async def setup(bot: commands.Bot):
     await bot.add_cog(Kick(bot))

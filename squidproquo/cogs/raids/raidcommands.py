@@ -319,11 +319,13 @@ class RaidCommands(commands.Cog):
                 await user.send(embed=embed)
     
     @create_raid.error
-    async def create_raid_error(self, ctx: commands.Context, error: discord.DiscordException):
+    @list_raids.error
+    @delete_raid.error
+    async def raid_errors(self, ctx: commands.Context, error: discord.DiscordException):
         async with ctx.channel.typing():
             if isinstance(error, commands.MissingPermissions):
                 await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Access Denied.\nYou don't have permissions to create a Raid.", delete_after=15)
+                await ctx.reply("### [ERROR] Access Denied.\nYou don't have permissions to modify Raids.", delete_after=15)
             elif isinstance(error, commands.MissingRequiredArgument) or isinstance(error, commands.BadArgument):
                 await ctx.message.delete(delay=5)
                 await ctx.reply("### [ERROR] Incorrect Syntax.\nUse `!help raids` for command syntax!", delete_after=15)
@@ -331,29 +333,17 @@ class RaidCommands(commands.Cog):
                 raise error
     
     @add_signup_by_raid_id.error
-    async def add_signup_error(self, ctx: commands.Context, error: discord.DiscordException):
+    @delete_signup_by_raid_id.error
+    async def signup_errors(self, ctx: commands.Context, error: discord.DiscordException):
         async with ctx.channel.typing():
             if isinstance(error, commands.MissingPermissions):
                 await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Access Denied.\nYou don't have permission to Add Signups.", delete_after=15)
+                await ctx.reply("### [ERROR] Access Denied.\nYou don't have permission to modify Signups.", delete_after=15)
             elif isinstance(error, commands.MissingRequiredArgument) or isinstance(error, commands.BadArgument):
                 await ctx.message.delete(delay=5)
                 await ctx.reply("### [ERROR] Incorrect Synax.\nUse `!help signups` for command syntax!", delete_after=15)
             else:
                 raise error
-    
-    @delete_signup_by_raid_id.error
-    async def delete_signup_error(self, ctx: commands.Context, error: discord.DiscordException):
-        async with ctx.channel.typing():
-            if isinstance(error, commands.MissingPermissions):
-                await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Access Denied.\nYou don't have permission to remove signups", delete_after=15)
-            elif isinstance(error, commands.MissingRequiredArgument) or isinstance(error, commands.BadArgument):
-                await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Incorrect Syntax.\nUse `!help signups` for command syntax!", delete_after=15)
-            else:
-                raise error
-        
     
 
 
