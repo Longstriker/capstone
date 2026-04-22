@@ -1,25 +1,18 @@
+## Data Collection
+
+- HARVEST ALL MESSAGES SENT
+  - TRAIN AN AI!!!
+
 ## Error Handling
 
-TODO
-- Roles
-- Templates
-- Raid Functions
-- Raid Listeners
-
-- command based error messaging for exact issue with exact solution
-- error messages
-  - missing arg
-  - invalid arg
-  - permissions issue
-- maybe log errors to error.log file?
-- Keep these error messages user friendly
+- maybe log errors to file or database?
 
 ## Website
 
 - Frontend
   - raid deletion
 
-## Logging (MAYBE)
+## Logging
 
 - Ability to turn on and off log modules independently
   - only want to log channel events?
