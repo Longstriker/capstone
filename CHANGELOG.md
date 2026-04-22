@@ -526,36 +526,39 @@
     - I will be doing command based error message to report command based issues better
     - Global Error handing sounded great until I looked into it
 
-## 2026-04-22 - x Hours (12:00 - 4:30 PM)
+## 2026-04-22 - 7 Hours (12:00 - 4:30 PM) (5:00 - 7:30 PM)
 
 - Global
-  - For all functions added `commands.Context` data type to `ctx`
-    - This allows for better auto complete
-  - For all Functions functions added `commands.Bot` date type to `bot`
+  - For all Functions added `commands.Context` data type to `ctx`
+    - Allowing for better auto complete
+  - For all Functions added `commands.Bot` date type to `bot`
+    - Allowing for better auto complete
+  - For all Error Functions added `discord.DiscordException` data type to `error`
+    - Allowing for better auto complete
   - For all Commands added `async with ctx.channel.typing()`
-    - This allows some visual indicator that the bot is actually doing something
-  - For all Error added `discord.DiscordException` data type to `error`
+    - Allowing for a visual indicator that the bot is doing something
   - Updated Message Deletion
-    - This is intended to give more user feedback and clean up channels
-    - User Messages will be deleted after 5 seconds now (up from 1)
-    - All Reponses (Errors and General Bot Reponse) from the bot will be deleted after 15 seconds (up from 5)
-      - Exemptions:
-        - `!ping`
-        - `!userinfo`
-        - `!roll`
-        - `!listraids`
-        - `!listroles`
-        - `!listttemplates`
-        - Any `!help`
+    - This is to clean up channels but at the same time it was way to short So I am updating my standards
+      - User Messages will be deleted after 5 seconds now (up from 1)
+      - Errors and General Bot Responses will be deleted after 15 seconds (up from 5)
+        - Exemptions:
+          - `!ping`
+          - `!userinfo`
+          - `!roll`
+          - `!listraids`
+          - `!listroles`
+          - `!listttemplates`
+          - Any `!help`
 
 - Raid Commands
   - Re-Ordered Code
     - Moved delete raid function about the signup commands
   - Updated all Null/None check Error Messages
   - Added Error Messages For:
-    - Missing Permissions
-    - Missing Arguments
-    - Bad Arguments
+    - `!createraid` - `!listraids` - `!delraid` - `!addsignup` - `!delsignup`
+      - Missing Permissions
+      - Bad Arguments
+      - Missing Arguments
 
 - Moderation Commands
   - Adjusted `!ban`
@@ -577,10 +580,8 @@
 
 - General Commands
   - Added Error Messages For:
-    - `!userinfo`
+    - `!userinfo` - `!roll`
       - Bad Argument
-    - `!roll`
-      - Bad Arguments
 
 - Help Command
   - Adjusted Error Message
@@ -592,16 +593,43 @@
       - Fixes bug where it would try to ban literally everyone
     - It will mention the person who fell for the honeypot correctly
   - Added Error Messages For:
-    - `!createhoneypot`
-      - Missing Permissions
-    - `!delhoneypot`
+    - `!createhoneypot` - `!delhoneypot`
       - Missing Permissions
 
 - Log Commands
   - Added Error Messages For:
-    - `!setlogchannel`
-      - Missing Permissions
-    - `!dellogchannel`
+    - `!setlogchannel` - `!dellogchannel`
       - Missing Permissions
 
-### Total Hours: 73 (Doesn't Include 04/22 yet)
+- Role Commands
+  - Adjusted `!addrole`
+    - Now checks to see if emoji is in the server rather then accept any emoji
+      - This fixes a flask issue
+        - If you create a raid from the dashboard using a template that has emojis from an external server it couldn't use those emojis and ruined the signup
+  - Adjusted `!listroles`
+    - Removed emoji checking since its no longer nullable (hasn't been for weeks)
+  - Adjusted `!delrole`
+    - Now checks to see if a role and template actually exists
+      - Before it would just say it deleted the role regardless
+    - Added message deletion
+  - Added Error Messages For:
+    - `!addrole` - `!listroles` - `!delrole`
+      - Missing Permissions
+      - Bad Arguments
+      - Missing Arguments
+
+- Template Commands
+  - Added Error Messages For:
+    - `!createtemplate` - `!listtemplates` - `!deltemplate`
+      - Missing Permissions
+      - Bad Arguments
+      - Missing Arguments
+
+- ToDo List
+  - Removed most of the Error Handling
+    - Still have to figure out if I want to log Errors it into a database or file or something
+  - Logging Modules is no longer a Maybe I want to do it
+  - Added Data Harvesting Section
+    - Might be a troll might not :)
+
+### Total Hours: 80 (Doesn't Include 04/22 yet)
