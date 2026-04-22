@@ -11,7 +11,6 @@
 ## Website
 
 - Frontend
-  - permissions checking
   - raid deletion
 
 ## Logging (MAYBE)

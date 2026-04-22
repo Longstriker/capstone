@@ -134,6 +134,12 @@ def create_raid():
         flash("You are not in this guild")
         return redirect(url_for('dashboard'))
     
+    guild = next((g for g in user_guilds if str(g.id) == guild_id), None)
+    
+    if not getattr(guild.permissions, "manage_guild", False):
+        flash("You need Manage Server permissions to create a raid")
+        return redirect(url_for('dashboard'))
+    
     if dt < datetime.datetime.now():
         flash("You cannot post a raid in the past")
         return redirect(url_for('dashboard'))
