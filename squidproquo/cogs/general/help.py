@@ -3,12 +3,12 @@ import discord
 from discord.ext import commands
 
 class HelpCommand(commands.Cog):
-    def __init__(self, bot):
+    def __init__(self, bot: commands.Bot):
         self.bot = bot
 
     @commands.command(name="help")
     async def help_command(self, ctx: commands.Context, category: str = None):
-        try:
+        async with ctx.channel.typing():
             embed = discord.Embed(
                 title="Squid Pro Quo Help",
                 color=discord.Color.dark_gold(),
@@ -83,7 +83,7 @@ class HelpCommand(commands.Cog):
                         value="Rolls an X sided dice X times." \
                         "\n-# Example Usage:" \
                         "\n```!roll 100 25" \
-                        "\n- This will roll 25 100-sided dice",
+                        "\n- This will roll 25 100-sided dice```",
                         inline=False
                     )
                     embed.add_field(
@@ -301,17 +301,12 @@ class HelpCommand(commands.Cog):
                     )
                 
                 else:
-                    embed.add_field(
-                        name="**ERROR**",
-                        value="Category doesn't exist! Please use `!help` to get available categories!",
-                    )                      
+                    return await ctx.reply("### [ERROR] Help Error.\n-# Category doesn't exist! Use `!help` to get available categories.", delete_after=20)                    
             
             embed.set_footer(
                 text=f"Guild ID: {ctx.guild.id} • !help {"" if category is None else category}"
             )
             await ctx.reply(ctx.author.mention, embed=embed)
-        except Exception as e:
-            print(e)
 
-async def setup(bot):
+async def setup(bot: commands.Bot):
     await bot.add_cog(HelpCommand(bot))

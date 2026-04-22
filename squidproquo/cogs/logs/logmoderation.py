@@ -4,7 +4,7 @@ from discord.ext import commands
 from squidproquo.cogs.logs.logfunctions import LogFunctions
 
 class LogModeration(commands.Cog):
-    def __init__(self, bot):
+    def __init__(self, bot: commands.Bot):
         self.bot = bot
         self._pending_mod: set[int] = set()
 
@@ -84,5 +84,5 @@ class LogModeration(commands.Cog):
         embed.set_footer(text=f"User ID: {user.id}")
         await LogFunctions.send_log(self, embed, guild.id)
 
-async def setup(bot):
+async def setup(bot: commands.Bot):
     await bot.add_cog(LogModeration(bot))

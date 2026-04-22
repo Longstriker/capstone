@@ -6,7 +6,7 @@ from squidproquo.models import Logger
 from sqlalchemy import select
 
 class LogFunctions(commands.Cog):
-    def __init__(self, bot):
+    def __init__(self, bot: commands.Bot):
         self.bot = bot
 
     def shared_guild_ids(self, bot: commands.Bot, user: discord.User) -> set[int]:
@@ -89,7 +89,7 @@ class LogFunctions(commands.Cog):
                 diffs.append((target, "changed", perm_changes))
         return diffs
 
-async def setup(bot):
+async def setup(bot: commands.Bot):
     await bot.add_cog(LogFunctions(bot))
 
     

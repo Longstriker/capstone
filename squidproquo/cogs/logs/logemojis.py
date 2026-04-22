@@ -3,7 +3,7 @@ from discord.ext import commands
 from squidproquo.cogs.logs.logfunctions import LogFunctions
 
 class LogEmojis(commands.Cog):
-    def __init__(self, bot):
+    def __init__(self, bot: commands.Bot):
         self.bot = bot
     
     @commands.Cog.listener()
@@ -43,5 +43,5 @@ class LogEmojis(commands.Cog):
                     embed.set_footer(text=f"Emoji ID: {a_emoji.id}")
                     await LogFunctions.send_log(self, embed, guild.id)
 
-async def setup(bot):
+async def setup(bot: commands.Bot):
     await bot.add_cog(LogEmojis(bot))

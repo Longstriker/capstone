@@ -3,7 +3,7 @@ from discord.ext import commands
 from squidproquo.cogs.logs.logfunctions import LogFunctions
 
 class LogMessages(commands.Cog):
-    def __init__(self, bot):
+    def __init__(self, bot: commands.Bot):
         self.bot = bot
     
     @commands.Cog.listener()
@@ -44,15 +44,12 @@ class LogMessages(commands.Cog):
     
     @commands.Cog.listener()
     async def on_purge(self, channel: discord.TextChannel, user: discord.Member, amount: int):
-        try:
-            embed = LogFunctions.create_embed("Message Purge", discord.Color.red())
-            embed.set_thumbnail(url=user.display_avatar.url)
-            embed.add_field(name="Channel", value=f"{channel.mention}", inline=True)
-            embed.add_field(name="Messages Deleted", value=f"{amount}", inline=True)
-            embed.set_footer(text=f"User ID: {user.id}")
-            await LogFunctions.send_log(self, embed, user.guild.id)
-        except Exception as e:
-            print(e)
+        embed = LogFunctions.create_embed("Message Purge", discord.Color.red())
+        embed.set_thumbnail(url=user.display_avatar.url)
+        embed.add_field(name="Channel", value=f"{channel.mention}", inline=True)
+        embed.add_field(name="Messages Deleted", value=f"{amount}", inline=True)
+        embed.set_footer(text=f"User ID: {user.id}")
+        await LogFunctions.send_log(self, embed, user.guild.id)
 
-async def setup(bot):
+async def setup(bot: commands.Bot):
     await bot.add_cog(LogMessages(bot))
