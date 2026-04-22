@@ -1,5 +1,11 @@
 ## Error Handling
 
+TODO
+- Roles
+- Templates
+- Raid Functions
+- Raid Listeners
+
 - command based error messaging for exact issue with exact solution
 - error messages
   - missing arg
