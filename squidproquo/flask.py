@@ -272,6 +272,45 @@ def create_raid():
     flash(f"Raid '{raid_name} - {raid_id}' created successfully!")
     return redirect(url_for('dashboard'))
 
+@app.route("/delete_raid", methods=["POST"])
+@requires_authorization
+def delete_raid():
+    raid_id = request.form.get('raid_id')
+    
+    sync_url = DATABASE_URL.replace('+asyncpg', '')
+    engine = create_engine(sync_url)
+    Session = sessionmaker(engine)
+    
+    with Session() as session:
+        raid = session.execute(
+            select(Raid).where(Raid.raid_id == raid_id)
+        ).scalar_one_or_none()
+        
+        
+        user_guilds = discord.fetch_guilds()
+        guild = next((g for g in user_guilds if str(g.id) == str(raid.guild_id)), None)
+        
+        if not getattr(guild.permissions, "manage_guild", False):
+            flash("You need Manage Server permissions to delete a raid")
+            return redirect(url_for('dashboard'))
+        
+        if raid.message_id and raid.channel_id:
+            try:
+                delete_resp = requests.delete(
+                    f"https://discord.com/api/v10/channels/{raid.channel_id}/messages/{raid.message_id}",
+                    headers={"Authorization": f"Bot {BOT_TOKEN}"}
+                )
+                delete_resp.raise_for_status()
+            except Exception as e:
+                flash("Warning: Raid deleted from database but Discord message deletion failed")
+        
+        session.delete(raid)
+        session.commit()
+        
+        flash(f"Raid '{raid.name} - {raid_id}' deleted successfully!")
+    
+    return redirect(url_for('dashboard'))
+
 @app.route("/documentation/")
 def documentation():
     try:

@@ -7,11 +7,6 @@
 
 - maybe log errors to file or database?
 
-## Website
-
-- Frontend
-  - raid deletion
-
 ## Logging
 
 - Ability to turn on and off log modules independently

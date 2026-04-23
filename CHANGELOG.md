@@ -526,7 +526,7 @@
     - I will be doing command based error message to report command based issues better
     - Global Error handing sounded great until I looked into it
 
-## 2026-04-22 - 7 Hours (12:00 - 4:30 PM) (5:00 - 7:30 PM)
+## 2026-04-22 - 1 Hours (12:00 - 4:30 PM) (5:00 - 7:30 PM) (9:30 - 10:30 PM)
 
 - Global
   - For all Functions added `commands.Context` data type to `ctx`
@@ -631,5 +631,9 @@
   - Logging Modules is no longer a Maybe I want to do it
   - Added Data Harvesting Section
     - Might be a troll might not :)
+  - Finished Website
 
-### Total Hours: 80
+- Flask Webserver
+  - Raid Deletion
+
+### Total Hours: 81
