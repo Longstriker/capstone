@@ -684,4 +684,10 @@
   - Removed Twitch notification section
     - It too me so long to just do twitch I don;t want to mess with youtube or any game update API
 
-### Total Hours: 86.5
+## 2026-04-24 2 Hours (2:30 - 4:30 PM)
+
+- New `!edit` Command
+  - If second value contains `log` it allows you to disable an reenable our different log types
+    - All it does as of this commit is mark it as true/false in database I will do the work to actually disable logging this weekend or later today
+
+### Total Hours: 88.5
