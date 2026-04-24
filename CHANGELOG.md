@@ -526,7 +526,7 @@
     - I will be doing command based error message to report command based issues better
     - Global Error handing sounded great until I looked into it
 
-## 2026-04-22 - 1 Hours (12:00 - 4:30 PM) (5:00 - 7:30 PM) (9:30 - 10:30 PM)
+## 2026-04-22 - 8 Hours (12:00 - 4:30 PM) (5:00 - 7:30 PM) (9:30 - 10:30 PM)
 
 - Global
   - For all Functions added `commands.Context` data type to `ctx`
@@ -636,4 +636,52 @@
 - Flask Webserver
   - Raid Deletion
 
-### Total Hours: 81
+## 2026-04-23 - 5.5 Hours (11:30 PM - 1:30 AM) (3:00 - 4:30 PM) (8:50 - 10:50 PM)
+
+- twitch.py
+  - Uses Twitch API to check if a streamer is live every 30 seconds
+    - If recently Live it will notify the channels tracking the streamer
+      - I built in chunk sending aswell
+    - If offline it will update the database accordingly
+
+- Stream Notification Manager
+  - Added '!addstreamer`
+    - Allows the tracking of twitch streams
+  - Added `!liststreamers`
+    - Lists streamers you are tracking
+  - Add `!delstreamer`
+    - Removes the tracking of a twitch streamer
+
+- Models
+  - Added StreamNotify Table
+    - This allows the storage of:
+      - Channel Ids (int)
+      - Guild Ids (int)
+      - streamer (string)
+      - is_live (boolean)
+  - Adjusted Logging Table
+    - Guilds now auto enable all logging categories on log channel creation
+      - This will soon be a feature to disable/enable on demand
+
+- Logs Commands
+  - When a log channel is made it just sets all values to True for now
+
+- pyproject
+  - Added twitch script so I can start a service for it
+
+- Help & Documentation.html
+  - Added Streamer Commands
+  - Updated All Commands to include syntax
+
+- deploy.sh
+  - Added Twitch script
+
+- docs.md
+  - Removed
+    - Duplicated data
+
+- ToDo List
+  - Removed Twitch notification section
+    - It too me so long to just do twitch I don;t want to mess with youtube or any game update API
+
+### Total Hours: 86.5
