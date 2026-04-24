@@ -58,6 +58,30 @@ EOF
 
 }
 
+function configure_system_service_squidproquo_twitch {
+    cat > /lib/systemd/system/squidproquo-twitch.service <<EOF
+[Unit]
+Description=squidproquo twitchy bot
+After=syslog.target
+After=network.target
+
+[Service]
+Type=simple
+User=cicd
+Group=cicd
+ExecStart=/opt/squidproquo/venv/bin/twitch
+Restart=always
+RestartSec=20
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    sudo ln -sf /lib/systemd/system/squidproquo-twitch /etc/systemd/system/squidproquo-twitch
+    sudo systemctl daemon-reload
+    sudo systemctl restart squidproquo-twitch
+
+}
+
 install_prereqs
 
 if [ ! -d $DEPLOY_DIR ]
@@ -77,3 +101,4 @@ sudo mv /home/cicd/.env $DEPLOY_DIR/squidproquo
 
 configure_system_service_discord_bot
 configure_system_service_flask_webserver
+configure_system_service_squidproquo_twitch

@@ -14,8 +14,3 @@
   - dont want to log channel events?
   - only want name changes?
   - you get the idea by now
-
-## Youtube / Twitch / Game (MAYBE)
-
-- Maybe allow you to get notifications when a youtuber uploads a video, twitch streamer goes live, or a game gets an update
-  - will have to investigate APIs for this

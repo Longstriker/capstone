@@ -24,6 +24,7 @@ dependencies = [
 squid = "squidproquo.start:bot_run"
 flask = "squidproquo.flask:main"
 init = "squidproquo.initdb:main"
+twitch = "squidproquo.twitch:checkytwitchy"
 
 [build-system]
 requires = ["hatchling"]

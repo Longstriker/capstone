@@ -132,5 +132,6 @@ class RoleCommands(commands.Cog):
             else:
                 print(error)
 
+
 async def setup(bot: commands.Bot):
     await bot.add_cog(RoleCommands(bot))

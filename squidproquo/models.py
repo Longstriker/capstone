@@ -89,3 +89,32 @@ class Logger(Base):
     id = Column (Integer, primary_key=True, autoincrement=True)
     channel_id = Column(BigInteger)
     guild_id = Column(BigInteger)
+    log_channels = Column(Boolean)
+    log_emojis = Column(Boolean)
+    log_members = Column(Boolean)
+    log_messages = Column(Boolean)
+    log_moderation = Column(Boolean)
+    log_server = Column(Boolean)
+
+class StreamNotify(Base):
+    __tablename__ = "stream_notify"
+
+    id = Column (Integer, primary_key=True, autoincrement=True)
+    channel_id = Column(BigInteger)
+    guild_id = Column(BigInteger)
+    streamer = Column(String)
+    is_live = Column(Boolean, default=False)
+
+# TODO
+# class AIHarvestBot(Base):
+#     __tablename__ = "ai_harvest"
+
+#     id = Column(Integer, primary_key=True, autoincrement=True)
+#     guild_id = Column(BigInteger)
+#     channel_id = Column(BigInteger)
+#     message_id = Column(BigInteger)
+#     user_id = Column(BigInteger)
+#     user_name = Column(BigInteger)
+#     user_displayname = Column(String)
+#     content = Column(String)
+#     created_at = Column(DateTime)

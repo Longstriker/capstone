@@ -30,7 +30,13 @@ class LogCommands(commands.Cog):
     
                 session.add(Logger(
                     channel_id=ctx.channel.id,
-                    guild_id=ctx.guild.id
+                    guild_id=ctx.guild.id,
+                    log_channels=True,
+                    log_emojis=True,
+                    log_members=True,
+                    log_messages=True,
+                    log_moderation=True,
+                    log_server=True
                 ))
     
                 await session.commit()

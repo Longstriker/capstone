@@ -36,6 +36,11 @@ class HelpCommand(commands.Cog):
                     inline=False,
                 )
                 embed.add_field(
+                    name="Streamer Commands",
+                    value="-# `!help streamer`",
+                    inline=False
+                )
+                embed.add_field(
                     name="Logging Commands",
                     value="-# `!help logs`",
                     inline=False,
@@ -298,6 +303,34 @@ class HelpCommand(commands.Cog):
                         name="",
                         value="-# You can use `!listemplates` to find Template IDs" \
                         "\n-# You can use `!listroles [TEMPLATE ID]` to find Role IDs"
+                    )
+                
+                elif "streamer" in lower_category:
+                    embed.add_field(
+                        name="**Streamer Notification Commands**",
+                        value="-# `!help streamer`",
+                        inline=False
+                    )
+                    embed.add_field(
+                        name="!addstreamer [STREAMER] (CHANNEL)",
+                        value="Adds a Stream Notification Embed Location for when [STREAMER] goes live" \
+                        "\n-# Example Usage:" \
+                        "\n`!addstreamer tim #general`" \
+                        "\n-# This will put live notifications for tim in #general chat" \
+                        "\n-# NOTE: Channel is optional and will default to whatever channel you execute the command",
+                        inline=False
+                    )
+                    embed.add_field(
+                        name="!liststreamers",
+                        value="Lists all streamers and what channels their notifications will be sent in.",
+                        inline=False
+                    )
+                    embed.add_field(
+                        name="!delstreamer [STREAMER]",
+                        value="Remove a Stream Notification for the specified Streamer" \
+                        "\n-# Example Usage:" \
+                        "\n`!delstreamer tim`",
+                        inline=False
                     )
                 
                 else:
