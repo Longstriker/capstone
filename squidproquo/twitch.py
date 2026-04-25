@@ -72,7 +72,7 @@ class Twitchy:
         return {
             "title": data["title"],
             "url": data["url"],
-            "description": f"**{data['streamer']} is live!**\nPlaying **{data['game']}**",
+            "description": f"**{data['streamer']} is now live on Twitch!**",
             "color": 6570404,
 
             "image": {
@@ -80,11 +80,6 @@ class Twitchy:
             },
 
             "fields": [
-                {
-                    "name": "Viewers",
-                    "value": str(data["viewers"]),
-                    "inline": True
-                },
                 {
                     "name": "Game",
                     "value": data["game"] or "Unknown",
@@ -128,7 +123,6 @@ class Twitchy:
                             "streamer": row.streamer,
                             "title": stream["title"],
                             "game": stream["game_name"],
-                            "viewers": stream["viewer_count"],
                             "thumbnail": thumbnail,
                             "url": f"https://twitch.tv/{row.streamer}",
                             "started_at": stream["started_at"]
