@@ -5,15 +5,12 @@ from squidproquo.database import SessionLocal
 from squidproquo.models import StreamNotify
 from sqlalchemy import select, delete
 
-
 class StreamerNotifications(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
 
-    @commands.command(name="addstreamer")
-    @commands.has_guild_permissions(manage_channels=True)
-    @commands.bot_has_guild_permissions(send_messages=True)
-    async def add_twitch_streamer(self, ctx: commands.Context, streamer: str, channel: discord.TextChannel = None):
+    @staticmethod
+    async def add_twitch_streamer(ctx: commands.Context, streamer: str, channel: discord.TextChannel = None):
         channel = channel or ctx.channel
         streamer = streamer.lower()
         async with ctx.channel.typing():
@@ -29,7 +26,7 @@ class StreamerNotifications(commands.Cog):
                 db_result = result.scalar_one_or_none()
                 if db_result:
                     channel = ctx.guild.get_channel(db_result.channel_id)
-                    return await ctx.reply(f"### [ERROR] !addstreameer Error.\nThis server already has a Notification set for {db_result.streamer} ({channel.mention})")
+                    return await ctx.reply(f"### [ERROR] !add Error.\nThis server already has a Notification set for {db_result.streamer} ({channel.mention})")
 
                 content = requests.get(f"https://twitch.tv/{streamer}").content.decode("utf-8")
                 if "isLiveBroadcast" in content:
@@ -83,13 +80,10 @@ class StreamerNotifications(commands.Cog):
                     name="",
                     value=streamer_list
                 )
-
             await ctx.reply(embed=embed)
     
-    @commands.command(name="delstreamer")
-    @commands.has_guild_permissions(manage_channels=True)
-    @commands.bot_has_guild_permissions(send_messages=True)
-    async def delete_twitch_streamer(self, ctx: commands.Context, streamer: str):
+    @staticmethod
+    async def delete_twitch_streamer(ctx: commands.Context, streamer: str):
         async with ctx.channel.typing():
             async with SessionLocal() as session:
                 result = await session.execute(
@@ -103,6 +97,7 @@ class StreamerNotifications(commands.Cog):
                 stream_notify = result.scalar_one_or_none()
 
                 if stream_notify is None:
+                    #TODO - UPDATE MESSAGE
                     return await ctx.reply(f"### [ERROR] !delstreamer Error.\n-# `{streamer}` doesn't exist! Use `!liststreamers` for available Streamers!", delete_after=15)
 
                 await session.execute(
@@ -113,13 +108,10 @@ class StreamerNotifications(commands.Cog):
                     )
                 )
                 await session.commit()
-            
             await ctx.send(f"### `{streamer}` has been removed from Live Notifications", delete_after=15)
 
-    @add_twitch_streamer.error
     @list_twitch_streamers.error
-    @delete_twitch_streamer.error
-    async def role_errors(self, ctx: commands.Context, error: discord.DiscordException):
+    async def streamer_errors(self, ctx: commands.Context, error: discord.DiscordException):
         async with ctx.channel.typing():
             if isinstance(error, commands.MissingPermissions):
                 await ctx.message.delete(delay=5)

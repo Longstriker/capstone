@@ -9,13 +9,13 @@ class LogMessages(commands.Cog):
     
     @commands.Cog.listener()
     async def on_message_edit(self, before: discord.Message, after: discord.Message):
+        if before.author.bot or not before.guild:
+            return
+        if before.content == after.content:
+            return
+        
         is_active = await LogModifications.check_status(after.guild.id, "log_messages")
-        if is_active:        
-            if before.author.bot or not before.guild:
-                return
-            if before.content == after.content:
-                return
-            
+        if is_active:         
             embed = LogFunctions.create_embed("Message Edited", discord.Color.blue())
             embed.add_field(name="Author", value=f"{before.author.mention} (`{before.author}`)", inline=True)
             embed.add_field(name="Channel", value=before.channel.mention, inline=True)
@@ -29,12 +29,13 @@ class LogMessages(commands.Cog):
 
     @commands.Cog.listener()
     async def on_message_delete(self, message: discord.Message):
+        if message.author.bot or not message.guild:
+            return
+        if message.content.startswith(tuple(await self.bot.get_prefix(message))):
+            return
+        
         is_active = await LogModifications.check_status(message.guild.id, "log_messages")
         if is_active:
-            if message.author.bot or not message.guild:
-                return
-            if message.content.startswith(tuple(await self.bot.get_prefix(message))):
-                return
             embed = LogFunctions.create_embed("Message Deleted", discord.Color.red())
             embed.add_field(name="Author", value=f"{message.author.mention} (`{message.author}`)", inline=True)
             embed.add_field(name="Channel", value=message.channel.mention, inline=True)

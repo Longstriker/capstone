@@ -690,7 +690,7 @@
   - If second value contains `log` it allows you to disable an reenable our different log types
     - All it does as of this commit is mark it as true/false in database I will do the work to actually disable logging this weekend or later today
 
-## 2026-04-25 2.5 Hours (11:00 - 11:30 AM ) (8:30 - 10:30)
+## 2026-04-25 3.5 Hours (11:00 - 11:30 AM ) (8:30 - 11:30 PM)
 
 - Twitch Notifications
   - Adjusted embed
@@ -709,6 +709,21 @@
       - Messages
       - Moderation
       - Server
+  - Moved some of the if return checks outside of the db query so it doesn't have to do db checks returns anyway
+
+- Command Reworks
+  - Added Base Commands
+  - Moved Logs
+    - `!set log*`
+    - `!delete log*`
+  - Moved Streamer
+    - `!add streamer`
+    - `!delete streamer`
+
+- TODO COMMENTS
+  - Added some TODO Comments to my code
+    - most of these are error messages that I will have to change after updating commands
+      - It will happen after updating commands -> updating !help
 
 - Todo List
   - Removed Logging
@@ -720,4 +735,4 @@
   - Commented out Data Harvesting Section
     - Although a fun idea I don't think I have the time to work on it (or care too tbh)
 
-### Total Hours: 88.5 (Doesn't include 4/25)
+### Total Hours: 92

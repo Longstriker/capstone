@@ -6,8 +6,6 @@
 
 ## Command Rework
 
-#### THIS IS A BIG UNDERTAKING AND MIGHT NOT FINISH
-
 - This will require ALOT of null/none checking and erroring check based on how discord.py works
 
 - Instead of `!createraid` - `!createhoneypot` - `!createtemplate`
