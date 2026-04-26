@@ -690,4 +690,34 @@
   - If second value contains `log` it allows you to disable an reenable our different log types
     - All it does as of this commit is mark it as true/false in database I will do the work to actually disable logging this weekend or later today
 
-### Total Hours: 88.5
+## 2026-04-25 2.5 Hours (11:00 - 11:30 AM ) (8:30 - 10:30)
+
+- Twitch Notifications
+  - Adjusted embed
+    - Removed viewers
+      - Literal waste of space since if a streamer just went live its gonna be like 0 every single time
+
+- Purge
+  - Moved from moderation to general since its not that much of a moderation command and more for general cleanup
+
+- Logging
+  - Now checks if their category is enabled before sending a log message (I did the ability to toggle them yesterday):
+    - Following Categories:
+      - Channels
+      - Emojis
+      - Members
+      - Messages
+      - Moderation
+      - Server
+
+- Todo List
+  - Removed Logging
+    - You can now toggle logging categories for your server
+  - Adjusted Error Handling
+    - I want to log errors to database so ill make a errors function to call
+  - Added Command Rework Section
+    - Read TO-DO on this commit for better understanding of what I want to do.
+  - Commented out Data Harvesting Section
+    - Although a fun idea I don't think I have the time to work on it (or care too tbh)
+
+### Total Hours: 88.5 (Doesn't include 4/25)

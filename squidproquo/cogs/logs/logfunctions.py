@@ -3,6 +3,7 @@ import discord
 from discord.ext import commands
 from squidproquo.database import SessionLocal
 from squidproquo.models import Logger
+from squidproquo.cogs.logs.logmodifications import LogModifications
 from sqlalchemy import select
 
 class LogFunctions(commands.Cog):
@@ -19,7 +20,11 @@ class LogFunctions(commands.Cog):
     async def send_log_to_all_guilds(self, bot: commands.Bot, user: discord.User, embed: discord.Embed):
         guild_ids = LogFunctions.shared_guild_ids(self, bot, user)
         for gid in guild_ids:
-            await LogFunctions.send_log(self, embed, gid)
+            is_active = await LogModifications.check_status(gid, "log_members")
+            if is_active:
+                await LogFunctions.send_log(self, embed, gid)
+            else:
+                print(f"{gid} doesn't have Member Logging Enabled.")
     
     async def send_log(self, embed: discord.Embed, guild_id: int):
         try:

@@ -100,6 +100,11 @@ class HelpCommand(commands.Cog):
                         "\n!userinfo @tim " \
                         "\n- Prints information about @tim```"
                     )
+                    embed.add_field(
+                        name="!purge [# OF MESSAGES]",
+                        value="Deletes x messages in the current channel.",
+                        inline=False
+                    )
                 
                 elif "honey" in lower_category:
                     embed.add_field(
@@ -144,11 +149,6 @@ class HelpCommand(commands.Cog):
                         name="**Moderation Commands**",
                         value="-# `!help moderation`",
                         inline=False,
-                    )
-                    embed.add_field(
-                        name="!purge [# OF MESSAGES]",
-                        value="Deletes x messages in the current channel.",
-                        inline=False
                     )
                     embed.add_field(
                         name="!mute [USER] [SECONDS] [REASON]",

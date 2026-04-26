@@ -43,7 +43,7 @@ class General(commands.Cog):
                 else:
                     reply.append(f"{ctx.author.display_name} rolls **{random}** out of **1 - {limit}** (*Dice {n + 1}*)")
     
-            await ctx.send("\n".join(reply))    
+            await ctx.send("\n".join(reply))
 
     @userinfo.error
     @roll.error
