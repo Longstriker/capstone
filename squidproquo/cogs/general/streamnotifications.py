@@ -13,42 +13,39 @@ class StreamerNotifications(commands.Cog):
     async def add_twitch_streamer(ctx: commands.Context, streamer: str, channel: discord.TextChannel = None):
         channel = channel or ctx.channel
         streamer = streamer.lower()
-        async with ctx.channel.typing():
-            async with SessionLocal() as session:
-                result = await session.execute(
-                    select(StreamNotify)
-                    .where(
-                        StreamNotify.guild_id == ctx.guild.id,
-                        StreamNotify.streamer == streamer       
-                    )
+        async with SessionLocal() as session:
+            result = await session.execute(
+                select(StreamNotify)
+                .where(
+                    StreamNotify.guild_id == ctx.guild.id,
+                    StreamNotify.streamer == streamer       
                 )
+            )
 
-                db_result = result.scalar_one_or_none()
-                if db_result:
-                    channel = ctx.guild.get_channel(db_result.channel_id)
-                    return await ctx.reply(f"### [ERROR] !add Error.\nThis server already has a Notification set for {db_result.streamer} ({channel.mention})")
+            db_result = result.scalar_one_or_none()
+            if db_result:
+                channel = ctx.guild.get_channel(db_result.channel_id)
+                return await ctx.reply(f"### [ERROR] !add streamer Error.\nThis server already has a Notification set for {db_result.streamer} ({channel.mention})", delete_after=15)
 
-                content = requests.get(f"https://twitch.tv/{streamer}").content.decode("utf-8")
-                if "isLiveBroadcast" in content:
-                    is_live = True
-                else:
-                    is_live = False
+            content = requests.get(f"https://twitch.tv/{streamer}").content.decode("utf-8")
+            if "isLiveBroadcast" in content:
+                is_live = True
+            else:
+                is_live = False
 
-                new_streamer = StreamNotify(
-                    channel_id=channel.id,
-                    guild_id=ctx.guild.id,
-                    streamer=streamer,
-                    is_live=is_live
-                )
-                
-                session.add(new_streamer)
-                await session.commit()
-            await ctx.send(f"### `{streamer}'s` Live Notifications will now be sent in {channel.mention}", delete_after=15)
+            new_streamer = StreamNotify(
+                channel_id=channel.id,
+                guild_id=ctx.guild.id,
+                streamer=streamer,
+                is_live=is_live
+            )
+            
+            session.add(new_streamer)
+            await session.commit()
+        await ctx.send(f"### `{streamer}'s` Live Notifications will now be sent in {channel.mention}", delete_after=15)
     
-    @commands.command(name="liststreamers")
-    @commands.has_guild_permissions(manage_channels=True)
-    @commands.bot_has_guild_permissions(send_messages=True)
-    async def list_twitch_streamers(self, ctx: commands.Context):
+    @staticmethod
+    async def list_twitch_streamers(ctx: commands.Context):
         async with ctx.channel.typing():
             async with SessionLocal() as session:
                 result = await session.execute(
@@ -58,7 +55,7 @@ class StreamerNotifications(commands.Cog):
                 streamers = result.scalars().all()
 
                 if streamers is None:
-                    return await ctx.reply(f"### [ERROR] Twitch Error.\nThis server doesn't have any Twitch Notifications Enabled! Use `!help twitch` for command syntax")
+                    return await ctx.reply(f"### [ERROR] Streamer Notifications Error.\nThis server doesn't have any Twitch Notifications Enabled! Use `!help add streamer` for command syntax", delete_after=15)
                 
                 embed = discord.Embed(
                     title="Twitch Channels",
@@ -84,43 +81,30 @@ class StreamerNotifications(commands.Cog):
     
     @staticmethod
     async def delete_twitch_streamer(ctx: commands.Context, streamer: str):
-        async with ctx.channel.typing():
-            async with SessionLocal() as session:
-                result = await session.execute(
-                    select(StreamNotify)
-                    .where(
-                        StreamNotify.guild_id == ctx.guild.id,
-                        StreamNotify.streamer == streamer
-                    )
+        async with SessionLocal() as session:
+            result = await session.execute(
+                select(StreamNotify)
+                .where(
+                    StreamNotify.guild_id == ctx.guild.id,
+                    StreamNotify.streamer == streamer
                 )
+            )
 
-                stream_notify = result.scalar_one_or_none()
+            stream_notify = result.scalar_one_or_none()
 
-                if stream_notify is None:
-                    #TODO - UPDATE MESSAGE
-                    return await ctx.reply(f"### [ERROR] !delstreamer Error.\n-# `{streamer}` doesn't exist! Use `!liststreamers` for available Streamers!", delete_after=15)
+            if stream_notify is None:
+                return await ctx.reply(f"### [ERROR] `!delete streamer` Error.\n-# `{streamer}` doesn't exist! Use `!list streamers` for available Streamers!", delete_after=15)
 
-                await session.execute(
-                    delete(StreamNotify)
-                    .where(
-                        StreamNotify.guild_id == ctx.guild.id,
-                        StreamNotify.streamer == streamer
-                    )
+            await session.execute(
+                delete(StreamNotify)
+                .where(
+                    StreamNotify.guild_id == ctx.guild.id,
+                    StreamNotify.streamer == streamer
                 )
-                await session.commit()
-            await ctx.send(f"### `{streamer}` has been removed from Live Notifications", delete_after=15)
-
-    @list_twitch_streamers.error
-    async def streamer_errors(self, ctx: commands.Context, error: discord.DiscordException):
-        async with ctx.channel.typing():
-            if isinstance(error, commands.MissingPermissions):
-                await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Access Denied.\n-# You don't have permission to modify Streamer Notifications.", delete_after=15)
-            elif isinstance(error, commands.BadArgument) or isinstance(error, commands.MissingRequiredArgument):
-                await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Incorrect Syntax.\n-# Use '!help streamers' for command syntax!", delete_after=15)
-            else:
-                print(error)
+            )
+            await session.commit()
+            channel = await ctx.guild.fetch_channel(stream_notify.channel_id)
+        await ctx.send(f"### `{streamer}` Live Notifications have been removed from {channel.mention}", delete_after=15)
 
 
 async def setup(bot: commands.Bot):

@@ -714,8 +714,8 @@
 - Command Reworks
   - Added Base Commands
   - Moved Logs
-    - `!set log*`
-    - `!delete log*`
+    - `!set log`
+    - `!delete log`
   - Moved Streamer
     - `!add streamer`
     - `!delete streamer`
@@ -735,4 +735,41 @@
   - Commented out Data Harvesting Section
     - Although a fun idea I don't think I have the time to work on it (or care too tbh)
 
-### Total Hours: 92
+## 2026-04-26 5 Hours (4:15 - 9:15)
+
+- Global
+  - Message Deletion Standards
+    - user inputs 5 seconds
+    - bot replys 15
+      - Exceptions:
+        - `!list` commands
+        - General Commands except Purge
+  - Pulled typing() out of the staticmethods
+  - Pulled Message Deletion out of the staticmethods
+
+- Command Rework
+  - Adjusted `!edit`
+    - If you do `!edit logs (category)`
+      - It will now print the current status of the category and a helpful toggle command
+    - Added in Error Messages
+  - Adjusted `!add`
+    - Added in Error Messages
+    - Added `!add signup` replacing `!addsignup`
+    - Added `!add role` replacing `!addrole`
+  - Adjusted `!list`
+    - Added `!list raids` replacing `!listraids`
+    - Added `!list streamers` replacing `!liststreamers`
+    - Added `!list templates` replacing `!listtemplates`
+    - Added `!list roles` replacing `!listroles`
+  - Adjusted `!create`
+    - Added `!create raid` replacing `!createraid`
+    - Added `!create honeypot` replacing `!createhoneypot`
+    - Added `!create templates` replacing `!createtemplate`
+  - Adjusted `!delete`
+    - Added `!delete raid` replacing `!delraid`
+    - Added `!delete honeypot` replacing `!delhoneypot`
+    - Added `!delete signup` replacing `!delsignup`
+    - Added `!delete templates` replacing `!deltemplate`
+    - Added `!delete role` replacing `!delrole`
+
+### Total Hours: 97

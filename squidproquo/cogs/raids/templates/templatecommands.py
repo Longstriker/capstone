@@ -9,120 +9,93 @@ class TemplateCommands(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
         
-    PROTECTED_TEMPLATES = [1, 2, 3, 4, 5, 6]
+    @staticmethod
+    async def create_template(ctx: commands.Context, *template_name: str):
+        template_name = " ".join(template_name)
+        async with SessionLocal() as session:
+            template = RaidTemplate(
+                name=template_name,
+                guild_id=ctx.guild.id,
+                creator_id=ctx.author.id
+            )
+            session.add(template)
+            await session.commit()
+            await session.refresh(template)
+            template_id = template.id
+        
+        await ctx.send(f"### Template `{template_name}` created with ID `{template_id}`!", delete_after=15)
 
-    @commands.command(name="createtemplate")
-    @commands.has_guild_permissions(manage_messages=True)
-    @commands.bot_has_permissions(send_messages=True) 
-    async def create_template(self, ctx: commands.Context, *, template_name: str):
-        async with ctx.channel.typing():
-            await ctx.message.delete(delay=5)
-            async with SessionLocal() as session:
-                template = RaidTemplate(
-                    name=template_name,
-                    guild_id=ctx.guild.id,
-                    creator_id=ctx.author.id
+    @staticmethod
+    async def list_templates(ctx: commands.Context, page: int = 1):
+        ITEMS_PER_PAGE = 10
+        offset = (page - 1) * ITEMS_PER_PAGE
+
+        async with SessionLocal() as session:
+            count_result = await session.execute(
+                select(RaidTemplate).where(
+                    (RaidTemplate.guild_id == ctx.guild.id) | (RaidTemplate.is_public == True)
                 )
-                session.add(template)
-                await session.commit()
-                await session.refresh(template)
-                template_id = template.id
-            
-            await ctx.send(f"### Template `{template_name}` created with ID `{template_id}`!", delete_after=15)
-    
-    @commands.command(name="listtemplates")
-    @commands.has_guild_permissions(manage_channels=True)
-    @commands.bot_has_permissions(send_messages=True)
-    async def list_templates(self, ctx: commands.Context, page: int = 1):
-        async with ctx.channel.typing():
-            await ctx.message.delete(delay=5)
-            ITEMS_PER_PAGE = 10
-            offset = (page - 1) * ITEMS_PER_PAGE
+            )
+            total_templates = len(count_result.scalars().all())
 
-            async with SessionLocal() as session:
-                count_result = await session.execute(
-                    select(RaidTemplate).where(
-                        (RaidTemplate.guild_id == ctx.guild.id) | (RaidTemplate.is_public == True)
-                    )
-                )
-                total_templates = len(count_result.scalars().all())
+            result = await session.execute(
+                select(RaidTemplate).where(
+                    (RaidTemplate.guild_id == ctx.guild.id) | (RaidTemplate.is_public == True)
+                ).order_by(RaidTemplate.id).offset(offset).limit(ITEMS_PER_PAGE)
+            )
+            templates = result.scalars().all()
 
-                result = await session.execute(
-                    select(RaidTemplate).where(
-                        (RaidTemplate.guild_id == ctx.guild.id) | (RaidTemplate.is_public == True)
-                    ).order_by(RaidTemplate.id).offset(offset).limit(ITEMS_PER_PAGE)
-                )
-                templates = result.scalars().all()
+        if not templates:
+            return await ctx.send(f"### [ERROR] !list template Error.\n-# There are no templates on `Page: {page}`", delete_after=15)
 
-            if not templates:
-                return await ctx.send(f"### [ERROR] !listtemplate Error.\n-# There are no templates on `Page: {page}`")
+        total_pages = (total_templates + ITEMS_PER_PAGE - 1) // ITEMS_PER_PAGE
 
-            total_pages = (total_templates + ITEMS_PER_PAGE - 1) // ITEMS_PER_PAGE
+        embed = discord.Embed(
+            title=f"Templates (Page {page}/{total_pages})",
+            color=discord.Color.blue()
+        )
 
-            embed = discord.Embed(
-                title=f"Templates (Page {page}/{total_pages})",
-                color=discord.Color.blue()
+        for template in templates:
+            embed.add_field(
+                name=template.name,
+                value=f"ID: {template.id}",
+                inline=False
             )
 
-            for template in templates:
-                embed.add_field(
-                    name=template.name,
-                    value=f"ID: {template.id}",
-                    inline=False
-                )
+        embed.set_footer(text=f"Total: {total_templates} templates • Use !listtemplates <page> to navigate")
 
-            embed.set_footer(text=f"Total: {total_templates} templates • Use !listtemplates <page> to navigate")
-
-            view = None
-            if total_pages > 1:
-                view = TemplatePaginationView(ctx.author.id, page, total_pages, ITEMS_PER_PAGE)
+        view = None
+        if total_pages > 1:
+            view = TemplatePaginationView(ctx.author.id, page, total_pages, ITEMS_PER_PAGE)
 
         await ctx.send(embed=embed, view=view)
 
-    @commands.command(name="deltemplate")
-    @commands.has_guild_permissions(manage_guild=True)
-    @commands.bot_has_permissions(send_messages=True)
-    async def delete_template_by_id(self, ctx: commands.Context, template_id: int):
-        async with ctx.channel.typing():
-            await ctx.message.delete(delay=1)
-            if template_id in self.PROTECTED_TEMPLATES:
-                return await ctx.send("### [ERROR] !deltemplate Error.\n-# You cannot modify Default Templates!", delete_after=15)
-            async with SessionLocal() as session:
-                result = await session.execute(
-                    select(RaidTemplate).where(
-                        RaidTemplate.id == template_id,
-                        RaidTemplate.guild_id == ctx.guild.id
-                    )
+    @staticmethod
+    async def delete_template_by_id(ctx: commands.Context, template_id: int):
+        if template_id in [1, 2, 3, 4, 5, 6]:
+            return await ctx.send("### [ERROR] `!delete template` Error.\n-# You cannot modify Default Templates!", delete_after=15)
+        async with SessionLocal() as session:
+            result = await session.execute(
+                select(RaidTemplate).where(
+                    RaidTemplate.id == template_id,
+                    RaidTemplate.guild_id == ctx.guild.id
                 )
-                template = result.scalars().first()
+            )
+            template = result.scalars().first()
 
-                if not template:
-                    return await ctx.reply(f"### [ERROR] !deltemplate Error.\n-# Template {template_id} doesn't exist! Use `!listtemplates` for available Templates!", delete_after=15)
+            if not template:
+                return await ctx.reply(f"### [ERROR] `!delete template` Error.\n-# Template {template_id} doesn't exist! Use `!list templates` for available Templates!", delete_after=15)
 
-                await session.execute(
-                    delete(RaidTemplate).where(
-                        RaidTemplate.id == template_id,
-                        RaidTemplate.guild_id == ctx.guild.id
-                    )
+            await session.execute(
+                delete(RaidTemplate).where(
+                    RaidTemplate.id == template_id,
+                    RaidTemplate.guild_id == ctx.guild.id
                 )
-                await session.commit()
-            
-            await ctx.send(f"### Template `{template_id}` has been deleted!")
+            )
+            await session.commit()
+        
+        await ctx.send(f"### Template `{template_id}` has been deleted!")
     
-    @create_template.error
-    @list_templates.error
-    @delete_template_by_id.error
-    async def template_errors(self, ctx: commands.Context, error: discord.DiscordException):
-        async with ctx.channel.typing():
-            if isinstance(error, commands.MissingPermissions):
-                await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Access Denied.\n-# You don't have permissions to modify Templates", delete_after=15)
-            elif isinstance(error, commands.BadArgument) or isinstance(error, commands.MissingRequiredArgument):
-                await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Incorrect Syntax.\nUse `!help templates` for command syntax!", delete_after=15)
-            else:
-                raise error
-
 
 class TemplatePaginationView(discord.ui.View):
     def __init__(self, author_id, current_page, total_pages, items_per_page):

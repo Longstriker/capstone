@@ -7,29 +7,28 @@ class SetCommand(commands.Cog):
         self.bot = bot
 
     @commands.command(name="set")
-    @commands.has_guild_permissions(manage_guild=True)
+    @commands.has_guild_permissions(manage_channels=True)
     @commands.bot_has_guild_permissions(send_messages=True)
     async def set_command(self, ctx: commands.Context, *args):
         async with ctx.channel.typing():
-            # if !set
             if not args:
-                #TODO
-                await ctx.send("ERROR")
-            # if !set log
+                raise commands.BadArgument
+            
             if "log" in args[0]:
                 return await LogCommands.set_log_channel(ctx)
             
-            # if !set (anything)
             else:
-                #TODO
-                await ctx.send("ERROR")
+                raise commands.BadArgument
     
     @set_command.error
     async def set_errro(self, ctx: commands.Context, error: discord.DiscordException):
         async with ctx.channel.typing():
             if isinstance(error, commands.MissingPermissions):
                 await ctx.message.delete(delay=5)
-                await ctx.reply("### [ERROR] Access Denied.\n-# You don't have permission to modify a Log Channel.", delete_after=15)
+                await ctx.reply(f"### [ERROR] Access Denied.\n-# You don't have permission to use `{ctx.message.content}`", delete_after=15)
+            elif isinstance(error, commands.BadArgument):
+                await ctx.message.delete(delay=5)
+                await ctx.reply("### [ERROR] Incorrect Syntax.\n-# Use `!help set` for command syntax!", delete_after=15)
             else:
                 raise error
 

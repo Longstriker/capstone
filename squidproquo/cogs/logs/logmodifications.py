@@ -30,8 +30,8 @@ class LogModifications(commands.Cog):
                     .values(**{log_type:toggle})
                 )
                 await session.commit()
-                return await ctx.send(f"`{display_name}` has been `{msg}` for `{ctx.guild.name}`")
-            return await ctx.send(f"`{display_name}` is already `{msg}` for `{ctx.guild.name}`")
+                return await ctx.send(f"`{display_name}` has been `{msg}` for `{ctx.guild.name}`", delete_after=15)
+            return await ctx.send(f"`{display_name}` is already `{msg}` for `{ctx.guild.name}`", delete_after=15)
     
 
     @staticmethod
