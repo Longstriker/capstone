@@ -772,4 +772,19 @@
     - Added `!delete templates` replacing `!deltemplate`
     - Added `!delete role` replacing `!delrole`
 
-### Total Hours: 97
+## 2026-04-27 2 Hours (12:15 - 2:15 PM)
+
+- Help Command
+  - Updated all Help Commands following the Command Rework
+  - Added in Help Commands for the following commands:
+    - `!add`
+    - `!create`
+    - `!delete`
+    - `!list`
+    - `!set`
+    - `!edit`
+
+- Webserver
+  - Updated documentation page following the Command Rework
+
+### Total Hours: 99
