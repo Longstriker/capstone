@@ -23,5 +23,5 @@ class TemplateFunctions(commands.Cog):
             return 1
 
     
-async def setup(bot: commands.bot):
+async def setup(bot: commands.Bot):
     await bot.add_cog(TemplateFunctions(bot))

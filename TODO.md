@@ -4,7 +4,6 @@
   - maybe seperate web service I can view errors
   - maybe commands for discord server owners to view errors that happen in their server?
 
-<!-- ## Data Collection
+# New Documentation
 
-- HARVEST ALL MESSAGES SENT
-  - TRAIN AN AI!!! -->
+- Since I did a complete command overhaul I will need to do a complete documentation overhaul
