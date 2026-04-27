@@ -1,4 +1,3 @@
-import discord
 from discord.ext import commands
 from squidproquo.database import SessionLocal
 from squidproquo.models import Logger

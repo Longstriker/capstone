@@ -18,7 +18,7 @@
                         <span class="text-lg font-bold text-white">Squid Pro Quo</span>
                     </a>
                     
-                    <!-- Right Menu - Account & CTA -->
+                    <!-- Right Menu - Account & Invite -->
                     <div class="flex items-center gap-6">
                         {% if user %}
                             <a href="/dashboard/" class="text-gray-400 hover:text-gray-300 transition text-sm">Dashboard</a>
@@ -66,6 +66,12 @@
                                 <li><code>!userinfo @Longstriker</code> - Prints information about @Longstriker.</li>
                             </ul>
                         </div>
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!purge (# MESSAGES)</code></h3>
+                            <p class="text-gray-300">Deletes x messages in the current channel. If no number of messages is given the default purge will be 5.</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!purge 30</code> - This will delete the previous 30 messages in the channel.</p>
+                        </div>                        
                     </div>
                 </section>
 
@@ -73,11 +79,11 @@
                     <h2 class="text-xl font-semibold text-white mb-4">Honeypot Commands</h2>
                     <div class="space-y-4">
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!createhoneypot</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!create honeypot</code></h3>
                             <p class="text-gray-300">Creates a honeypot in the channel this command is executed in. Any further message sent in this channel will cause that user to be banned.</p>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delhoneypot</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delete honeypot</code></h3>
                             <p class="text-gray-300">Deletes a honeypot channel. Execute this command in an actual honeypot channel.</p>
                         </div>
                     </div>
@@ -87,26 +93,26 @@
                     <h2 class="text-xl font-semibold text-white mb-4">Streamer Commands</h2>
                     <div class="space-y-4">
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!addstreamer [STREAMER] (CHANNEL)</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!add streamer [STREAMER] (CHANNEL)</code></h3>
                             <p class="text-gray-300">This enables Twitch Going Live Notifications for the specified STREAMER and the embed will be posted in CHANNEL.
                                 CHANNEL is optional and will default to the current channel if left out.
                             </p>
                             <p class="text-gray-400 text-sm mt-2">Example usage:</p>
                             <ul class="list-disc list-inside text-gray-300 text-sm ml-4">
-                                <li><code>!addstreamer Longstriker</code> - Makes Longstriker Live Notifications be posted in the channel this command was executed.</li>
-                                <li><code>!addstreamer @Longstriker #general</code> - Makes Longstriker Live Notifications be posted in #general.</li>
+                                <li><code>!add streamer Longstriker</code> - Makes Longstriker Live Notifications be posted in the channel this command was executed.</li>
+                                <li><code>!add streamer @Longstriker #general</code> - Makes Longstriker Live Notifications be posted in #general.</li>
                             </ul>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!liststreamers</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!list streamers</code></h3>
                             <p class="text-gray-300">Displays a list of the current Streamers your server is tracking and what channels they are sending their Live Notifications.</p>
                         </div>
                             <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delstreamer [STREAMER]</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delete streamer [STREAMER]</code></h3>
                             <p class="text-gray-300">Removes the Going Live Notifications of the specified STREAMER</p>
                             <p class="text-gray-400 text-sm mt-2">Example usage:</p>
                             <ul class="list-disc list-inside text-gray-300 text-sm ml-4">
-                                <li><code>!delstreamer Longstriker</code> - Removes Longstriker Live Notifications from your server.</li>
+                                <li><code>!delete streamer Longstriker</code> - Removes Longstriker Live Notifications from your server.</li>
                             </ul>
                         </div>
                     </div>
@@ -116,11 +122,27 @@
                     <h2 class="text-xl font-semibold text-white mb-4">Logs</h2>
                     <div class="space-y-4">
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!setlogchannel</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!set logchannel</code></h3>
                             <p class="text-gray-300">Sets the log channel in the channel this command is executed in. All logged events will be sent to this channel.</p>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!dellogchannel</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!edit logs [MODULE] [ON/OFF]</code></h3>
+                            <p class="text-gray-300">Toggles Logging Modules</p>
+                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
+                            <p class="text-gray-300 text-sm"><code>!edit logs Channel on</code> - This will enable Channel Logging for your server.</p>
+                            <p class="text-gray-400 text-sm">Available Logging Modules:</p>
+                            <ul class="list-disc list-inside text-gray-200 text-sm ml-4">
+                                <li><code>Channel</code></li>
+                                <li><code>Emoji</code></li>
+                                <li><code>Message</code></li>
+                                <li><code>Member</code></li>
+                                <li><code>Moderation</code></li>
+                                <li><code>Server</code></li>                                                                
+                            </ul>
+                        
+                        </div>                        
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delete logchannel</code></h3>
                             <p class="text-gray-300">Removes your server's log channel.</p>
                         </div>
                     </div>
@@ -129,12 +151,6 @@
                 <section class="bg-gray-800 rounded-lg p-6">
                     <h2 class="text-xl font-semibold text-white mb-4">Moderation</h2>
                     <div class="space-y-4">
-                        <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!purge (# MESSAGES)</code></h3>
-                            <p class="text-gray-300">Deletes x messages in the current channel. If no number of messages is given the default purge will be 5.</p>
-                            <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
-                            <p class="text-gray-300 text-sm"><code>!purge 30</code> - This will delete the previous 30 messages in the channel.</p>
-                        </div>
                         <div>
                             <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!mute [@USER] [TIME] (REASON)</code></h3>
                             <p class="text-gray-300">Mutes the specified user for x seconds.</p>
@@ -174,35 +190,35 @@
                     <h2 class="text-xl font-semibold text-white mb-4">Raids / Signups</h2>
                     <div class="space-y-4">
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!createraid [TEMPLATE ID] [DATE] [TIME] (RAID NAME)</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!create raid [TEMPLATE ID] [DATE] [TIME] (RAID NAME)</code></h3>
                             <p class="text-gray-300">Creates a raid with specified template, date, time, and raid name.</p>
                             <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
-                            <p class="text-gray-300 text-sm"><code>!createraid 4 05/20/2026 20:00 Veteran Sunspire</code></p>
+                            <p class="text-gray-300 text-sm"><code>!create raid 4 05/20/2026 20:00 Veteran Sunspire</code></p>
                             <p class="text-gray-400 text-sm">Note: Date needs to be in DD/MM/YYYY format. Time needs to be in 24-hour format. Raid Name is optional and will default to template name.</p>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!listraids</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!list raids</code></h3>
                             <p class="text-gray-300">Lists all upcoming raids for your server.</p>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delraid [RAID ID]</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delete raid [RAID ID]</code></h3>
                             <p class="text-gray-300">Deletes a raid and signup embed based on specified ID.</p>
                             <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
-                            <p class="text-gray-300 text-sm"><code>!delraid 887954ef</code></p>
-                            <p class="text-gray-400 text-sm">Note: You can find the Raid ID at the bottom of the raid signup embed or using <code>!listraids</code>.</p>
+                            <p class="text-gray-300 text-sm"><code>!delete raid 887954ef</code></p>
+                            <p class="text-gray-400 text-sm">Note: You can find the Raid ID at the bottom of the raid signup embed or using <code>!list raids</code>.</p>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!addsignup [RAID ID] [@USER] [ROLE]</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!add signup [RAID ID] [@USER] [ROLE]</code></h3>
                             <p class="text-gray-300">Adds a specified user to an existing raid.</p>
                             <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
-                            <p class="text-gray-300 text-sm"><code>!addsignup 887954ef @Longstriker Tank</code> - This will add @Longstriker to Tank on Raid 887954ef</p>
-                            <p class="text-gray-400 text-sm">Note: You can find the Raid ID at the bottom of the raid signup embed or using <code>!listraids</code>.</p>
+                            <p class="text-gray-300 text-sm"><code>!add signup 887954ef @Longstriker Tank</code> - This will add @Longstriker to Tank on Raid 887954ef</p>
+                            <p class="text-gray-400 text-sm">Note: You can find the Raid ID at the bottom of the raid signup embed or using <code>!list raids</code>.</p>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delsignup [RAID ID] [@USER]</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delete signup [RAID ID] [@USER]</code></h3>
                             <p class="text-gray-300">Removes a specified user from an existing raid.</p>
                             <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
-                            <p class="text-gray-300 text-sm"><code>!delsignup 887954ef @Longstriker</code> - This will remove @Longstriker from Raid 887954ef no matter the signed up role</p>
+                            <p class="text-gray-300 text-sm"><code>!delete signup 887954ef @Longstriker</code> - This will remove @Longstriker from Raid 887954ef no matter the signed up role</p>
                         </div>
                     </div>
                 </section>
@@ -211,43 +227,43 @@
                     <h2 class="text-xl font-semibold text-white mb-4">Templates / Roles</h2>
                     <div class="space-y-4">
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!createtemplate [TEMPLATE NAME]</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!create template [TEMPLATE NAME]</code></h3>
                             <p class="text-gray-300">Creates a template to use in raid creation with a specified name.</p>
                             <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
-                            <p class="text-gray-300 text-sm"><code>!createtemplate vAS+2</code> - This will create a templated named vAS+2 and return the Template ID</p>
+                            <p class="text-gray-300 text-sm"><code>!create template vAS+2</code> - This will create a templated named vAS+2 and return the Template ID</p>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!listtemplates</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!list templates</code></h3>
                             <p class="text-gray-300">Lists all available templates you can use to make raids from.</p>
                             <p class="text-gray-400 text-sm">Note: There are 6 default raid templates for Elder Scrolls Online.</p>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!deltemplate [TEMPLATE ID]</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delete template [TEMPLATE ID]</code></h3>
                             <p class="text-gray-300">Deletes an existing template you created by specified template ID.</p>
                             <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
-                            <p class="text-gray-300 text-sm"><code>!deltemplate 45</code></p>
-                            <p class="text-gray-400 text-sm">Note: You can find template IDs with <code>!listtemplates</code>. You also cannot delete the default Templates (IDs 1 - 6)</p>
+                            <p class="text-gray-300 text-sm"><code>!delete template 45</code></p>
+                            <p class="text-gray-400 text-sm">Note: You can find template IDs with <code>!list templates</code>. You cannot delete the default Templates (IDs 1 - 6)</p>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!addrole [TEMPLATE ID] [MAX COUNT] [EMOJI] [ROLE NAME]</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!add role [TEMPLATE ID] [MAX COUNT] [EMOJI] [ROLE NAME]</code></h3>
                             <p class="text-gray-300">Adds a role to a template using specified template ID, max count (how many of that role should be in the raid), emoji, and role name.</p>
                             <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
-                            <p class="text-gray-300 text-sm"><code>!addrole 45 2 :banana: Banana Solider</code> - This will add the role Banana Soldier to template 45, where 2 people can sign up for max and it will use the :banana: emoji.</p>
-                            <p class="text-gray-400 text-sm">Note: You can find template IDs with <code>!listtemplates</code>.</p>
-                            <p class="text-gray-400 text-sm">Note: PLEASE ONLY USE EMOJIS ARE THAT IN YOUR DISCORD SERVER OR THERE WILL BE NO REACTIONS ADDED TO THE SIGNUP EMBED.</p>
+                            <p class="text-gray-300 text-sm"><code>!add role 45 2 :banana: Banana </code> - This will add the role Banana to template 45, where 2 people can sign up for max and it will use the :banana: emoji.</p>
+                            <p class="text-gray-400 text-sm">Note: You can find template IDs with <code>!list templates</code>.</p>
+                            <p class="text-gray-400 text-sm">Note: ONLY USE EMOJIS ARE THAT IN YOUR DISCORD SERVER OR THERE WILL BE NO REACTIONS ADDED TO THE SIGNUP EMBED.</p>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!listroles [TEMPLATE ID]</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!list roles [TEMPLATE ID]</code></h3>
                             <p class="text-gray-300">Lists all roles for an existing template.</p>
                             <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
-                            <p class="text-gray-300 text-sm"><code>!listroles 5</code> - This will list all roles for Template ID 5</p>
+                            <p class="text-gray-300 text-sm"><code>!list roles 5</code> - This will list all roles for Template ID 5</p>
                         </div>
                         <div>
-                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delrole [TEMPLATE ID] [ROLE ID]</code></h3>
+                            <h3 class="text-lg font-medium text-gray-200 mb-2"><code class="bg-gray-700 px-2 py-1 rounded">!delete role [TEMPLATE ID] [ROLE ID]</code></h3>
                             <p class="text-gray-300">Deletes a specified role from an existing template.</p>
                             <p class="text-gray-400 text-sm mt-2">Example Usage:</p>
-                            <p class="text-gray-300 text-sm"><code>!delrole 45 65</code> - This will delete Role 65 on Template 45</p>
-                            <p class="text-gray-400 text-sm">Note: You can find role IDs with <code>!listroles [TEMPLATE ID]</code>.</p>
+                            <p class="text-gray-300 text-sm"><code>!delete role 45 65</code> - This will delete Role 65 on Template 45</p>
+                            <p class="text-gray-400 text-sm">Note: You can find role IDs with <code>!list roles [TEMPLATE ID]</code>.</p>
                         </div>
                     </div>
                 </section>
