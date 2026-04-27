@@ -735,7 +735,7 @@
   - Commented out Data Harvesting Section
     - Although a fun idea I don't think I have the time to work on it (or care too tbh)
 
-## 2026-04-26 5 Hours (4:15 - 9:15)
+## 2026-04-26 5 Hours (4:15 - 9:15 PM)
 
 - Global
   - Message Deletion Standards
