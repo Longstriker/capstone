@@ -787,4 +787,13 @@
 - Webserver
   - Updated documentation page following the Command Rework
 
-### Total Hours: 99
+## 2026-04-29 x Hours (1:30 - 3:00 PM)
+
+- Honeypot
+  - Removed some debug messages
+  - changed variable name for easier quick glance
+
+- Starting Working on Presentation
+  - https://docs.google.com/presentation/d/1zB7aV4wUpaZJBnJzx7rn0NFr8BofpZOwn0pmOLEymOw/
+
+### Total Hours: 100.5

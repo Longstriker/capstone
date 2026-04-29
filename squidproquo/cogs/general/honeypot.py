@@ -43,9 +43,9 @@ class HoneyPotCmdsListener(commands.Cog):
                 )
             )
 
-            honeypotted = result.scalar_one_or_none()
+            is_honeypot = result.scalar_one_or_none()
 
-            if honeypotted:
+            if is_honeypot:
                 guild = message.guild
                 dumbass = message.author
                 reason = "This user fell for the honeypot"
@@ -53,7 +53,6 @@ class HoneyPotCmdsListener(commands.Cog):
 
                 if dumbass.top_role < bot.top_role:
                     await dumbass.ban(reason=reason)
-                    print(f"{dumbass.name} ban")
                     self.bot.dispatch("mod_ban", guild, dumbass, bot, reason)
                     await message.channel.send(f"{dumbass.mention} is a dumbass", delete_after=3600)
 
