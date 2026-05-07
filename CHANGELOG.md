@@ -787,7 +787,7 @@
 - Webserver
   - Updated documentation page following the Command Rework
 
-## 2026-04-29 x Hours (1:30 - 3:00 PM)
+## 2026-04-29 1.5 Hours (1:30 - 3:00 PM)
 
 - Honeypot
   - Removed some debug messages
@@ -796,4 +796,12 @@
 - Starting Working on Presentation
   - https://docs.google.com/presentation/d/1zB7aV4wUpaZJBnJzx7rn0NFr8BofpZOwn0pmOLEymOw/
 
-### Total Hours: 100.5
+## 2026-05-06 0.5 Hours (8:30 - 9:00 PM)
+
+- Finished Presentation
+
+- Removed Todo list since finished
+
+- Removed unused model
+
+### Total Hours: 101
