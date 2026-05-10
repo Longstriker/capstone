@@ -1,5 +1,7 @@
 # Nolan Hines 276 Capstone Project
 
+[Presentation](https://docs.google.com/presentation/d/1zB7aV4wUpaZJBnJzx7rn0NFr8BofpZOwn0pmOLEymOw/edit?slide=id.p#slide=id.p)
+
 ## Run Your Own
 
 [**Changelog**](https://gitlab.cnsalab.net/nhines/capstone/-/blob/main/CHANGELOG.md)
@@ -13,7 +15,7 @@
 - Discord Bot Token
   - [Guide to make a Bot Account](https://discordpy.readthedocs.io/en/stable/discord.html)
 
-**Guide**
+**Discord Bot Guide** (I won't make a guide for flask or twitch look at the code and figure out the variables yourself LMAO)
 
 - Clone Repo
   - `git clone https://gitlab.cnsalab.net/nhines/capstone.git`
